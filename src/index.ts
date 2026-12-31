@@ -2,3 +2,4 @@ export { KitoryProvider, Icon, cx, initials } from './lib.js';
 export type { KitoryProviderProps, KitoryDefaults, Theme, Mode, IconName, IconProps, PartProps } from './lib.js';
 export * from './forms.js';
 export * from './dates.js';
+export * from './feedback.js';
