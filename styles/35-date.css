@@ -1,0 +1,87 @@
+.kitory-calendar {
+  box-sizing: border-box;
+  width: var(--kitory-calendar-width, 304px);
+  max-width: 100%;
+  padding: var(--kitory-calendar-padding, 12px);
+  color: var(--kitory-color-text-default);
+  font: 400 var(--kitory-text-small) var(--kitory-font-family);
+}
+.kitory-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.kitory-calendar__title {
+  font: 600 var(--kitory-text-body) var(--kitory-font-family);
+}
+.kitory-calendar__row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.kitory-calendar__weekday {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  color: var(--kitory-color-text-subtle);
+  font: 400 var(--kitory-text-caption) var(--kitory-font-family);
+}
+.kitory-calendar__cell {
+  padding: 1px 0;
+}
+.kitory-calendar__cell[data-in-range] {
+  background: linear-gradient(var(--kitory-calendar-range-bg, var(--kitory-color-bg-brand-soft)) 0 0) no-repeat center / 100% calc(100% - 2px);
+}
+.kitory-calendar__cell[data-edge="start"] {
+  background-size: 50% calc(100% - 2px);
+  background-position: right;
+}
+.kitory-calendar__cell[data-edge="end"] {
+  background-size: 50% calc(100% - 2px);
+  background-position: left;
+}
+.kitory-calendar__day {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--kitory-calendar-day-size, 38px);
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--kitory-calendar-day-radius, var(--kitory-radius-medium));
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.kitory-calendar__day[data-outside] {
+  color: var(--kitory-color-text-subtle);
+}
+.kitory-calendar__day[data-today] {
+  border-color: var(--kitory-calendar-today-border, var(--kitory-color-border-brand));
+  font-weight: 600;
+}
+.kitory-calendar__day:hover {
+  background: var(--kitory-color-bg-hover);
+}
+.kitory-calendar__cell[data-in-range] .kitory-calendar__day:hover {
+  background: color-mix(in srgb, var(--kitory-color-bg-brand) 20%, transparent);
+}
+.kitory-calendar__day[data-chosen], .kitory-calendar__cell .kitory-calendar__day[data-chosen]:hover {
+  background: var(--kitory-calendar-chosen-bg, var(--kitory-color-bg-brand));
+  color: var(--kitory-calendar-chosen-text, var(--kitory-color-text-on-brand));
+  font-weight: 600;
+}
+.kitory-calendar__day:disabled {
+  background: none;
+  color: var(--kitory-color-text-disabled);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.kitory-calendar__day:focus-visible {
+  outline: 2px solid var(--kitory-color-border-focus);
+  outline-offset: 1px;
+  position: relative;
+}
