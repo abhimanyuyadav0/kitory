@@ -1,0 +1,5 @@
+node_modules
+*.tgz
+test/demo-layer.html
+dist
+demo/Kitory demo.html

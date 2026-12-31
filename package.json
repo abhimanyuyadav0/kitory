@@ -1,0 +1,60 @@
+{
+  "name": "kitory",
+  "version": "0.1.0",
+  "description": "React components in plain CSS that your project can restyle at every level. Four themes, light and dark.",
+  "license": "MIT",
+  "author": "Abhimanyu Yadav",
+  "keywords": [
+    "react",
+    "typescript",
+    "components",
+    "design-system",
+    "css-variables",
+    "dark-mode",
+    "nextjs"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles.layer.css": "./dist/styles.layer.css",
+    "./css/*": "./dist/css/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "OVERRIDES.md",
+    "LICENSE",
+    "THIRD_PARTY.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/overrides.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "demo": "node scripts/demo.mjs",
+    "test": "python3 test/browser_test.py"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-latin": "^6.0.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}
