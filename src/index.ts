@@ -3,3 +3,4 @@ export type { KitoryProviderProps, KitoryDefaults, Theme, Mode, IconName, IconPr
 export * from './forms.js';
 export * from './dates.js';
 export * from './feedback.js';
+export * from './overlays.js';

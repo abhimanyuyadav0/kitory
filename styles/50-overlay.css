@@ -1,0 +1,270 @@
+/* Dialog, side panel, bottom sheet and command menu share one base. */
+.kitory-overlay {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kitory-color-text-default);
+  font: 400 var(--kitory-text-body) var(--kitory-font-family);
+  overflow: hidden;
+}
+.kitory-overlay[open] {
+  display: flex;
+}
+.kitory-overlay::backdrop {
+  background: var(--kitory-overlay-backdrop, rgb(10 13 18 / .5));
+  animation: kitory-fade 180ms ease-out;
+}
+.kitory-overlay[data-closing]::backdrop {
+  opacity: 0;
+  transition: opacity 140ms;
+}
+.kitory-overlay__panel {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--kitory-overlay-bg, var(--kitory-color-bg-raised));
+  box-shadow: var(--kitory-overlay-shadow, var(--kitory-shadow-large));
+  animation: kitory-dialog-in 180ms ease-out;
+}
+.kitory-overlay[data-closing] .kitory-overlay__panel {
+  animation: kitory-dialog-in 140ms ease-in reverse forwards;
+}
+.kitory-overlay__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: var(--kitory-overlay-header-padding, 20px 24px 12px);
+}
+.kitory-overlay__text {
+  flex: 1;
+  min-width: 0;
+}
+.kitory-overlay__title {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: 600 var(--kitory-overlay-title-font, var(--kitory-text-heading)) var(--kitory-font-family);
+}
+.kitory-overlay__message {
+  margin: 4px 0 0;
+  color: var(--kitory-color-text-subtle);
+  font: 400 var(--kitory-text-body) var(--kitory-font-family);
+}
+.kitory-overlay__close {
+  margin: -3px -8px -3px 0;
+}
+.kitory-overlay__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--kitory-overlay-body-padding, 4px 24px 24px);
+  overflow: auto;
+}
+.kitory-overlay__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: var(--kitory-overlay-footer-padding, 16px 24px);
+  border-top: 1px solid var(--kitory-overlay-footer-border, var(--kitory-color-border-default));
+}
+
+.kitory-dialog {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.kitory-dialog .kitory-overlay__panel {
+  width: var(--kitory-dialog-width, var(--kitory-dialog-medium-width, 560px));
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--kitory-dialog-radius, var(--kitory-radius-large));
+  overflow: hidden;
+}
+.kitory-dialog[data-size="small"] .kitory-overlay__panel {
+  width: var(--kitory-dialog-width, var(--kitory-dialog-small-width, 400px));
+}
+.kitory-dialog[data-size="large"] .kitory-overlay__panel {
+  width: var(--kitory-dialog-width, var(--kitory-dialog-large-width, 800px));
+}
+.kitory-dialog[data-size="full"] {
+  padding: 0;
+}
+.kitory-dialog[data-size="full"] .kitory-overlay__panel {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.kitory-side-panel .kitory-overlay__panel {
+  width: var(--kitory-side-panel-width, var(--kitory-side-panel-medium-width, 440px));
+  max-width: calc(100% - 40px);
+  height: 100%;
+  margin-inline-start: auto;
+  animation-name: kitory-from-right;
+}
+.kitory-side-panel[data-size="small"] .kitory-overlay__panel {
+  width: var(--kitory-side-panel-width, var(--kitory-side-panel-small-width, 320px));
+}
+.kitory-side-panel[data-size="large"] .kitory-overlay__panel {
+  width: var(--kitory-side-panel-width, var(--kitory-side-panel-large-width, 640px));
+}
+.kitory-side-panel[data-side="left"] .kitory-overlay__panel {
+  margin-inline: 0 auto;
+  animation-name: kitory-from-left;
+}
+.kitory-side-panel[data-closing] .kitory-overlay__panel {
+  animation-name: kitory-from-right;
+}
+.kitory-side-panel[data-side="left"][data-closing] .kitory-overlay__panel {
+  animation-name: kitory-from-left;
+}
+
+.kitory-bottom-sheet {
+  align-items: flex-end;
+  justify-content: center;
+}
+.kitory-bottom-sheet .kitory-overlay__panel {
+  width: 100%;
+  max-width: var(--kitory-bottom-sheet-width, 560px);
+  max-height: 88%;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: var(--kitory-bottom-sheet-radius, 20px 20px 0 0);
+  animation-name: kitory-from-bottom;
+}
+.kitory-bottom-sheet[data-closing] .kitory-overlay__panel {
+  animation-name: kitory-from-bottom;
+}
+.kitory-overlay__handle {
+  width: 36px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: var(--kitory-radius-full);
+  background: var(--kitory-color-border-strong);
+}
+@keyframes kitory-fade { from { opacity: 0; } }
+@keyframes kitory-dialog-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes kitory-from-right { from { transform: translateX(100%); } }
+@keyframes kitory-from-left { from { transform: translateX(-100%); } }
+@keyframes kitory-from-bottom { from { transform: translateY(100%); } }
+@media (max-width: 480px) { .kitory-dialog .kitory-overlay__footer { flex-direction: column-reverse; align-items: stretch; } }
+@media (prefers-reduced-motion: reduce) { .kitory-overlay__panel, .kitory-side-panel .kitory-overlay__panel, .kitory-bottom-sheet .kitory-overlay__panel, .kitory-overlay[data-closing] .kitory-overlay__panel { animation: none; } .kitory-overlay::backdrop { animation: none; } }
+
+.kitory-command {
+  align-items: flex-start;
+  padding-top: min(12vh, 120px);
+}
+.kitory-command .kitory-overlay__body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.kitory-command__search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--kitory-color-border-default);
+  color: var(--kitory-color-text-subtle);
+}
+.kitory-command__search > input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kitory-color-text-default);
+  font: 400 var(--kitory-text-body) var(--kitory-font-family);
+  outline: none;
+}
+.kitory-command__search > input::placeholder {
+  color: var(--kitory-color-text-subtle);
+  opacity: 1;
+}
+.kitory-command__list {
+  max-height: 360px;
+  padding: 8px;
+  overflow: auto;
+}
+.kitory-command__group {
+  padding: 10px 10px 4px;
+  color: var(--kitory-color-text-subtle);
+  font: 500 var(--kitory-text-caption) var(--kitory-font-family);
+}
+.kitory-command__empty {
+  padding: 32px;
+  color: var(--kitory-color-text-subtle);
+  text-align: center;
+}
+
+.kitory-popover {
+  width: var(--kitory-popover-width, 320px);
+}
+.kitory-popover__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px 0 16px;
+}
+.kitory-popover__title {
+  font: 600 var(--kitory-text-body) var(--kitory-font-family);
+}
+.kitory-popover__body {
+  padding: var(--kitory-popover-padding, 12px 16px 16px);
+}
+.kitory-menu__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--kitory-color-text-subtle);
+}
+.kitory-menu .kitory-option > .kitory-menu__icon {
+  flex: none;
+}
+.kitory-menu__label {
+  flex: 1;
+  min-width: 0;
+}
+.kitory-menu__divider {
+  height: 1px;
+  margin: 6px -6px;
+  background: var(--kitory-color-border-default);
+}
+.kitory-menu__heading {
+  padding: 8px 10px 4px;
+  color: var(--kitory-color-text-subtle);
+  font: 500 var(--kitory-text-caption) var(--kitory-font-family);
+}
+.kitory-option[data-danger], .kitory-option[data-danger] .kitory-menu__icon {
+  color: var(--kitory-menu-danger-text, var(--kitory-color-text-danger));
+}
+.kitory-option[data-danger]:focus {
+  background: var(--kitory-menu-danger-hover-bg, var(--kitory-color-bg-danger-soft));
+}
+.kitory-tooltip {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--kitory-tooltip-width, 260px);
+  margin: 0;
+  padding: var(--kitory-tooltip-padding, 6px 10px);
+  border: 0;
+  border-radius: var(--kitory-tooltip-radius, var(--kitory-radius-small));
+  background: var(--kitory-tooltip-bg, var(--kitory-color-bg-inverse));
+  color: var(--kitory-tooltip-text, var(--kitory-color-text-inverse));
+  font: 400 var(--kitory-text-caption) var(--kitory-font-family);
+  text-align: start;
+  white-space: normal;
+  z-index: var(--kitory-layer-popup);
+  pointer-events: none;
+}
