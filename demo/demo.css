@@ -1,0 +1,35 @@
+/* The demo page's own CSS. Written the way a project using Kitory would write it. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.d-page { display: flex; min-height: 100vh; }
+.d-side { position: sticky; top: 0; height: 100vh; }
+.d-main { flex: 1; min-width: 0; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 96px; }
+h1 { font: 700 2.5rem/3rem var(--kitory-font-family); letter-spacing: -.01em; }
+h2 { font: 600 1.75rem/2.25rem var(--kitory-font-family); }
+h3 { font: 500 .875rem/1.25rem var(--kitory-font-family); color: var(--kitory-color-text-subtle); margin-bottom: 8px; }
+.d-note { max-width: 62ch; color: var(--kitory-color-text-muted); }
+.d-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 64px; scroll-margin-top: 80px; }
+.d-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.d-stack { display: flex; flex-direction: column; gap: 14px; }
+.d-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; align-items: start; }
+.d-box { border: 1px solid var(--kitory-color-border-default); border-radius: 14px; background: var(--kitory-color-bg-surface); overflow: hidden; }
+.d-lab { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; padding: 24px; border-radius: 14px; background: var(--kitory-color-bg-surface); border: 1px solid var(--kitory-color-border-default); }
+.d-lab pre { padding: 16px; border-radius: 8px; background: var(--kitory-color-bg-sunken); font: 13px/1.7 ui-monospace, monospace; overflow: auto; }
+.d-colour { display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: .875rem; }
+.d-colour input { width: 56px; height: 32px; border: 1px solid var(--kitory-color-border-strong); border-radius: 6px; background: none; }
+.d-logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--kitory-color-bg-brand); color: var(--kitory-color-text-on-brand); font-weight: 700; }
+.d-app { display: flex; border: 1px solid var(--kitory-color-border-default); border-radius: 14px; overflow: hidden; }
+.d-app .kitory-sidebar { height: auto; }
+.d-app-main { flex: 1; min-width: 0; }
+.d-pad { padding: 24px; gap: 24px; }
+@media (max-width: 900px) { .d-app { flex-direction: column; } .d-app .kitory-sidebar { width: 100%; } }
+/* The five ways */
+.my-button { background: #7A1F5C; color: #fff; border-radius: 0; letter-spacing: .02em; }
+.my-button:hover { background: #5E1546; }
+.my-label { text-decoration: underline; text-underline-offset: 4px; }
+.my-box { display: flex; align-items: center; gap: 16px; --kitory-color-bg-brand: #B2480D; --kitory-color-bg-brand-hover: #8F3808; --kitory-color-text-on-brand: #fff; --kitory-button-height: 52px; }
+[data-kitory-theme="mine"] {
+  --kitory-brand-50: #F1F9F9; --kitory-brand-100: #DDF0F0; --kitory-brand-200: #BBE1E1; --kitory-brand-300: #8CCBCB; --kitory-brand-400: #58AFB0; --kitory-brand-500: #2F8E90;
+  --kitory-brand-600: #137174; --kitory-brand-700: #0B595C; --kitory-brand-800: #074446; --kitory-brand-900: #043031; --kitory-brand-950: #021D1E;
+  --kitory-radius-medium: 4px;
+}
