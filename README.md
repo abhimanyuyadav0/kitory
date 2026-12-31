@@ -1,0 +1,166 @@
+# Kitory for React
+
+React components in plain CSS. Your project can change any of it: one colour everywhere, or a single label inside a single button. You never need `!important`.
+
+- 60+ components, typed with TypeScript
+- Four themes (blue, green, brick, ink), light and dark, plus your own
+- No other packages needed besides React 18 or newer
+- Keyboard and screen reader support built in
+
+## Start
+
+```bash
+npm install ./kitory-0.1.0.tgz
+```
+
+```tsx
+import 'kitory/styles.css';
+import './my-styles.css'; // yours comes after
+import { KitoryProvider, Button } from 'kitory';
+
+export default function App() {
+  return (
+    <KitoryProvider theme="blue" mode="light">
+      <Button onClick={() => alert('Saved')}>Save changes</Button>
+    </KitoryProvider>
+  );
+}
+```
+
+`mode` can be `light`, `dark` or `system`.
+
+### Next.js
+
+Make `app/providers.tsx`:
+
+```tsx
+'use client';
+import Link from 'next/link';
+import { NavLinks, KitoryProvider, ToastProvider } from 'kitory';
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <KitoryProvider theme="blue" mode="system">
+      <NavLinks linkAs={Link}>
+        <ToastProvider>{children}</ToastProvider>
+      </NavLinks>
+    </KitoryProvider>
+  );
+}
+```
+
+Use it in `app/layout.tsx`, with the Kitory styles above your own:
+
+```tsx
+import 'kitory/styles.css';
+import './globals.css';
+import { Providers } from './providers';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body><Providers>{children}</Providers></body>
+    </html>
+  );
+}
+```
+
+`NavLinks` makes the sidebar, top bar, tab bar and breadcrumb use Next.js links. For one button, write `<Button as={Link} href="/people">` in a file that starts with `'use client'`. Next.js does not allow passing `Link` or a function such as `onClick` from a server component.
+
+### Which CSS file?
+
+| Your project | Import |
+| --- | --- |
+| Plain CSS, CSS Modules, Sass, Tailwind 3 | `kitory/styles.css` |
+| Tailwind 4, or you use `@layer` yourself | `kitory/styles.layer.css` |
+| You only want a few components | `kitory/css/tokens.css`, `kitory/css/base.css`, then for example `kitory/css/button.css` |
+
+While you develop, the console tells you if the styles are missing or if a reset has flattened them.
+
+### Font
+
+The design uses Anek Latin. It is not inside the package. Add it with `next/font/google` or `npm install @fontsource-variable/anek-latin`, or use your own:
+
+```css
+:root { --kitory-font-family: var(--my-font), sans-serif; }
+```
+
+Sizes are in `rem`, so they follow the text size people choose in their browser.
+
+## Change the look
+
+See [OVERRIDES.md](./OVERRIDES.md). The short version:
+
+```css
+/* everywhere */
+:root, .kitory-root { --kitory-color-bg-brand: #7a1f5c; --kitory-radius-medium: 4px; }
+
+/* all buttons */
+:root { --kitory-button-radius: 999px; }
+
+/* any part, as normal CSS */
+.kitory-dialog .kitory-overlay__title { text-transform: uppercase; }
+```
+
+```tsx
+<Button className="my-button" classNames={{ label: 'my-label' }}>Save</Button>
+```
+
+## Components
+
+| Group | Names |
+| --- | --- |
+| Buttons | `Button` `IconButton` |
+| Forms | `TextField` `TextArea` `PasswordField` `NumberField` `Select` `SearchSelect` `Checkbox` `Radio` `RadioGroup` `Switch` `CodeInput` `Slider` `FileUpload` `Tag` |
+| Dates | `Calendar` `DatePicker` `TimePicker` |
+| Messages | `Badge` `Alert` `ToastProvider` + `useToast` `ProgressBar` `Spinner` `Skeleton` `EmptyState` |
+| Windows | `Dialog` `ConfirmDialog` `SidePanel` `BottomSheet` `CommandMenu` `Popover` `Menu` `Tooltip` |
+| Navigation | `Sidebar` `NavItem` `NavGroup` `CompanySwitcher` `TopBar` `TabBar` `Tabs` `Breadcrumb` `Pagination` `Steps` `Accordion` |
+| People and data | `Avatar` `AvatarGroup` `AvatarUpload` `Person` `StatusDot` `Card` `ChoiceCards` `PriceCard` `NumberCard` `List` `ListItem` `Table` `Timeline` `StarRating` `Divider` |
+| Charts | `BarChart` `LineChart` `DonutChart` |
+
+`Dialog` is also called a modal. `SidePanel` is also called offcanvas or drawer.
+
+### A few to copy
+
+```tsx
+// Dialog
+<Dialog open={open} onClose={() => setOpen(false)} title="Ask for leave"
+  footer={<Button onClick={send}>Send request</Button>}>
+  <DatePicker label="First day" onChange={setDay} />
+</Dialog>
+
+// Toast
+const toast = useToast();
+toast.show('Changes saved', { tone: 'success' });
+
+// Menu
+<Menu trigger={<Button kind="secondary">Options</Button>}
+  items={[{ label: 'Edit', onPress: edit }, '-', { label: 'Remove', danger: true, onPress: remove }]} />
+
+// Sidebar that becomes a side panel on phones
+<Sidebar name="Lotus Foods" look="dark" narrow={narrow} phone={{ open, onClose }}>
+  <NavItem href="/" icon={<HomeIcon />} active>Home</NavItem>
+</Sidebar>
+```
+
+Dates go in and out as `"2027-01-14"` and times as `"09:30"`, so time zones never move them.
+
+Every word a component says by itself, such as "Close" or "Next month", is a prop, so you can translate it.
+
+## Browsers
+
+Made for Chrome and Edge 120, Safari 17, Firefox 125, or newer. The checks in `test` run in Chromium only. Lists and calendars use the browser's top layer, so a parent with `overflow: hidden` cannot cut them off.
+
+## Work on this package
+
+```bash
+npm install
+npm run build   # makes dist
+npm run demo    # makes the demo page and opens it
+npm test        # checks it in Chromium (needs Python Playwright)
+```
+
+## Licence
+
+MIT. See [THIRD_PARTY.md](./THIRD_PARTY.md) for the icons and font.
