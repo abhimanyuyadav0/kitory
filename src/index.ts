@@ -6,3 +6,4 @@ export * from './feedback.js';
 export * from './overlays.js';
 export * from './navigation.js';
 export * from './data.js';
+export * from './charts.js';
