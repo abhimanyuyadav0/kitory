@@ -136,10 +136,10 @@ A prop on the component still wins. Classes are added together.
 
 ## What CSS cannot change
 
-- Page widths where the layout changes for phones (767px for the sidebar and top bar, 600px for tables and steps, 480px for dialogs and page numbers) are fixed. Browsers do not allow variables there. Write your own `@media` rule for another width.
+- Page widths where the layout changes for phones (767px for the sidebar and top bar, 600px for tables and steps, 480px for dialogs and page numbers) are fixed. So is the 560px width of the component below which `EventCalendar` shows a list (use its `view` prop) and `ProjectTimeline` narrows its names. Browsers do not allow variables there. Write your own `@media` rule for another width.
 - Chart shapes are drawn by code. Use `height`, `color` in `series` and the chart variables.
 
-## All 285 component variables
+## All 355 component variables
 
 ### Accordion
 
@@ -197,6 +197,26 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-badge-text` | `--brickory-color-text-default` |
 | `--brickory-badge-warning-bg` | `--brickory-color-bg-warning-soft` |
 | `--brickory-badge-warning-text` | `--brickory-color-text-warning` |
+
+### Board
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-board-card-bg` | `--brickory-color-bg-surface` |
+| `--brickory-board-card-border` | `--brickory-color-border-default` |
+| `--brickory-board-card-padding` | `12px` |
+| `--brickory-board-card-radius` | `--brickory-radius-medium` |
+| `--brickory-board-card-shadow` | `--brickory-shadow-small` |
+| `--brickory-board-column-bg` | `--brickory-color-bg-sunken` |
+| `--brickory-board-column-border` | `color-mix(in srgb, --brickory-color-border-default 60%, transparent)` |
+| `--brickory-board-column-radius` | `--brickory-radius-large` |
+| `--brickory-board-column-width` | `288px` |
+| `--brickory-board-count-text` | `--brickory-color-text-subtle` |
+| `--brickory-board-full-text` | `--brickory-color-text-danger` |
+| `--brickory-board-gap` | `16px` |
+| `--brickory-board-line` | `--brickory-color-bg-brand` |
+| `--brickory-board-over-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-board-over-border` | `--brickory-color-border-brand` |
 
 ### Bottom sheet
 
@@ -280,6 +300,7 @@ A prop on the component still wins. Classes are added together.
 | --- | --- |
 | `--brickory-chart-grid` | `--brickory-color-border-default` |
 | `--brickory-chart-hint-bg` | `--brickory-color-bg-raised` |
+| `--brickory-chart-one` | `--brickory-color-bg-brand` |
 
 ### Check
 
@@ -345,6 +366,25 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-divider-color` | `--brickory-color-border-default` |
 | `--brickory-divider-space` | `0` |
 
+### Drag list
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-drag-list-gap` | `8px` |
+| `--brickory-drag-list-handle` | `--brickory-color-text-subtle` |
+| `--brickory-drag-list-item-bg` | `--brickory-color-bg-surface` |
+| `--brickory-drag-list-item-border` | `--brickory-color-border-default` |
+| `--brickory-drag-list-item-padding` | `10px 12px` |
+| `--brickory-drag-list-item-radius` | `--brickory-radius-medium` |
+| `--brickory-drag-list-line` | `--brickory-color-bg-brand` |
+
+### Drag
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-drag-radius` | `--brickory-radius-medium` |
+| `--brickory-drag-shadow` | `--brickory-shadow-large` |
+
 ### Empty
 
 | Variable | If you leave it out |
@@ -352,6 +392,34 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-empty-icon` | `--brickory-color-text-subtle` |
 | `--brickory-empty-icon-bg` | `--brickory-color-bg-sunken` |
 | `--brickory-empty-padding` | `40px 24px` |
+
+### Event calendar
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-event-calendar-bg` | `--brickory-color-bg-surface` |
+| `--brickory-event-calendar-border` | `--brickory-color-border-default` |
+| `--brickory-event-calendar-brand-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-event-calendar-brand-text` | `--brickory-color-text-brand` |
+| `--brickory-event-calendar-danger-bg` | `--brickory-color-bg-danger-soft` |
+| `--brickory-event-calendar-danger-text` | `--brickory-color-text-danger` |
+| `--brickory-event-calendar-event-radius` | `--brickory-radius-small` |
+| `--brickory-event-calendar-head-bg` | `--brickory-color-bg-sunken` |
+| `--brickory-event-calendar-info-bg` | `--brickory-color-bg-info-soft` |
+| `--brickory-event-calendar-info-text` | `--brickory-color-text-info` |
+| `--brickory-event-calendar-more-text` | `--brickory-color-text-muted` |
+| `--brickory-event-calendar-neutral-bg` | `--brickory-color-bg-hover` |
+| `--brickory-event-calendar-neutral-text` | `--brickory-color-text-default` |
+| `--brickory-event-calendar-outside-bg` | `--brickory-color-bg-page` |
+| `--brickory-event-calendar-over-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-event-calendar-radius` | `--brickory-radius-large` |
+| `--brickory-event-calendar-success-bg` | `--brickory-color-bg-success-soft` |
+| `--brickory-event-calendar-success-text` | `--brickory-color-text-success` |
+| `--brickory-event-calendar-today-bg` | `--brickory-color-bg-brand` |
+| `--brickory-event-calendar-today-text` | `--brickory-color-text-on-brand` |
+| `--brickory-event-calendar-warning-bg` | `--brickory-color-bg-warning-soft` |
+| `--brickory-event-calendar-warning-text` | `--brickory-color-text-warning` |
+| `--brickory-event-calendar-week-height` | `112px` |
 
 ### Field
 
@@ -390,6 +458,16 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-file-upload-hover-bg` | `--brickory-color-bg-hover` |
 | `--brickory-file-upload-padding` | `24px` |
 | `--brickory-file-upload-radius` | `10px` |
+
+### Horizontal bar chart
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-horizontal-bar-chart-bar` | `var(--brickory-chart-one, --brickory-color-bg-brand)` |
+| `--brickory-horizontal-bar-chart-bar-height` | `12px` |
+| `--brickory-horizontal-bar-chart-gap` | `8px` |
+| `--brickory-horizontal-bar-chart-hover-bg` | `--brickory-color-bg-hover` |
+| `--brickory-horizontal-bar-chart-name-width` | `150px` |
 
 ### Icon button
 
@@ -494,6 +572,28 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-progress-done-bar` | `--brickory-color-bg-success` |
 | `--brickory-progress-height` | `8px` |
 | `--brickory-progress-track` | `--brickory-color-bg-track` |
+
+### Project timeline
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-project-timeline-bar-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-project-timeline-bar-border` | `--brickory-color-border-brand` |
+| `--brickory-project-timeline-bar-radius` | `--brickory-radius-small` |
+| `--brickory-project-timeline-bg` | `--brickory-color-bg-surface` |
+| `--brickory-project-timeline-border` | `--brickory-color-border-default` |
+| `--brickory-project-timeline-head-bg` | `--brickory-color-bg-sunken` |
+| `--brickory-project-timeline-height` | `480px` |
+| `--brickory-project-timeline-mark` | `--brickory-color-bg-inverse` |
+| `--brickory-project-timeline-month-width` | `140px` |
+| `--brickory-project-timeline-name-width` | `240px` |
+| `--brickory-project-timeline-narrow-name-width` | `132px` |
+| `--brickory-project-timeline-progress` | `--brickory-color-bg-brand` |
+| `--brickory-project-timeline-quarter-width` | `168px` |
+| `--brickory-project-timeline-radius` | `--brickory-radius-large` |
+| `--brickory-project-timeline-row-height` | `52px` |
+| `--brickory-project-timeline-today` | `--brickory-color-bg-danger` |
+| `--brickory-project-timeline-week-width` | `76px` |
 
 ### Root
 

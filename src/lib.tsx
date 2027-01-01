@@ -158,6 +158,7 @@ export interface BrickoryDefaults {
   AvatarUpload?: Partial<import('./data.js').AvatarUploadProps>;
   Badge?: Partial<import('./feedback.js').BadgeProps>;
   BarChart?: Partial<import('./charts.js').XYChartProps>;
+  Board?: Partial<import('./board.js').BoardProps<any>>;
   BottomSheet?: Partial<import('./overlays.js').OverlayProps>;
   Breadcrumb?: Partial<import('./navigation.js').BreadcrumbProps>;
   Button?: Partial<import('./forms.js').ButtonProps>;
@@ -172,8 +173,11 @@ export interface BrickoryDefaults {
   DatePicker?: Partial<import('./dates.js').DatePickerProps>;
   Dialog?: Partial<import('./overlays.js').DialogProps>;
   DonutChart?: Partial<import('./charts.js').DonutChartProps>;
+  DragList?: Partial<import('./drag-list.js').DragListProps<any>>;
   EmptyState?: Partial<import('./feedback.js').EmptyStateProps>;
+  EventCalendar?: Partial<import('./event-calendar.js').EventCalendarProps<any>>;
   FileUpload?: Partial<import('./forms.js').FileUploadProps>;
+  HorizontalBarChart?: Partial<import('./charts.js').HorizontalBarChartProps>;
   IconButton?: Partial<import('./forms.js').IconButtonProps>;
   LineChart?: Partial<import('./charts.js').XYChartProps>;
   ListItem?: Partial<import('./data.js').ListItemProps>;
@@ -188,6 +192,7 @@ export interface BrickoryDefaults {
   Popover?: Partial<import('./overlays.js').PopoverProps>;
   PriceCard?: Partial<import('./data.js').PriceCardProps>;
   ProgressBar?: Partial<import('./feedback.js').ProgressBarProps>;
+  ProjectTimeline?: Partial<import('./project-timeline.js').ProjectTimelineProps<any>>;
   Radio?: Partial<import('./forms.js').RadioProps>;
   RadioGroup?: Partial<import('./forms.js').RadioGroupProps>;
   SearchSelect?: Partial<import('./forms.js').SearchSelectProps>;
@@ -326,12 +331,13 @@ const P: Record<string, string[]> = {
   folder: ['M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'],
   lock: ['M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z', 'M7 11V7a5 5 0 0 1 10 0v4'],
   'wifi-off': ['M12 20h.01', 'M8.5 16.429a5 5 0 0 1 7 0', 'M5 12.859a10 10 0 0 1 5.17-2.69', 'M19 12.859a10 10 0 0 0-2.007-1.523', 'M2 8.82a15 15 0 0 1 4.177-2.643', 'M22 8.82a15 15 0 0 0-11.288-3.764', 'm2 2 20 20'],
+  'grip-vertical': ['M10 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z', 'M10 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z', 'M10 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0z', 'M16 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z', 'M16 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z', 'M16 19a1 1 0 1 1-2 0 1 1 0 0 1 2 0z'],
   star: ['M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z'],
 };
 export type IconName =
   | 'check' | 'minus' | 'plus' | 'x' | 'chevron-down' | 'chevron-up' | 'chevron-left' | 'chevron-right' | 'chevrons-up-down'
   | 'arrow-right' | 'search' | 'menu' | 'user' | 'calendar' | 'clock' | 'eye' | 'eye-off' | 'info' | 'circle-check'
-  | 'circle-alert' | 'triangle-alert' | 'upload' | 'pencil' | 'folder' | 'lock' | 'wifi-off' | 'star';
+  | 'circle-alert' | 'triangle-alert' | 'upload' | 'pencil' | 'folder' | 'lock' | 'wifi-off' | 'star' | 'grip-vertical';
 
 export interface IconProps {
   name: IconName;

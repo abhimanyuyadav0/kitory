@@ -11,6 +11,7 @@ h3 { font: 500 .875rem/1.25rem var(--brickory-font-family); color: var(--brickor
 .d-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 64px; scroll-margin-top: 80px; }
 .d-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .d-stack { display: flex; flex-direction: column; gap: 14px; }
+.d-row { min-width: 0; }
 .d-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; align-items: start; }
 .d-box { border: 1px solid var(--brickory-color-border-default); border-radius: 14px; background: var(--brickory-color-bg-surface); overflow: hidden; }
 .d-lab { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; padding: 24px; border-radius: 14px; background: var(--brickory-color-bg-surface); border: 1px solid var(--brickory-color-border-default); }
@@ -23,6 +24,19 @@ h3 { font: 500 .875rem/1.25rem var(--brickory-font-family); color: var(--brickor
 .d-app-main { flex: 1; min-width: 0; }
 .d-pad { padding: 24px; gap: 24px; }
 @media (max-width: 900px) { .d-app { flex-direction: column; } .d-app .brickory-sidebar { width: 100%; } }
+/* Planning */
+.d-wide { width: 100%; }
+.d-narrow { width: 100%; max-width: 360px; }
+.d-card { display: flex; flex-direction: column; gap: 8px; }
+.d-card strong { font-weight: 500; }
+.d-card-note { color: var(--brickory-color-text-muted); }
+.d-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.d-card-foot > :only-child { margin-inline-start: auto; }
+.d-rows .d-card { flex-direction: row; align-items: center; gap: 12px; }
+.d-rows .d-card strong { flex: 1; font-weight: 400; }
+.d-rows .d-card-note { display: none; }
+.d-step { display: flex; justify-content: space-between; gap: 12px; }
+.d-step small { color: var(--brickory-color-text-subtle); font-size: .875rem; }
 /* The five ways */
 .my-button { background: #7A1F5C; color: #fff; border-radius: 0; letter-spacing: .02em; }
 .my-button:hover { background: #5E1546; }

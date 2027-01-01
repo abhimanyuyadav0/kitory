@@ -1,0 +1,77 @@
+.brickory-drag-list {
+  color: var(--brickory-color-text-default);
+  font: 400 var(--brickory-text-body) var(--brickory-font-family);
+}
+.brickory-drag-list__items {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--brickory-drag-list-gap, 8px);
+}
+.brickory-drag-list__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: var(--brickory-drag-list-item-padding, 10px 12px);
+  border: 1px solid var(--brickory-drag-list-item-border, var(--brickory-color-border-default));
+  border-radius: var(--brickory-drag-list-item-radius, var(--brickory-radius-medium));
+  background: var(--brickory-drag-list-item-bg, var(--brickory-color-bg-surface));
+}
+.brickory-drag-list[data-handle="none"] .brickory-drag-list__item {
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.brickory-drag-list[data-handle="none"] .brickory-drag-list__item[data-fixed] {
+  cursor: auto;
+}
+.brickory-drag-list[data-disabled] .brickory-drag-list__item {
+  cursor: auto;
+}
+.brickory-drag-list__item[data-dragging] {
+  opacity: .45;
+}
+.brickory-drag-list__item:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
+  outline-offset: 1px;
+}
+.brickory-drag-list__handle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--brickory-radius-small);
+  background: none;
+  color: var(--brickory-drag-list-handle, var(--brickory-color-text-subtle));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.brickory-drag-list__handle[data-empty] {
+  cursor: auto;
+}
+.brickory-drag-list__handle:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
+}
+.brickory-drag-list__content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.brickory-drag-list__line {
+  position: absolute;
+  inset-inline: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--brickory-drag-list-line, var(--brickory-color-bg-brand));
+  pointer-events: none;
+}
+@media (forced-colors: active) { .brickory-drag-list__line { background: Highlight; forced-color-adjust: none; } }

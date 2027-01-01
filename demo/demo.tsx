@@ -117,7 +117,7 @@ function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: s
       <Group id="navigation" title="Navigation">
         <div className="d-app">
           {(['page', 'dark'] as const).map((look, i) => (
-            <N.Sidebar key={look} look={look} narrow={i === 1} logo={<span className="d-logo">K</span>} name="Brickory" aria-label={'Example ' + look}
+            <N.Sidebar key={look} look={look} narrow={i === 1} logo={<span className="d-logo">B</span>} name="Brickory" aria-label={'Example ' + look}
               top={<N.Menu trigger={<N.CompanySwitcher name="Lotus Foods" note="42 people" />} items={[{ label: 'Lotus Foods' }, { label: 'Kite Studio' }]} />}
               bottom={<N.NavItem icon={<I name="lock" />}>Settings</N.NavItem>} person={<N.Person name="Meera Nair" role="HR lead" size="small" />}>
               <N.NavItem icon={<I name="folder" />} active={nav === 'Home'} onClick={() => setNav('Home')}>Home</N.NavItem>
@@ -166,8 +166,11 @@ function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: s
           <N.BarChart title="People joined" labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']} series={[{ name: 'Joined', values: [12, 18, 9, 24, 31, 27] }]} />
           <N.LineChart title="Joined and left" labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']} series={[{ name: 'Joined', values: [12, 18, 9, 24, 31, 27] }, { name: 'Left', values: [4, 6, 5, 9, 7, 11] }]} />
           <N.DonutChart title="People by team" parts={[{ name: 'Design', value: 42 }, { name: 'Sales', value: 78 }, { name: 'Support', value: 64 }, { name: 'Other', value: 30 }]} centerNote="people" />
+          <N.HorizontalBarChart title="Open work by person" note="All teams" rows={['Meera Nair', 'Arjun Rao', 'Sana Khan', 'Dev Patel'].map((name, i) => ({ name, value: [7, 4, 5, 6][i], start: <Avatar name={name} size="small" decorative /> }))} />
         </div>
       </Group>
+
+      <Planning />
 
       <Group id="override" title="One place, changed five ways">
         <p className="d-note">The same button each time. Nothing here uses !important.</p>
@@ -182,7 +185,85 @@ function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: s
   );
 }
 
-const PAGES = [['change', 'Change the look'], ['buttons', 'Buttons'], ['forms', 'Forms'], ['feedback', 'Messages'], ['windows', 'Dialogs and menus'], ['navigation', 'Navigation'], ['data', 'People and cards'], ['charts', 'Charts'], ['override', 'Five ways to change']];
+type Work = { id: string; column: string; title: string; note?: string; tag?: 'Design' | 'Food' | 'Music'; who: string };
+const work: Work[] = [
+  { id: 'cards', column: 'todo', title: 'Print name cards', tag: 'Design', who: 'Arjun Rao' },
+  { id: 'band', column: 'todo', title: 'Call the band', note: 'Ask for an evening slot', tag: 'Music', who: 'Dev Patel' },
+  { id: 'venue', column: 'doing', title: 'Book the venue', note: 'For 120 people', tag: 'Design', who: 'Meera Nair' },
+  { id: 'invites', column: 'doing', title: 'Send the invites', tag: 'Design', who: 'Meera Nair' },
+  { id: 'food', column: 'check', title: 'Choose the food', note: 'Two menus left', tag: 'Food', who: 'Sana Khan' },
+  { id: 'seats', column: 'check', title: 'Plan the seats', tag: 'Design', who: 'Isha Bose' },
+];
+const tones = { Design: 'info', Food: 'success', Music: 'warning' } as const;
+const WorkCard = ({ c }: { c: Work }) => (
+  <div className="d-card">
+    <strong>{c.title}</strong>
+    {c.note && <span className="d-card-note">{c.note}</span>}
+    <span className="d-card-foot">{c.tag && <Badge tone={tones[c.tag]}>{c.tag}</Badge>}<Avatar name={c.who} size="small" /></span>
+  </div>
+);
+
+function Planning() {
+  const toast = N.useToast();
+  const [cards, setCards] = useState(work);
+  const [rows, setRows] = useState<Work[]>(() => work.slice(0, 5).map((c, i) => ({ ...c, column: i < 3 ? 'week' : 'later' })));
+  const [steps, setSteps] = useState([
+    { id: 'form', title: 'Form is complete', time: 'Always first', locked: true },
+    { id: 'lead', title: 'Team lead says yes', time: '1 day' },
+    { id: 'dates', title: 'HR checks the dates', time: '2 days' },
+    { id: 'money', title: 'Finance agrees', time: '1 day' },
+  ]);
+  const [events, setEvents] = useState<N.CalendarItem[]>([
+    { id: 'ny', title: 'New Year', start: '2027-01-01', tone: 'neutral' },
+    { id: 'meera', title: 'Meera on leave', start: '2027-01-04', end: '2027-01-08' },
+    { id: 'visit', title: 'Team visit', start: '2027-01-06', time: '10:00', tone: 'info' },
+    { id: 'train', title: 'Training week', start: '2027-01-12', end: '2027-01-14', tone: 'success' },
+    { id: 'rent', title: 'Rent is due', start: '2027-01-14', tone: 'warning' },
+    { id: 'bank', title: 'Call with the bank', start: '2027-01-14', time: '15:30', tone: 'info' },
+    { id: 'lunch', title: 'Team lunch', start: '2027-01-14', time: '13:00', color: '#9b467a' },
+    { id: 'sana', title: 'Sana on leave', start: '2027-01-18', end: '2027-01-19' },
+    { id: 'launch', title: 'Product launch', start: '2027-01-20', tone: 'danger' },
+    { id: 'stock', title: 'Stock count', start: '2027-01-28', end: '2027-01-29', tone: 'info' },
+  ]);
+  const [plan, setPlan] = useState<N.TimelineWork[]>([
+    { id: 'plan', title: 'Plan the event', note: 'Done', start: '2027-01-04', end: '2027-01-17', progress: 1, icon: <Avatar name="Meera Nair" size="small" /> },
+    { id: 'place', title: 'Find a place', note: '6 of 11 done', start: '2027-01-11', end: '2027-02-14', progress: 0.55, icon: <Avatar name="Arjun Rao" size="small" /> },
+    { id: 'invite', title: 'Invite people', note: '5 of 9 done', start: '2027-01-18', end: '2027-02-21', progress: 0.55, icon: <Avatar name="Sana Khan" size="small" /> },
+    { id: 'food', title: 'Food and music', note: 'Not started', start: '2027-02-08', end: '2027-03-07', progress: 0, icon: <Avatar name="Dev Patel" size="small" /> },
+    { id: 'day', title: 'The event', note: 'Not started', start: '2027-03-08', end: '2027-03-21', progress: 0, icon: <Avatar name="Isha Bose" size="small" /> },
+    { id: 'thanks', title: 'Thank everyone', note: 'No dates yet', icon: <Avatar name="Kabir Jain" size="small" /> },
+  ]);
+  return (
+    <Group id="planning" title="Planning">
+      <p className="d-note">Move things with a mouse, a finger or the keyboard: Space picks up, the arrow keys move, Space drops.</p>
+      <Row name="Board">
+        <N.Board label="Event plan" className="d-wide" cards={cards} cardName={(c) => c.title} renderCard={(c) => <WorkCard c={c} />}
+          columns={[{ id: 'todo', title: 'To do' }, { id: 'doing', title: 'In progress', limit: 3 }, { id: 'check', title: 'Check' }, { id: 'done', title: 'Done' }]}
+          onMove={(m) => setCards((all) => N.moveCard(all, m))} canMove={(c, to) => !(to === 'done' && c.id === 'band')}
+          onCardPress={(c) => toast.show(c.title)} onAdd={(column) => setCards((all) => [...all, { id: 'new' + all.length, column, title: 'New card', who: 'Kabir Jain' }])} />
+      </Row>
+      <Row name="Board in rows">
+        <N.Board label="What comes next" className="d-wide d-rows" look="rows" cards={rows} cardName={(c) => c.title} renderCard={(c) => <WorkCard c={c} />}
+          columns={[{ id: 'week', title: 'This week' }, { id: 'later', title: 'Later' }]} onMove={(m) => setRows((all) => N.moveCard(all, m))} />
+      </Row>
+      <Row name="Drag list">
+        <N.DragList label="Approval steps" className="d-narrow" items={steps} itemId={(x) => x.id} itemName={(x) => x.title} isFixed={(x) => !!x.locked} onReorder={setSteps}
+          renderItem={(x) => <span className="d-step">{x.title}<small>{x.time}</small></span>} />
+      </Row>
+      <Row name="Event calendar">
+        <N.EventCalendar label="Team calendar" defaultMonth="2027-01" events={events} actions={<Button size="small">Add event</Button>}
+          onEventPress={(e) => toast.show(e.title)} onDayPress={(day) => toast.show('Add on ' + day)}
+          onEventMove={(e, d) => setEvents((all) => all.map((x) => (x.id === e.id ? { ...x, ...d } : x)))} />
+      </Row>
+      <Row name="Project timeline">
+        <N.ProjectTimeline label="Event plan" items={plan} showScale marks={[{ date: '2027-02-05', label: 'Tickets open' }, { date: '2027-03-19', label: 'Event day' }]} today="2027-01-20"
+          onItemPress={(i) => toast.show(i.title)} onItemChange={(i, d) => setPlan((all) => all.map((x) => (x.id === i.id ? { ...x, ...d } : x)))} />
+      </Row>
+    </Group>
+  );
+}
+
+const PAGES = [['change', 'Change the look'], ['buttons', 'Buttons'], ['forms', 'Forms'], ['feedback', 'Messages'], ['windows', 'Dialogs and menus'], ['navigation', 'Navigation'], ['data', 'People and cards'], ['charts', 'Charts'], ['planning', 'Planning'], ['override', 'Five ways to change']];
 function App() {
   const q = new URLSearchParams(location.search);
   const [theme, setTheme] = useState(q.get('theme') ?? 'blue');
@@ -192,7 +273,7 @@ function App() {
   return (
     <N.BrickoryProvider theme={theme} mode={mode as N.Mode} tokens={lab.tokens} className="d-page">
       <N.ToastProvider>
-        <N.Sidebar className="d-side" logo={<span className="d-logo">K</span>} name="Brickory" phone={{ open: menu, onClose: () => setMenu(false) }}>
+        <N.Sidebar className="d-side" logo={<span className="d-logo">B</span>} name="Brickory" phone={{ open: menu, onClose: () => setMenu(false) }}>
           {PAGES.map(([id, t]) => <N.NavItem key={id} href={'#' + id}>{t}</N.NavItem>)}
         </N.Sidebar>
         <div className="d-main">

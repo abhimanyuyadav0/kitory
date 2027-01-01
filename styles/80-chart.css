@@ -196,3 +196,82 @@
   text-align: start;
   font-weight: 400;
 }
+
+/* Bars going sideways */
+.brickory-horizontal-bar-chart__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brickory-horizontal-bar-chart-gap, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brickory-horizontal-bar-chart__row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, min(var(--brickory-horizontal-bar-chart-name-width, 150px), 40%)) minmax(24px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--brickory-radius-small);
+  background: none;
+  color: var(--brickory-color-text-default);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
+  text-align: start;
+}
+.brickory-horizontal-bar-chart__row[data-press] {
+  cursor: pointer;
+}
+.brickory-horizontal-bar-chart__row[data-press]:hover {
+  background: var(--brickory-horizontal-bar-chart-hover-bg, var(--brickory-color-bg-hover));
+}
+.brickory-horizontal-bar-chart__row:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
+  outline-offset: 2px;
+}
+.brickory-horizontal-bar-chart__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.brickory-horizontal-bar-chart__text {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.brickory-horizontal-bar-chart__track {
+  display: block;
+  height: var(--brickory-horizontal-bar-chart-bar-height, 12px);
+}
+.brickory-horizontal-bar-chart__bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+  background: var(--brickory-horizontal-bar-chart-bar, var(--brickory-chart-one, var(--brickory-color-bg-brand)));
+}
+.brickory-horizontal-bar-chart__bar[data-zero] {
+  min-width: 0;
+}
+.brickory-horizontal-bar-chart__value {
+  min-width: 2ch;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.brickory-horizontal-bar-chart__empty {
+  padding: 24px 0;
+  color: var(--brickory-color-text-subtle);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
+  text-align: center;
+}
+@media (forced-colors: active) { .brickory-horizontal-bar-chart__bar { background: Highlight; forced-color-adjust: none; } }

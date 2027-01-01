@@ -136,7 +136,7 @@ A prop on the component still wins. Classes are added together.
 
 ## What CSS cannot change
 
-- Page widths where the layout changes for phones (767px for the sidebar and top bar, 600px for tables and steps, 480px for dialogs and page numbers) are fixed. Browsers do not allow variables there. Write your own `@media` rule for another width.
+- Page widths where the layout changes for phones (767px for the sidebar and top bar, 600px for tables and steps, 480px for dialogs and page numbers) are fixed. So is the 560px width of the component below which `EventCalendar` shows a list (use its `view` prop) and `ProjectTimeline` narrows its names. Browsers do not allow variables there. Write your own `@media` rule for another width.
 - Chart shapes are drawn by code. Use `height`, `color` in `series` and the chart variables.
 
 ## All {{COUNT}} component variables

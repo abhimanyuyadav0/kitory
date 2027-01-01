@@ -165,3 +165,21 @@ span.brickory-icon > svg {
 @keyframes brickory-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .brickory-popup { animation: none; } }
 @media (forced-colors: active) { .brickory-option:focus, .brickory-option[data-active] { outline: 2px solid Highlight; outline-offset: -2px; } }
+
+/* The copy that follows the pointer while something is moved. It sits in the browser's top layer. */
+.brickory-drag-ghost {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--brickory-drag-radius, var(--brickory-radius-medium));
+  background: none;
+  box-shadow: var(--brickory-drag-shadow, var(--brickory-shadow-large));
+  color: var(--brickory-color-text-default);
+  overflow: visible;
+  pointer-events: none;
+  z-index: var(--brickory-layer-toast);
+}
+[data-moving], [data-moving] * { cursor: grabbing; }

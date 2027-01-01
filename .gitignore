@@ -3,3 +3,6 @@ node_modules
 test/demo-layer.html
 dist
 demo/Brickory demo.html
+test/harness.html
+test/harness-layer.html
+test/ssr.html

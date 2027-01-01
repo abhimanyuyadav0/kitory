@@ -130,3 +130,56 @@ export function DonutChart(props: DonutChartProps) {
     </Frame>
   );
 }
+
+export interface BarRow {
+  name: string;
+  value: number;
+  /** Shown before the name, such as an `Avatar`. */
+  start?: ReactNode;
+  /** Any CSS colour for this bar only. */
+  color?: string;
+}
+export type HorizontalBarPart = 'header' | 'title' | 'note' | 'rows' | 'row' | 'name' | 'bar' | 'value';
+export interface HorizontalBarChartProps<T extends BarRow = BarRow> extends PartProps<HorizontalBarPart> {
+  title: string;
+  note?: ReactNode;
+  rows: T[];
+  sort?: 'largest' | 'smallest' | 'none';
+  /** The value of a full bar. The largest value when left out. */
+  max?: number;
+  format?: (n: number) => string;
+  onRowPress?: (row: T) => void;
+  emptyText?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}
+/** Compares named things with bars going sideways. Every bar starts at zero. */
+export function HorizontalBarChart<T extends BarRow = BarRow>(props: HorizontalBarChartProps<T>) {
+  const p = useProps('HorizontalBarChart', props) as HorizontalBarChartProps<T>;
+  const { title, note, rows, sort = 'largest', max, format = (n: number) => n.toLocaleString('en-IN'), onRowPress, emptyText = 'Nothing to show yet', className, style } = p;
+  const head = parts<HorizontalBarPart>('brickory-chart', p);
+  const s = parts<HorizontalBarPart>('brickory-horizontal-bar-chart', p);
+  const list = sort === 'none' ? rows : [...rows].sort((a, b) => (sort === 'largest' ? b.value - a.value : a.value - b.value));
+  const top = max ?? Math.max(0, ...rows.map((r) => r.value));
+  const El = (onRowPress ? 'button' : 'div') as 'button';
+  return (
+    <figure className={cx('brickory-chart brickory-card brickory-horizontal-bar-chart', className)} style={style} data-chart="horizontal-bar">
+      <figcaption {...head('header')}><span {...head('title')}>{title}</span>{note != null && <span {...head('note')}>{note}</span>}</figcaption>
+      {list.length ? (
+        <ul {...s('rows')}>
+          {list.map((r, i) => (
+            <li key={r.name + i}>
+              <El {...s('row')} {...(onRowPress ? { type: 'button' as const, 'data-press': true, onClick: () => onRowPress(r) } : {})}>
+                <span {...s('name')}>{r.start}<span className="brickory-horizontal-bar-chart__text">{r.name}</span></span>
+                <span className="brickory-horizontal-bar-chart__track" aria-hidden>
+                  <span {...s('bar')} data-zero={!(r.value > 0) || undefined} style={{ width: (top > 0 ? Math.max(0, Math.min(1, r.value / top)) : 0) * 100 + '%', ...(r.color ? { background: r.color } : undefined), ...p.styles?.bar }} />
+                </span>
+                <span {...s('value')}>{format(r.value)}</span>
+              </El>
+            </li>
+          ))}
+        </ul>
+      ) : <div className="brickory-horizontal-bar-chart__empty">{emptyText}</div>}
+    </figure>
+  );
+}
