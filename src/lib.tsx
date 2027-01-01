@@ -20,7 +20,7 @@ export type AsProp = {
   as?: ElementType;
 };
 
-/** Returns class and style for an inner part: `kitory-button__label` plus yours. */
+/** Returns class and style for an inner part: `brickory-button__label` plus yours. */
 export function parts<P extends string>(base: string, p: PartProps<P>) {
   return (name: P, extra?: ClassValue) => ({
     className: cx(`${base}__${name}`, extra, p.classNames?.[name]),
@@ -96,7 +96,7 @@ export function usePlacement(open: boolean, anchor: RefObject<HTMLElement | null
       p.style.setProperty('--_anchor-width', r.width + 'px');
       const w = p.offsetWidth;
       const h = p.offsetHeight;
-      const gap = parseFloat(getComputedStyle(p).getPropertyValue('--kitory-popup-gap')) || 4;
+      const gap = parseFloat(getComputedStyle(p).getPropertyValue('--brickory-popup-gap')) || 4;
       const W = document.documentElement.clientWidth;
       const H = window.innerHeight;
       let side = wantSide;
@@ -143,14 +143,14 @@ export function moveFocus(e: React.KeyboardEvent, selector: string, axis: 'x' | 
 
 declare module 'react' {
   interface CSSProperties {
-    /** Kitory variables are allowed in any `style`. */
-    [kitory: `--kitory-${string}`]: string | number | undefined;
+    /** Brickory variables are allowed in any `style`. */
+    [brickory: `--brickory-${string}`]: string | number | undefined;
   }
 }
 
 /* ---------- provider ---------- */
 /** Your own default props, by component name. */
-export interface KitoryDefaults {
+export interface BrickoryDefaults {
   Accordion?: Partial<import('./navigation.js').AccordionProps>;
   Alert?: Partial<import('./feedback.js').AlertProps>;
   Avatar?: Partial<import('./data.js').AvatarProps>;
@@ -219,15 +219,15 @@ type AnyProps = Record<string, unknown>;
 
 interface Context {
   /** Default props for every component, for example `{ Button: { size: 'small' } }`. */
-  defaults: KitoryDefaults;
+  defaults: BrickoryDefaults;
   icons: Partial<Record<IconName, ReactNode>>;
   mode?: Mode;
 }
-const KitoryContext = createContext<Context>({ defaults: {}, icons: {} });
+const BrickoryContext = createContext<Context>({ defaults: {}, icons: {} });
 
-export interface KitoryProviderProps {
+export interface BrickoryProviderProps {
   children: ReactNode;
-  /** A built-in theme, or the name of your own: `[data-kitory-theme="mine"] { --kitory-brand-600: … }`. */
+  /** A built-in theme, or the name of your own: `[data-brickory-theme="mine"] { --brickory-brand-600: … }`. */
   theme?: Theme;
   mode?: Mode;
   /** Default props by component name. A prop set on the component itself still wins. */
@@ -246,34 +246,34 @@ function checkStyles(root: HTMLElement) {
   if (checked || typeof process === 'undefined' || process.env.NODE_ENV === 'production') return;
   checked = true;
   const css = getComputedStyle(root);
-  if (!css.getPropertyValue('--kitory-text-body')) return console.warn('Kitory: no styles found. Add: import "kitory/styles.css"');
+  if (!css.getPropertyValue('--brickory-text-body')) return console.warn('Brickory: no styles found. Add: import "brickory/styles.css"');
   const b = document.createElement('button');
-  b.className = 'kitory-button';
+  b.className = 'brickory-button';
   b.style.cssText = 'position:absolute;visibility:hidden';
   root.appendChild(b);
-  if (getComputedStyle(b).paddingLeft === '0px' && !css.getPropertyValue('--kitory-button-padding'))
-    console.warn('Kitory: a reset in your project removes the padding of components. Import "kitory/styles.css" instead of "kitory/styles.layer.css", or put your reset in a layer: @layer reset { … }');
+  if (getComputedStyle(b).paddingLeft === '0px' && !css.getPropertyValue('--brickory-button-padding'))
+    console.warn('Brickory: a reset in your project removes the padding of components. Import "brickory/styles.css" instead of "brickory/styles.layer.css", or put your reset in a layer: @layer reset { … }');
   b.remove();
 }
 
 /** Sets the theme and mode for everything inside it. You can put one inside another. */
-export function KitoryProvider({ children, theme, mode, defaults, icons, tokens, className, style }: KitoryProviderProps) {
-  const parent = useContext(KitoryContext);
+export function BrickoryProvider({ children, theme, mode, defaults, icons, tokens, className, style }: BrickoryProviderProps) {
+  const parent = useContext(BrickoryContext);
   const value = useMemo(() => {
     const merged = { ...parent.defaults } as Record<string, AnyProps>;
     for (const [k, v] of Object.entries(defaults ?? {})) merged[k] = mergeProps(merged[k] ?? {}, v ?? {});
-    return { defaults: merged as KitoryDefaults, icons: { ...parent.icons, ...icons }, mode: mode ?? parent.mode };
+    return { defaults: merged as BrickoryDefaults, icons: { ...parent.icons, ...icons }, mode: mode ?? parent.mode };
   }, [parent, defaults, icons, mode]);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => { if (root.current) checkStyles(root.current); }, []);
   const vars: Record<string, string | number> = {};
-  for (const k in tokens) vars['--kitory-' + k] = tokens[k];
+  for (const k in tokens) vars['--brickory-' + k] = tokens[k];
   return (
-    <KitoryContext.Provider value={value}>
-      <div ref={root} className={cx('kitory-root', className)} style={{ ...vars, ...style } as CSSProperties} data-kitory-theme={theme} data-kitory-mode={mode ?? (theme ? parent.mode : undefined)}>
+    <BrickoryContext.Provider value={value}>
+      <div ref={root} className={cx('brickory-root', className)} style={{ ...vars, ...style } as CSSProperties} data-brickory-theme={theme} data-brickory-mode={mode ?? (theme ? parent.mode : undefined)}>
         {children}
       </div>
-    </KitoryContext.Provider>
+    </BrickoryContext.Provider>
   );
 }
 
@@ -292,9 +292,9 @@ function mergeProps(base: AnyProps, own: AnyProps): AnyProps {
   if (base.styles && own.styles) out.styles = { ...(base.styles as object), ...(own.styles as object) };
   return out;
 }
-/** Adds the project's default props from `KitoryProvider`. */
-export function useProps<T extends object>(name: keyof KitoryDefaults, props: T): NoInfer<T> {
-  const { defaults } = useContext(KitoryContext);
+/** Adds the project's default props from `BrickoryProvider`. */
+export function useProps<T extends object>(name: keyof BrickoryDefaults, props: T): NoInfer<T> {
+  const { defaults } = useContext(BrickoryContext);
   return defaults[name] ? (mergeProps(defaults[name] as AnyProps, props as AnyProps) as NoInfer<T>) : (props as NoInfer<T>);
 }
 
@@ -342,12 +342,12 @@ export interface IconProps {
   label?: string;
 }
 export function Icon({ name, size, className, style, label }: IconProps) {
-  const custom = useContext(KitoryContext).icons[name];
-  const s = size !== undefined ? ({ '--kitory-icon-size': typeof size === 'number' ? size + 'px' : size, ...style } as CSSProperties) : style;
+  const custom = useContext(BrickoryContext).icons[name];
+  const s = size !== undefined ? ({ '--brickory-icon-size': typeof size === 'number' ? size + 'px' : size, ...style } as CSSProperties) : style;
   const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true as const };
-  if (custom) return <span className={cx('kitory-icon', className)} style={s} data-icon={name} {...a11y}>{custom}</span>;
+  if (custom) return <span className={cx('brickory-icon', className)} style={s} data-icon={name} {...a11y}>{custom}</span>;
   return (
-    <svg className={cx('kitory-icon', className)} style={s} data-icon={name} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...a11y}>
+    <svg className={cx('brickory-icon', className)} style={s} data-icon={name} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...a11y}>
       {P[name].map((d) => <path key={d} d={d} />)}
     </svg>
   );

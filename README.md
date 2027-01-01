@@ -1,4 +1,4 @@
-# Kitory for React
+# Brickory for React
 
 React components in plain CSS. Your project can change any of it: one colour everywhere, or a single label inside a single button. You never need `!important`.
 
@@ -10,19 +10,19 @@ React components in plain CSS. Your project can change any of it: one colour eve
 ## Start
 
 ```bash
-npm install ./kitory-0.1.0.tgz
+npm install ./brickory-0.1.0.tgz
 ```
 
 ```tsx
-import 'kitory/styles.css';
+import 'brickory/styles.css';
 import './my-styles.css'; // yours comes after
-import { KitoryProvider, Button } from 'kitory';
+import { BrickoryProvider, Button } from 'brickory';
 
 export default function App() {
   return (
-    <KitoryProvider theme="blue" mode="light">
+    <BrickoryProvider theme="blue" mode="light">
       <Button onClick={() => alert('Saved')}>Save changes</Button>
-    </KitoryProvider>
+    </BrickoryProvider>
   );
 }
 ```
@@ -36,23 +36,23 @@ Make `app/providers.tsx`:
 ```tsx
 'use client';
 import Link from 'next/link';
-import { NavLinks, KitoryProvider, ToastProvider } from 'kitory';
+import { NavLinks, BrickoryProvider, ToastProvider } from 'brickory';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <KitoryProvider theme="blue" mode="system">
+    <BrickoryProvider theme="blue" mode="system">
       <NavLinks linkAs={Link}>
         <ToastProvider>{children}</ToastProvider>
       </NavLinks>
-    </KitoryProvider>
+    </BrickoryProvider>
   );
 }
 ```
 
-Use it in `app/layout.tsx`, with the Kitory styles above your own:
+Use it in `app/layout.tsx`, with the Brickory styles above your own:
 
 ```tsx
-import 'kitory/styles.css';
+import 'brickory/styles.css';
 import './globals.css';
 import { Providers } from './providers';
 
@@ -71,9 +71,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 | Your project | Import |
 | --- | --- |
-| Plain CSS, CSS Modules, Sass, Tailwind 3 | `kitory/styles.css` |
-| Tailwind 4, or you use `@layer` yourself | `kitory/styles.layer.css` |
-| You only want a few components | `kitory/css/tokens.css`, `kitory/css/base.css`, then for example `kitory/css/button.css` |
+| Plain CSS, CSS Modules, Sass, Tailwind 3 | `brickory/styles.css` |
+| Tailwind 4, or you use `@layer` yourself | `brickory/styles.layer.css` |
+| You only want a few components | `brickory/css/tokens.css`, `brickory/css/base.css`, then for example `brickory/css/button.css` |
 
 While you develop, the console tells you if the styles are missing or if a reset has flattened them.
 
@@ -82,7 +82,7 @@ While you develop, the console tells you if the styles are missing or if a reset
 The design uses Anek Latin. It is not inside the package. Add it with `next/font/google` or `npm install @fontsource-variable/anek-latin`, or use your own:
 
 ```css
-:root { --kitory-font-family: var(--my-font), sans-serif; }
+:root { --brickory-font-family: var(--my-font), sans-serif; }
 ```
 
 Sizes are in `rem`, so they follow the text size people choose in their browser.
@@ -93,13 +93,13 @@ See [OVERRIDES.md](./OVERRIDES.md). The short version:
 
 ```css
 /* everywhere */
-:root, .kitory-root { --kitory-color-bg-brand: #7a1f5c; --kitory-radius-medium: 4px; }
+:root, .brickory-root { --brickory-color-bg-brand: #7a1f5c; --brickory-radius-medium: 4px; }
 
 /* all buttons */
-:root { --kitory-button-radius: 999px; }
+:root { --brickory-button-radius: 999px; }
 
 /* any part, as normal CSS */
-.kitory-dialog .kitory-overlay__title { text-transform: uppercase; }
+.brickory-dialog .brickory-overlay__title { text-transform: uppercase; }
 ```
 
 ```tsx

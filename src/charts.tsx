@@ -13,7 +13,7 @@ interface Base extends PartProps<ChartPart> {
   className?: string;
   style?: CSSProperties;
 }
-const colour = (i: number, one: boolean, own?: string) => own ?? (one ? 'var(--kitory-chart-one, var(--kitory-color-bg-brand))' : `var(--kitory-color-chart-${(i % 4) + 1})`);
+const colour = (i: number, one: boolean, own?: string) => own ?? (one ? 'var(--brickory-chart-one, var(--brickory-color-bg-brand))' : `var(--brickory-color-chart-${(i % 4) + 1})`);
 /** A round number at or above the largest value. */
 export const niceMax = (n: number) => {
   if (n <= 0) return 1;
@@ -32,13 +32,13 @@ function useWidth() {
   return [ref, w] as const;
 }
 function Frame({ kind, title, note, legend, children, table, tableLabel = 'Show as table', className, style, classNames, styles }: Omit<Base, 'format' | 'height'> & { kind: string; legend?: { name: string; color: string }[]; children: ReactNode; table: { head: string[]; rows: string[][] } }) {
-  const s = parts<ChartPart>('kitory-chart', { classNames, styles });
+  const s = parts<ChartPart>('brickory-chart', { classNames, styles });
   return (
-    <figure className={cx('kitory-chart kitory-card', className)} style={style} data-chart={kind}>
+    <figure className={cx('brickory-chart brickory-card', className)} style={style} data-chart={kind}>
       <figcaption {...s('header')}><span {...s('title')}>{title}</span>{note != null && <span {...s('note')}>{note}</span>}</figcaption>
       {legend && <div {...s('legend')}>{legend.map((l) => <span key={l.name}><i style={{ background: l.color }} />{l.name}</span>)}</div>}
       {children}
-      <details className="kitory-chart__table"><summary>{tableLabel}</summary><table><thead><tr>{table.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></details>
+      <details className="brickory-chart__table"><summary>{tableLabel}</summary><table><thead><tr>{table.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></details>
     </figure>
   );
 }
@@ -49,7 +49,7 @@ function XY({ kind, ...p }: XYChartProps & { kind: 'bar' | 'line' }) {
   const [ref, w] = useWidth();
   const [at, setAt] = useState<number | null>(null);
   const id = useId();
-  const s = parts<ChartPart>('kitory-chart', { classNames, styles });
+  const s = parts<ChartPart>('brickory-chart', { classNames, styles });
   const one = series.length === 1;
   const top = max ?? niceMax(Math.max(0, ...series.flatMap((x) => x.values.map((v) => v ?? 0))));
   const ticks = [0, top / 2, top];
@@ -69,21 +69,21 @@ function XY({ kind, ...p }: XYChartProps & { kind: 'bar' | 'line' }) {
         onPointerLeave={() => setAt(null)} onBlur={() => setAt(null)}
         onKeyDown={(e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); setAt(Math.max(0, Math.min(labels.length - 1, (at ?? (d > 0 ? -1 : labels.length)) + d))); } }}>
         <svg width={w} height={h + t0 + 26} aria-hidden>
-          {ticks.map((t) => <g key={t}><line className="kitory-chart__grid" x1={left} x2={w} y1={Y(t)} y2={Y(t)} /><text className="kitory-chart__tick" x={0} y={Y(t) + 4}>{format(t)}</text></g>)}
-          {labels.map((l, i) => i % every === 0 && <text key={i} className="kitory-chart__tick" x={X(i)} y={t0 + h + 20} textAnchor="middle">{l}</text>)}
-          {kind === 'line' && at !== null && <line className="kitory-chart__cross" x1={X(at)} x2={X(at)} y1={t0} y2={t0 + h} />}
+          {ticks.map((t) => <g key={t}><line className="brickory-chart__grid" x1={left} x2={w} y1={Y(t)} y2={Y(t)} /><text className="brickory-chart__tick" x={0} y={Y(t) + 4}>{format(t)}</text></g>)}
+          {labels.map((l, i) => i % every === 0 && <text key={i} className="brickory-chart__tick" x={X(i)} y={t0 + h + 20} textAnchor="middle">{l}</text>)}
+          {kind === 'line' && at !== null && <line className="brickory-chart__cross" x1={X(at)} x2={X(at)} y1={t0} y2={t0 + h} />}
           {kind === 'bar' && series.map((x, k) => x.values.map((v, i) => {
             if (!v) return null;
             const bx = X(i) - (bw * series.length + 2 * (series.length - 1)) / 2 + k * (bw + 2), y = Y(v), r = Math.min(4, bw / 2, t0 + h - y);
-            return <path key={k + '-' + i} className="kitory-chart__bar" data-dim={(at !== null && at !== i) || undefined} style={{ fill: cols[k] }} d={`M${bx} ${t0 + h}V${y + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${t0 + h}z`} />;
+            return <path key={k + '-' + i} className="brickory-chart__bar" data-dim={(at !== null && at !== i) || undefined} style={{ fill: cols[k] }} d={`M${bx} ${t0 + h}V${y + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${t0 + h}z`} />;
           }))}
-          {kind === 'bar' && one && at === null && series[0].values[best] ? <text className="kitory-chart__value" x={X(best)} y={Y(series[0].values[best]!) - 6} textAnchor="middle">{format(series[0].values[best]!)}</text> : null}
+          {kind === 'bar' && one && at === null && series[0].values[best] ? <text className="brickory-chart__value" x={X(best)} y={Y(series[0].values[best]!) - 6} textAnchor="middle">{format(series[0].values[best]!)}</text> : null}
           {kind === 'line' && series.map((x, k) => {
             let pen = 'M';
             const d = x.values.map((v, i) => { if (v == null) { pen = 'M'; return ''; } const c = `${pen}${X(i)} ${Y(v)}`; pen = 'L'; return c; }).join('');
             const last = x.values.reduce<number>((b, v, i) => (v != null ? i : b), 0);
             const dot = at ?? last;
-            return <g key={k}><path className="kitory-chart__line" style={{ stroke: cols[k] }} d={d} />{x.values[dot] != null && <circle className="kitory-chart__dot" style={{ fill: cols[k] }} cx={X(dot)} cy={Y(x.values[dot]!)} r={5} />}{lineLabel && x.values[last] != null && <text className="kitory-chart__value" x={X(last)} y={Y(x.values[last]!) - 12} textAnchor="middle">{format(x.values[last]!)}</text>}</g>;
+            return <g key={k}><path className="brickory-chart__line" style={{ stroke: cols[k] }} d={d} />{x.values[dot] != null && <circle className="brickory-chart__dot" style={{ fill: cols[k] }} cx={X(dot)} cy={Y(x.values[dot]!)} r={5} />}{lineLabel && x.values[last] != null && <text className="brickory-chart__value" x={X(last)} y={Y(x.values[last]!) - 12} textAnchor="middle">{format(x.values[last]!)}</text>}</g>;
           })}
         </svg>
         {at !== null && (
@@ -114,18 +114,18 @@ export function DonutChart(props: DonutChartProps) {
   const pct = (v: number) => Math.round((v / sum) * 100) + '%';
   return (
     <Frame {...p} kind="donut" table={{ head: ['', 'Value', 'Share'], rows: list.map((x) => [x.name, format(x.value), pct(x.value)]) }}>
-      <div className="kitory-chart__donut">
-        <div className="kitory-chart__ring" style={{ width: height, height }}>
+      <div className="brickory-chart__donut">
+        <div className="brickory-chart__ring" style={{ width: height, height }}>
           <svg viewBox="0 0 100 100" role="img" aria-label={list.map((x) => `${x.name} ${pct(x.value)}`).join(', ')}>
             {list.map((x, i) => {
               const l = (x.value / sum) * len, o = from;
               from += l;
-              return <circle key={x.name} className="kitory-chart__bar" data-dim={(at !== null && at !== i) || undefined} cx={50} cy={50} r={R} fill="none" strokeWidth={14} style={{ stroke: colour(i, false, x.color) }} strokeDasharray={`${Math.max(0, l - (list.length > 1 ? 1 : 0))} ${len}`} strokeDashoffset={-o} transform="rotate(-90 50 50)" onPointerEnter={() => setAt(i)} onPointerLeave={() => setAt(null)} />;
+              return <circle key={x.name} className="brickory-chart__bar" data-dim={(at !== null && at !== i) || undefined} cx={50} cy={50} r={R} fill="none" strokeWidth={14} style={{ stroke: colour(i, false, x.color) }} strokeDasharray={`${Math.max(0, l - (list.length > 1 ? 1 : 0))} ${len}`} strokeDashoffset={-o} transform="rotate(-90 50 50)" onPointerEnter={() => setAt(i)} onPointerLeave={() => setAt(null)} />;
             })}
           </svg>
-          <div className="kitory-chart__center"><strong>{at !== null ? pct(list[at].value) : (center ?? format(sum))}</strong><span>{at !== null ? list[at].name : centerNote}</span></div>
+          <div className="brickory-chart__center"><strong>{at !== null ? pct(list[at].value) : (center ?? format(sum))}</strong><span>{at !== null ? list[at].name : centerNote}</span></div>
         </div>
-        <ul className="kitory-chart__parts">{list.map((x, i) => <li key={x.name} onPointerEnter={() => setAt(i)} onPointerLeave={() => setAt(null)}><span><i style={{ background: colour(i, false, x.color) }} />{x.name}</span><strong>{format(x.value)}, {pct(x.value)}</strong></li>)}</ul>
+        <ul className="brickory-chart__parts">{list.map((x, i) => <li key={x.name} onPointerEnter={() => setAt(i)} onPointerLeave={() => setAt(null)}><span><i style={{ background: colour(i, false, x.color) }} />{x.name}</span><strong>{format(x.value)}, {pct(x.value)}</strong></li>)}</ul>
       </div>
     </Frame>
   );

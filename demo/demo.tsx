@@ -17,7 +17,7 @@ function Lab({ set }: { set: (v: { tokens: Record<string, string>; css: string }
   const [h, setH] = useState(40);
   const [on, setOn] = useState(false);
   const tokens = { 'color-bg-brand': c, 'color-bg-brand-hover': `color-mix(in srgb, ${c} 85%, black)`, 'color-text-on-brand': '#FFFFFF', 'color-border-brand': c, 'radius-medium': r + 'px', 'control-medium': h + 'px' };
-  const css = `.kitory-root {\n${Object.entries(tokens).map(([k, v]) => `  --kitory-${k}: ${v};`).join('\n')}\n}`;
+  const css = `.brickory-root {\n${Object.entries(tokens).map(([k, v]) => `  --brickory-${k}: ${v};`).join('\n')}\n}`;
   const push = (o: boolean, t = tokens) => set({ tokens: o ? t : {}, css });
   return (
     <div className="d-lab">
@@ -117,7 +117,7 @@ function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: s
       <Group id="navigation" title="Navigation">
         <div className="d-app">
           {(['page', 'dark'] as const).map((look, i) => (
-            <N.Sidebar key={look} look={look} narrow={i === 1} logo={<span className="d-logo">K</span>} name="Kitory" aria-label={'Example ' + look}
+            <N.Sidebar key={look} look={look} narrow={i === 1} logo={<span className="d-logo">K</span>} name="Brickory" aria-label={'Example ' + look}
               top={<N.Menu trigger={<N.CompanySwitcher name="Lotus Foods" note="42 people" />} items={[{ label: 'Lotus Foods' }, { label: 'Kite Studio' }]} />}
               bottom={<N.NavItem icon={<I name="lock" />}>Settings</N.NavItem>} person={<N.Person name="Meera Nair" role="HR lead" size="small" />}>
               <N.NavItem icon={<I name="folder" />} active={nav === 'Home'} onClick={() => setNav('Home')}>Home</N.NavItem>
@@ -173,10 +173,10 @@ function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: s
         <p className="d-note">The same button each time. Nothing here uses !important.</p>
         <Row name="As it comes"><Button className="t-plain">Save changes</Button></Row>
         <Row name="Your class"><Button className="my-button t-class">Save changes</Button></Row>
-        <Row name="A variable on one button"><Button className="t-var" style={{ '--kitory-button-radius': '999px', '--kitory-button-primary-bg': '#0F6B4F', '--kitory-button-primary-text': '#fff' }}>Save changes</Button></Row>
+        <Row name="A variable on one button"><Button className="t-var" style={{ '--brickory-button-radius': '999px', '--brickory-button-primary-bg': '#0F6B4F', '--brickory-button-primary-text': '#fff' }}>Save changes</Button></Row>
         <Row name="Only the label"><Button className="t-part" classNames={{ label: 'my-label' }} styles={{ start: { opacity: 0.6 } }} start={<I name="check" />}>Save changes</Button></Row>
         <Row name="Everything inside a box"><div className="my-box"><Button className="t-box">Save changes</Button><Badge tone="brand">New</Badge><N.Switch label="On" defaultChecked /></div></Row>
-        <Row name="Your own theme, sizes and icons"><N.KitoryProvider theme="mine" defaults={{ Button: { size: 'large' } }} icons={{ check: <b>✓</b> }}><div className="d-line"><Button className="t-theme" start={<I name="check" />}>Save changes</Button><N.Checkbox label="Chosen" defaultChecked /></div></N.KitoryProvider></Row>
+        <Row name="Your own theme, sizes and icons"><N.BrickoryProvider theme="mine" defaults={{ Button: { size: 'large' } }} icons={{ check: <b>✓</b> }}><div className="d-line"><Button className="t-theme" start={<I name="check" />}>Save changes</Button><N.Checkbox label="Chosen" defaultChecked /></div></N.BrickoryProvider></Row>
       </Group>
     </>
   );
@@ -190,19 +190,19 @@ function App() {
   const [lab, setLab] = useState<{ tokens: Record<string, string> }>({ tokens: {} });
   const [menu, setMenu] = useState(false);
   return (
-    <N.KitoryProvider theme={theme} mode={mode as N.Mode} tokens={lab.tokens} className="d-page">
+    <N.BrickoryProvider theme={theme} mode={mode as N.Mode} tokens={lab.tokens} className="d-page">
       <N.ToastProvider>
-        <N.Sidebar className="d-side" logo={<span className="d-logo">K</span>} name="Kitory" phone={{ open: menu, onClose: () => setMenu(false) }}>
+        <N.Sidebar className="d-side" logo={<span className="d-logo">K</span>} name="Brickory" phone={{ open: menu, onClose: () => setMenu(false) }}>
           {PAGES.map(([id, t]) => <N.NavItem key={id} href={'#' + id}>{t}</N.NavItem>)}
         </N.Sidebar>
         <div className="d-main">
           <N.TopBar className="d-top" sticky onMenu={() => setMenu(true)} actions={<>
             <N.Select aria-label="Theme" size="small" value={theme} onChange={(e) => setTheme(e.target.value)} options={[{ value: 'blue', label: 'Blue' }, { value: 'green', label: 'Green' }, { value: 'brick', label: 'Brick' }, { value: 'ink', label: 'Ink' }]} />
             <N.Switch label="Dark" checked={mode === 'dark'} onChange={(e) => setMode(e.target.checked ? 'dark' : 'light')} /></>} />
-          <main><h1>Kitory for React</h1><p className="d-note">Every component in the package, working. Change the theme or turn on dark at the top.</p><Demo setLab={setLab} /></main>
+          <main><h1>Brickory for React</h1><p className="d-note">Every component in the package, working. Change the theme or turn on dark at the top.</p><Demo setLab={setLab} /></main>
         </div>
       </N.ToastProvider>
-    </N.KitoryProvider>
+    </N.BrickoryProvider>
   );
 }
 createRoot(document.getElementById('app')!).render(<App />);

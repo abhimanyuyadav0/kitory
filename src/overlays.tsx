@@ -31,7 +31,7 @@ function Overlay({ base, data, handle, ...p }: OverlayProps & { base: string; da
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [shown, setShown] = useState(open);
-  const s = parts<OverlayPart>('kitory-overlay', { classNames, styles });
+  const s = parts<OverlayPart>('brickory-overlay', { classNames, styles });
   if (open && !shown) setShown(true);
   useEffect(() => {
     const d = ref.current;
@@ -51,20 +51,20 @@ function Overlay({ base, data, handle, ...p }: OverlayProps & { base: string; da
   useEffect(() => {
     if (!shown) return;
     const b = document.documentElement;
-    if (!locks++) b.classList.add('kitory-no-scroll');
-    return () => { if (!--locks) b.classList.remove('kitory-no-scroll'); };
+    if (!locks++) b.classList.add('brickory-no-scroll');
+    return () => { if (!--locks) b.classList.remove('brickory-no-scroll'); };
   }, [shown]);
   if (!shown) return null;
   return (
-    <dialog ref={ref} className={cx('kitory-overlay', base, className)} style={style} {...data}
+    <dialog ref={ref} className={cx('brickory-overlay', base, className)} style={style} {...data}
       aria-label={p['aria-label']} aria-labelledby={title != null ? id + '-t' : undefined} aria-describedby={message != null ? id + '-m' : undefined}
       onCancel={(e) => { if (e.target !== e.currentTarget) return; e.preventDefault(); if (dismissable) onClose(); }}
       onPointerDown={(e) => { if (dismissable && e.target === e.currentTarget) onClose(); }}>
       <div {...s('panel')}>
-        {handle && <span className="kitory-overlay__handle" aria-hidden />}
+        {handle && <span className="brickory-overlay__handle" aria-hidden />}
         {(title != null || !hideClose) && (
           <div {...s('header')}>
-            <div className="kitory-overlay__text">
+            <div className="brickory-overlay__text">
               {title != null && <h2 {...s('title')} id={id + '-t'}>{title}</h2>}
               {message != null && <p {...s('message')} id={id + '-m'}>{message}</p>}
             </div>
@@ -81,7 +81,7 @@ export interface DialogProps extends OverlayProps { size?: 'small' | 'medium' | 
 /** Also called a modal. */
 export function Dialog(props: DialogProps) {
   const { size = 'medium', ...p } = useProps('Dialog', props);
-  return <Overlay {...p} base="kitory-dialog" data={{ 'data-size': size }} />;
+  return <Overlay {...p} base="brickory-dialog" data={{ 'data-size': size }} />;
 }
 export interface ConfirmDialogProps extends Omit<DialogProps, 'footer'> {
   confirmLabel: string;
@@ -105,10 +105,10 @@ export interface SidePanelProps extends OverlayProps { side?: 'left' | 'right'; 
 /** Also called offcanvas or drawer. */
 export function SidePanel(props: SidePanelProps) {
   const { side = 'right', size = 'medium', ...p } = useProps('SidePanel', props);
-  return <Overlay {...p} base="kitory-side-panel" data={{ 'data-side': side, 'data-size': size }} />;
+  return <Overlay {...p} base="brickory-side-panel" data={{ 'data-side': side, 'data-size': size }} />;
 }
 export function BottomSheet(props: OverlayProps) {
-  return <Overlay {...useProps('BottomSheet', props)} base="kitory-bottom-sheet" handle />;
+  return <Overlay {...useProps('BottomSheet', props)} base="brickory-bottom-sheet" handle />;
 }
 
 /* ---------- Popover, menu, tooltip ---------- */
@@ -119,14 +119,14 @@ function usePop(p: PopBase) {
   const root = useRef<HTMLSpanElement>(null);
   const pop = useRef<HTMLDivElement>(null);
   const place = usePlacement(open, root, pop, { align: p.align });
-  const back = () => root.current?.querySelector<HTMLElement>('[data-kitory-trigger]')?.focus();
+  const back = () => root.current?.querySelector<HTMLElement>('[data-brickory-trigger]')?.focus();
   useDismiss(open, [root], () => { const had = pop.current?.contains(document.activeElement); setOpen(false); if (had) back(); });
   return { open, setOpen, root, pop, side: place.side, align: place.align, back };
 }
 const trigger = (el: Trigger, more: Record<string, unknown>) => {
   if (!isValidElement(el)) throw new Error('The trigger must be one element, such as <Button>');
   const own = el.props as Record<string, any>;
-  return cloneElement(el, { ...more, 'data-kitory-trigger': '', onClick: (e: any) => { own.onClick?.(e); (more.onClick as any)?.(e); } } as Record<string, unknown>);
+  return cloneElement(el, { ...more, 'data-brickory-trigger': '', onClick: (e: any) => { own.onClick?.(e); (more.onClick as any)?.(e); } } as Record<string, unknown>);
 };
 export interface PopoverProps extends PopBase, PartProps<'header' | 'title' | 'body'> {
   trigger: Trigger;
@@ -138,14 +138,14 @@ export function Popover(props: PopoverProps) {
   const p = useProps('Popover', props);
   const { open, setOpen, root, pop, side, align, back } = usePop(p);
   const id = useId();
-  const s = parts('kitory-popover', p);
+  const s = parts('brickory-popover', p);
   const close = () => { setOpen(false); back(); };
   useEffect(() => { if (open) pop.current?.focus(); }, [open, pop]);
   return (
-    <span ref={root} className="kitory-anchor kitory-anchor--inline">
+    <span ref={root} className="brickory-anchor brickory-anchor--inline">
       {trigger(p.trigger, { onClick: () => setOpen(!open), 'aria-expanded': open, 'aria-haspopup': 'dialog', 'aria-controls': open ? id : undefined })}
       {open && (
-        <div ref={pop} id={id} tabIndex={-1} role="dialog" aria-label={typeof p.title === 'string' ? p.title : undefined} className={cx('kitory-popup kitory-popup--plain kitory-popover', p.className)} style={p.style} data-side={side} data-align={align}>
+        <div ref={pop} id={id} tabIndex={-1} role="dialog" aria-label={typeof p.title === 'string' ? p.title : undefined} className={cx('brickory-popup brickory-popup--plain brickory-popover', p.className)} style={p.style} data-side={side} data-align={align}>
           {p.title != null && <div {...s('header')}><div {...s('title')}>{p.title}</div><IconButton size="small" label={p.closeLabel ?? 'Close'} onClick={close}><Icon name="x" /></IconButton></div>}
           <div {...s('body')}>{typeof p.children === 'function' ? p.children(close) : p.children}</div>
         </div>
@@ -172,15 +172,15 @@ export interface MenuProps extends PopBase, PartProps<'item' | 'icon' | 'label' 
 export function Menu(props: MenuProps) {
   const p = useProps('Menu', props);
   const { open, setOpen, root, pop, side, align, back } = usePop(p);
-  const s = parts('kitory-menu', p);
+  const s = parts('brickory-menu', p);
   const letters = useRef({ t: '', at: 0 });
   const sel = '[role=menuitem]:not([aria-disabled=true])';
   useEffect(() => { if (open) pop.current?.querySelector<HTMLElement>(sel)?.focus(); }, [open, pop]);
   return (
-    <span ref={root} className="kitory-anchor kitory-anchor--inline">
+    <span ref={root} className="brickory-anchor brickory-anchor--inline">
       {trigger(p.trigger, { onClick: () => setOpen(!open), 'aria-expanded': open, 'aria-haspopup': 'menu', onKeyDown: (e: React.KeyboardEvent) => { (p.trigger.props as any).onKeyDown?.(e); if (e.key === 'ArrowDown' && !open) { e.preventDefault(); setOpen(true); } } })}
       {open && (
-        <div ref={pop} role="menu" className={cx('kitory-popup kitory-menu', p.className)} style={p.style} data-side={side} data-align={align}
+        <div ref={pop} role="menu" className={cx('brickory-popup brickory-menu', p.className)} style={p.style} data-side={side} data-align={align}
           onKeyDown={(e) => {
             if (moveFocus(e, sel)) return;
             if (e.key === 'Tab') setOpen(false);
@@ -197,7 +197,7 @@ export function Menu(props: MenuProps) {
             if ('heading' in m) return <div key={i} {...s('heading')}>{m.heading}</div>;
             const El = (m.href ? 'a' : 'button') as 'button';
             return (
-              <El key={m.key ?? i} {...(m.href ? { href: m.href } : { type: 'button' as const })} role="menuitem" tabIndex={-1} aria-disabled={m.disabled || undefined} data-danger={m.danger || undefined} className={cx(s('item').className, 'kitory-option', m.className)} style={s('item').style}
+              <El key={m.key ?? i} {...(m.href ? { href: m.href } : { type: 'button' as const })} role="menuitem" tabIndex={-1} aria-disabled={m.disabled || undefined} data-danger={m.danger || undefined} className={cx(s('item').className, 'brickory-option', m.className)} style={s('item').style}
                 onPointerMove={(e) => { if (!m.disabled) e.currentTarget.focus({ preventScroll: true }); }}
                 onClick={(e) => { if (m.disabled) return e.preventDefault(); setOpen(false); back(); m.onPress?.(); }}>
                 {m.icon != null && <span {...s('icon')}>{m.icon}</span>}
@@ -224,9 +224,9 @@ export function Tooltip(props: TooltipProps) {
   const hide = () => { clearTimeout(t.current); setOpen(false); };
   useEffect(() => () => clearTimeout(t.current), []);
   return (
-    <span ref={root} className="kitory-anchor kitory-anchor--inline" onPointerEnter={(e) => e.pointerType !== 'touch' && show(delay)} onPointerLeave={hide} onFocus={(e) => e.target.matches(':focus-visible') && show(0)} onBlur={hide} onKeyDown={(e) => e.key === 'Escape' && hide()} onPointerDown={hide}>
+    <span ref={root} className="brickory-anchor brickory-anchor--inline" onPointerEnter={(e) => e.pointerType !== 'touch' && show(delay)} onPointerLeave={hide} onFocus={(e) => e.target.matches(':focus-visible') && show(0)} onBlur={hide} onKeyDown={(e) => e.key === 'Escape' && hide()} onPointerDown={hide}>
       {cloneElement(children, { 'aria-describedby': open ? id : undefined, title: undefined } as Record<string, unknown>)}
-      {open && <span ref={tip} id={id} role="tooltip" className={cx('kitory-tooltip', className)} style={style} data-side={place.side}>{label}</span>}
+      {open && <span ref={tip} id={id} role="tooltip" className={cx('brickory-tooltip', className)} style={style} data-side={place.side}>{label}</span>}
     </span>
   );
 }
@@ -251,7 +251,7 @@ export function CommandMenu(props: CommandMenuProps) {
   const [at, setAt] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
-  const s = parts('kitory-command', { classNames, styles });
+  const s = parts('brickory-command', { classNames, styles });
   useEffect(() => {
     if (!shortcut) return;
     const k = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === shortcut) { e.preventDefault(); setOpen(!open); } };
@@ -264,7 +264,7 @@ export function CommandMenu(props: CommandMenuProps) {
   const flat = groups.flatMap((g) => found.filter((c) => (c.group ?? '') === g));
   const run = (c?: Command) => { if (c) { setOpen(false); c.onPress(); } };
   return (
-    <Overlay base="kitory-dialog kitory-command" className={className} style={style} open={open} onClose={() => setOpen(false)} hideClose aria-label={placeholder} initialFocus={input} data={{ 'data-size': 'medium' }}>
+    <Overlay base="brickory-dialog brickory-command" className={className} style={style} open={open} onClose={() => setOpen(false)} hideClose aria-label={placeholder} initialFocus={input} data={{ 'data-size': 'medium' }}>
       <div {...s('search')}>
         <Icon name="search" />
         <input ref={input} role="combobox" aria-expanded aria-controls={id} aria-activedescendant={flat[at] ? id + flat[at].id : undefined} aria-label={placeholder} placeholder={placeholder} value={q} onChange={(e) => { setQ(e.target.value); setAt(0); }}
@@ -272,7 +272,7 @@ export function CommandMenu(props: CommandMenuProps) {
             if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setAt((at + (e.key === 'ArrowDown' ? 1 : -1) + flat.length) % Math.max(1, flat.length)); }
             if (e.key === 'Enter') { e.preventDefault(); run(flat[at]); }
           }} />
-        <kbd className="kitory-kbd">Esc</kbd>
+        <kbd className="brickory-kbd">Esc</kbd>
       </div>
       <div {...s('list')} id={id} role="listbox">
         {groups.map((g) => (
@@ -280,7 +280,7 @@ export function CommandMenu(props: CommandMenuProps) {
             {g && <div {...s('group')}>{g}</div>}
             {found.filter((c) => (c.group ?? '') === g).map((c) => {
               const i = flat.indexOf(c);
-              return <div key={c.id} id={id + c.id} {...s('item', 'kitory-option')} role="option" aria-selected={i === at} data-active={i === at || undefined} onPointerMove={() => setAt(i)} onClick={() => run(c)}>{c.icon}<span>{c.label}</span></div>;
+              return <div key={c.id} id={id + c.id} {...s('item', 'brickory-option')} role="option" aria-selected={i === at} data-active={i === at || undefined} onPointerMove={() => setAt(i)} onClick={() => run(c)}>{c.icon}<span>{c.label}</span></div>;
             })}
           </div>
         ))}
@@ -290,5 +290,5 @@ export function CommandMenu(props: CommandMenuProps) {
   );
 }
 export function Divider({ className, ...rest }: HTMLAttributes<HTMLHRElement>) {
-  return <hr className={cx('kitory-divider', className)} {...rest} />;
+  return <hr className={cx('brickory-divider', className)} {...rest} />;
 }

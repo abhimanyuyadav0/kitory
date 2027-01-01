@@ -1,4 +1,4 @@
-// The same names and values as the variables in the Kitory Figma file.
+// The same names and values as the variables in the Brickory Figma file.
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 const RAMPS = {
   blue: 'F2F7FF E2EEFF C5DDFE 9DC5FE 71A6F1 5087D3 3368B2 205397 123E79 082B59 041937',
@@ -57,8 +57,8 @@ const ROLES = {
   'chart-3': ['amber-500', 'amber-500'],
   'chart-4': ['plum-600', 'plum-500'],
 };
-const v = (n) => `var(--kitory-${n})`;
-const line = (k, val) => `  --kitory-${k}: ${val};`;
+const v = (n) => `var(--brickory-${n})`;
+const line = (k, val) => `  --brickory-${k}: ${val};`;
 const roles = (i) => Object.entries(ROLES).map(([k, p]) => line('color-' + k, v(p[i]))).join('\n');
 const brand = (r) => STEPS.map((s) => line('brand-' + s, v(r === 'ink' ? 'gray-' + INK[s] : r + '-' + s))).join('\n');
 
@@ -70,8 +70,8 @@ export function tokensCss() {
     .map(([k, hex]) => hex.split(' ').map((h, i) => line(`${k}-${STEPS[i]}`, '#' + h)).join('\n'))
     .join('\n');
   // Roles are declared again wherever a theme or mode is set, so they pick up the nearest values.
-  const any = '[data-kitory-theme], [data-kitory-mode]';
-  return `/* Kitory tokens. Made by scripts/tokens.mjs, from the Figma variables. */
+  const any = '[data-brickory-theme], [data-brickory-mode]';
+  return `/* Brickory tokens. Made by scripts/tokens.mjs, from the Figma variables. */
 :root {
 ${ramps}
 ${line('white', '#FFFFFF')}
@@ -96,16 +96,16 @@ ${line('layer-popup', '1000')}
 ${line('layer-toast', '1100')}
 }
 
-:root, [data-kitory-theme="blue"] {
+:root, [data-brickory-theme="blue"] {
 ${brand('blue')}
 }
-[data-kitory-theme="green"] {
+[data-brickory-theme="green"] {
 ${brand('green')}
 }
-[data-kitory-theme="brick"] {
+[data-brickory-theme="brick"] {
 ${brand('brick')}
 }
-[data-kitory-theme="ink"] {
+[data-brickory-theme="ink"] {
 ${brand('ink')}
 }
 
@@ -113,12 +113,12 @@ ${brand('ink')}
   color-scheme: light;
 ${roles(0)}
 }
-[data-kitory-mode="dark"], [data-kitory-mode="dark"] [data-kitory-theme]:not([data-kitory-mode]) {
+[data-brickory-mode="dark"], [data-brickory-mode="dark"] [data-brickory-theme]:not([data-brickory-mode]) {
   color-scheme: dark;
 ${roles(1)}
 }
 @media (prefers-color-scheme: dark) {
-  [data-kitory-mode="system"], [data-kitory-mode="system"] [data-kitory-theme]:not([data-kitory-mode]) {
+  [data-brickory-mode="system"], [data-brickory-mode="system"] [data-brickory-theme]:not([data-brickory-mode]) {
     color-scheme: dark;
 ${roles(1).replace(/^/gm, '  ')}
   }

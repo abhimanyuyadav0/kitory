@@ -1,7 +1,7 @@
 /**
  * Gives every selector the weight of exactly one class, so one class of yours is always enough to win.
- * `.kitory-a[data-x] .kitory-b:hover::before` becomes
- * `.kitory-b:where(.kitory-a[data-x] .kitory-b:hover)::before`.
+ * `.brickory-a[data-x] .brickory-b:hover::before` becomes
+ * `.brickory-b:where(.brickory-a[data-x] .brickory-b:hover)::before`.
  */
 const split = (s, at) => {
   const out = [''];

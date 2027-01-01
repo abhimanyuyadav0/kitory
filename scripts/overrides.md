@@ -15,50 +15,50 @@ Start at the top. Go further down only when you need something more exact.
 ## 1. Tokens
 
 ```css
-:root, .kitory-root {
-  --kitory-color-bg-brand: #7a1f5c;
-  --kitory-color-bg-brand-hover: #5e1546;
-  --kitory-color-text-on-brand: #fff;
-  --kitory-radius-medium: 4px;
-  --kitory-control-medium: 44px;
-  --kitory-font-family: "My Font", sans-serif;
+:root, .brickory-root {
+  --brickory-color-bg-brand: #7a1f5c;
+  --brickory-color-bg-brand-hover: #5e1546;
+  --brickory-color-text-on-brand: #fff;
+  --brickory-radius-medium: 4px;
+  --brickory-control-medium: 44px;
+  --brickory-font-family: "My Font", sans-serif;
 }
 ```
 
-Write both `:root` and `.kitory-root`. A provider with a `theme` or `mode` sets its colours again, so a colour set on `:root` alone would stop there.
+Write both `:root` and `.brickory-root`. A provider with a `theme` or `mode` sets its colours again, so a colour set on `:root` alone would stop there.
 
 When you change a filled colour, change the text on it too (`text-on-brand`). In dark mode that text is dark by default.
 
 Different colours in dark:
 
 ```css
-[data-kitory-mode="dark"] { --kitory-color-bg-brand: #e79ac8; --kitory-color-text-on-brand: #2d0a20; }
+[data-brickory-mode="dark"] { --brickory-color-bg-brand: #e79ac8; --brickory-color-text-on-brand: #2d0a20; }
 ```
 
 From React, for one part of the page:
 
 ```tsx
-<KitoryProvider tokens={{ 'color-bg-brand': '#7a1f5c', 'radius-medium': '4px' }}>
+<BrickoryProvider tokens={{ 'color-bg-brand': '#7a1f5c', 'radius-medium': '4px' }}>
 ```
 
-Colour names, each starting with `--kitory-color-`: {{ROLES}}
+Colour names, each starting with `--brickory-color-`: {{ROLES}}
 
-Other tokens: `--kitory-space-2` to `-64`, `--kitory-radius-small|medium|large|full`, `--kitory-control-small|medium|large` (heights), `--kitory-text-display|title-large|title-medium|heading|body|small|caption` (written as `size/line-height`), `--kitory-font-family`, `--kitory-shadow-small|medium|large`, `--kitory-speed`, `--kitory-popup-gap`.
+Other tokens: `--brickory-space-2` to `-64`, `--brickory-radius-small|medium|large|full`, `--brickory-control-small|medium|large` (heights), `--brickory-text-display|title-large|title-medium|heading|body|small|caption` (written as `size/line-height`), `--brickory-font-family`, `--brickory-shadow-small|medium|large`, `--brickory-speed`, `--brickory-popup-gap`.
 
 ## 2. Your own theme
 
 Give eleven steps from light to dark. Every brand colour, in light and dark, comes from them.
 
 ```css
-[data-kitory-theme="lotus"] {
-  --kitory-brand-50: #fff3f9;  --kitory-brand-100: #ffe4f2; --kitory-brand-200: #fbcae5; --kitory-brand-300: #f1a9d1;
-  --kitory-brand-400: #db84b6; --kitory-brand-500: #bc6398; --kitory-brand-600: #9b467a; --kitory-brand-700: #813263;
-  --kitory-brand-800: #66224d; --kitory-brand-900: #4a1537; --kitory-brand-950: #2d0a20;
+[data-brickory-theme="lotus"] {
+  --brickory-brand-50: #fff3f9;  --brickory-brand-100: #ffe4f2; --brickory-brand-200: #fbcae5; --brickory-brand-300: #f1a9d1;
+  --brickory-brand-400: #db84b6; --brickory-brand-500: #bc6398; --brickory-brand-600: #9b467a; --brickory-brand-700: #813263;
+  --brickory-brand-800: #66224d; --brickory-brand-900: #4a1537; --brickory-brand-950: #2d0a20;
 }
 ```
 
 ```tsx
-<KitoryProvider theme="lotus">
+<BrickoryProvider theme="lotus">
 ```
 
 White text sits on step 600 in light mode, so keep that step dark enough to read.
@@ -67,26 +67,26 @@ White text sits on step 600 in light mode, so keep that step dark enough to read
 
 ```css
 :root {
-  --kitory-button-radius: 999px;          /* every button */
-  --kitory-button-primary-bg: #0f6b4f;    /* only the main kind */
-  --kitory-sidebar-width: 300px;
+  --brickory-button-radius: 999px;          /* every button */
+  --brickory-button-primary-bg: #0f6b4f;    /* only the main kind */
+  --brickory-sidebar-width: 300px;
 }
-.checkout { --kitory-button-height: 56px; } /* only inside .checkout */
+.checkout { --brickory-button-height: 56px; } /* only inside .checkout */
 ```
 
 The full list is at the end of this page.
 
 ## 4. Class names
 
-Every part has a fixed class name: `kitory-button`, `kitory-button__label`, `kitory-table__cell`. Kinds, sizes and states are data attributes.
+Every part has a fixed class name: `brickory-button`, `brickory-button__label`, `brickory-table__cell`. Kinds, sizes and states are data attributes.
 
 ```css
-.kitory-button[data-kind="secondary"] { border-width: 2px; }
-.kitory-button[data-size="large"] .kitory-button__label { letter-spacing: 0.02em; }
-.kitory-nav-item[data-active] { font-weight: 700; }
+.brickory-button[data-kind="secondary"] { border-width: 2px; }
+.brickory-button[data-size="large"] .brickory-button__label { letter-spacing: 0.02em; }
+.brickory-nav-item[data-active] { font-weight: 700; }
 ```
 
-Every rule in Kitory weighs the same as one class. So one class of yours is enough, as long as your CSS loads after `kitory/styles.css`. If you cannot control the order, use `kitory/styles.layer.css`: CSS outside a layer always beats CSS inside one, in any order.
+Every rule in Brickory weighs the same as one class. So one class of yours is enough, as long as your CSS loads after `brickory/styles.css`. If you cannot control the order, use `brickory/styles.layer.css`: CSS outside a layer always beats CSS inside one, in any order.
 
 With `styles.layer.css`, a reset such as `* { padding: 0 }` also beats the library. Put it in a layer:
 
@@ -97,15 +97,15 @@ With `styles.layer.css`, a reset such as `* { padding: 0 }` also beats the libra
 With Tailwind 4, set the order once at the top of your main CSS file. Then Tailwind classes such as `px-8` work on every component:
 
 ```css
-@layer theme, base, kitory, components, utilities;
+@layer theme, base, brickory, components, utilities;
 @import "tailwindcss";
-@import "kitory/styles.layer.css";
+@import "brickory/styles.layer.css";
 ```
 
 ## 5. One component
 
 ```tsx
-<Button className="my-button" style={{ '--kitory-button-radius': '0' }}>Save</Button>
+<Button className="my-button" style={{ '--brickory-button-radius': '0' }}>Save</Button>
 
 <Button classNames={{ label: styles.label, start: styles.icon }} styles={{ label: { fontWeight: 700 } }}>Save</Button>
 ```
@@ -117,7 +117,7 @@ Most components with inner parts take `classNames` and `styles`. Your editor lis
 ## 6. Default props
 
 ```tsx
-<KitoryProvider defaults={{
+<BrickoryProvider defaults={{
   Button: { size: 'small', className: 'my-button' },
   Dialog: { size: 'large' },
   DatePicker: { weekStart: 0, locale: 'hi-IN' },
@@ -129,10 +129,10 @@ A prop on the component still wins. Classes are added together.
 ## 7. Icons
 
 ```tsx
-<KitoryProvider icons={{ check: <MyCheck />, x: <MyClose /> }}>
+<BrickoryProvider icons={{ check: <MyCheck />, x: <MyClose /> }}>
 ```
 
-`--kitory-icon-size` sets the size.
+`--brickory-icon-size` sets the size.
 
 ## What CSS cannot change
 

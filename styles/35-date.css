@@ -1,87 +1,87 @@
-.kitory-calendar {
+.brickory-calendar {
   box-sizing: border-box;
-  width: var(--kitory-calendar-width, 304px);
+  width: var(--brickory-calendar-width, 304px);
   max-width: 100%;
-  padding: var(--kitory-calendar-padding, 12px);
-  color: var(--kitory-color-text-default);
-  font: 400 var(--kitory-text-small) var(--kitory-font-family);
+  padding: var(--brickory-calendar-padding, 12px);
+  color: var(--brickory-color-text-default);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
 }
-.kitory-calendar__header {
+.brickory-calendar__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 8px;
 }
-.kitory-calendar__title {
-  font: 600 var(--kitory-text-body) var(--kitory-font-family);
+.brickory-calendar__title {
+  font: 600 var(--brickory-text-body) var(--brickory-font-family);
 }
-.kitory-calendar__row {
+.brickory-calendar__row {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
 }
-.kitory-calendar__weekday {
+.brickory-calendar__weekday {
   display: grid;
   place-items: center;
   height: 32px;
-  color: var(--kitory-color-text-subtle);
-  font: 400 var(--kitory-text-caption) var(--kitory-font-family);
+  color: var(--brickory-color-text-subtle);
+  font: 400 var(--brickory-text-caption) var(--brickory-font-family);
 }
-.kitory-calendar__cell {
+.brickory-calendar__cell {
   padding: 1px 0;
 }
-.kitory-calendar__cell[data-in-range] {
-  background: linear-gradient(var(--kitory-calendar-range-bg, var(--kitory-color-bg-brand-soft)) 0 0) no-repeat center / 100% calc(100% - 2px);
+.brickory-calendar__cell[data-in-range] {
+  background: linear-gradient(var(--brickory-calendar-range-bg, var(--brickory-color-bg-brand-soft)) 0 0) no-repeat center / 100% calc(100% - 2px);
 }
-.kitory-calendar__cell[data-edge="start"] {
+.brickory-calendar__cell[data-edge="start"] {
   background-size: 50% calc(100% - 2px);
   background-position: right;
 }
-.kitory-calendar__cell[data-edge="end"] {
+.brickory-calendar__cell[data-edge="end"] {
   background-size: 50% calc(100% - 2px);
   background-position: left;
 }
-.kitory-calendar__day {
+.brickory-calendar__day {
   box-sizing: border-box;
   display: grid;
   place-items: center;
   width: 100%;
-  height: var(--kitory-calendar-day-size, 38px);
+  height: var(--brickory-calendar-day-size, 38px);
   margin: 0;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: var(--kitory-calendar-day-radius, var(--kitory-radius-medium));
+  border-radius: var(--brickory-calendar-day-radius, var(--brickory-radius-medium));
   background: none;
   color: inherit;
   font: inherit;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
-.kitory-calendar__day[data-outside] {
-  color: var(--kitory-color-text-subtle);
+.brickory-calendar__day[data-outside] {
+  color: var(--brickory-color-text-subtle);
 }
-.kitory-calendar__day[data-today] {
-  border-color: var(--kitory-calendar-today-border, var(--kitory-color-border-brand));
+.brickory-calendar__day[data-today] {
+  border-color: var(--brickory-calendar-today-border, var(--brickory-color-border-brand));
   font-weight: 600;
 }
-.kitory-calendar__day:hover {
-  background: var(--kitory-color-bg-hover);
+.brickory-calendar__day:hover {
+  background: var(--brickory-color-bg-hover);
 }
-.kitory-calendar__cell[data-in-range] .kitory-calendar__day:hover {
-  background: color-mix(in srgb, var(--kitory-color-bg-brand) 20%, transparent);
+.brickory-calendar__cell[data-in-range] .brickory-calendar__day:hover {
+  background: color-mix(in srgb, var(--brickory-color-bg-brand) 20%, transparent);
 }
-.kitory-calendar__day[data-chosen], .kitory-calendar__cell .kitory-calendar__day[data-chosen]:hover {
-  background: var(--kitory-calendar-chosen-bg, var(--kitory-color-bg-brand));
-  color: var(--kitory-calendar-chosen-text, var(--kitory-color-text-on-brand));
+.brickory-calendar__day[data-chosen], .brickory-calendar__cell .brickory-calendar__day[data-chosen]:hover {
+  background: var(--brickory-calendar-chosen-bg, var(--brickory-color-bg-brand));
+  color: var(--brickory-calendar-chosen-text, var(--brickory-color-text-on-brand));
   font-weight: 600;
 }
-.kitory-calendar__day:disabled {
+.brickory-calendar__day:disabled {
   background: none;
-  color: var(--kitory-color-text-disabled);
+  color: var(--brickory-color-text-disabled);
   text-decoration: line-through;
   cursor: not-allowed;
 }
-.kitory-calendar__day:focus-visible {
-  outline: 2px solid var(--kitory-color-border-focus);
+.brickory-calendar__day:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
   outline-offset: 1px;
   position: relative;
 }

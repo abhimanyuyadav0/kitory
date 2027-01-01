@@ -15,50 +15,50 @@ Start at the top. Go further down only when you need something more exact.
 ## 1. Tokens
 
 ```css
-:root, .kitory-root {
-  --kitory-color-bg-brand: #7a1f5c;
-  --kitory-color-bg-brand-hover: #5e1546;
-  --kitory-color-text-on-brand: #fff;
-  --kitory-radius-medium: 4px;
-  --kitory-control-medium: 44px;
-  --kitory-font-family: "My Font", sans-serif;
+:root, .brickory-root {
+  --brickory-color-bg-brand: #7a1f5c;
+  --brickory-color-bg-brand-hover: #5e1546;
+  --brickory-color-text-on-brand: #fff;
+  --brickory-radius-medium: 4px;
+  --brickory-control-medium: 44px;
+  --brickory-font-family: "My Font", sans-serif;
 }
 ```
 
-Write both `:root` and `.kitory-root`. A provider with a `theme` or `mode` sets its colours again, so a colour set on `:root` alone would stop there.
+Write both `:root` and `.brickory-root`. A provider with a `theme` or `mode` sets its colours again, so a colour set on `:root` alone would stop there.
 
 When you change a filled colour, change the text on it too (`text-on-brand`). In dark mode that text is dark by default.
 
 Different colours in dark:
 
 ```css
-[data-kitory-mode="dark"] { --kitory-color-bg-brand: #e79ac8; --kitory-color-text-on-brand: #2d0a20; }
+[data-brickory-mode="dark"] { --brickory-color-bg-brand: #e79ac8; --brickory-color-text-on-brand: #2d0a20; }
 ```
 
 From React, for one part of the page:
 
 ```tsx
-<KitoryProvider tokens={{ 'color-bg-brand': '#7a1f5c', 'radius-medium': '4px' }}>
+<BrickoryProvider tokens={{ 'color-bg-brand': '#7a1f5c', 'radius-medium': '4px' }}>
 ```
 
-Colour names, each starting with `--kitory-color-`: `bg-page` `bg-surface` `bg-raised` `bg-sunken` `bg-hover` `bg-disabled` `bg-track` `bg-inverse` `bg-scrim` `bg-brand` `bg-brand-hover` `bg-brand-soft` `bg-danger` `bg-danger-hover` `bg-danger-soft` `bg-success` `bg-success-soft` `bg-warning` `bg-warning-soft` `bg-info` `bg-info-soft` `text-default` `text-muted` `text-subtle` `text-disabled` `text-inverse` `text-on-brand` `text-on-danger` `text-brand` `text-success` `text-warning` `text-danger` `text-info` `border-default` `border-strong` `border-brand` `border-danger` `border-focus` `chart-1` `chart-2` `chart-3` `chart-4`
+Colour names, each starting with `--brickory-color-`: `bg-page` `bg-surface` `bg-raised` `bg-sunken` `bg-hover` `bg-disabled` `bg-track` `bg-inverse` `bg-scrim` `bg-brand` `bg-brand-hover` `bg-brand-soft` `bg-danger` `bg-danger-hover` `bg-danger-soft` `bg-success` `bg-success-soft` `bg-warning` `bg-warning-soft` `bg-info` `bg-info-soft` `text-default` `text-muted` `text-subtle` `text-disabled` `text-inverse` `text-on-brand` `text-on-danger` `text-brand` `text-success` `text-warning` `text-danger` `text-info` `border-default` `border-strong` `border-brand` `border-danger` `border-focus` `chart-1` `chart-2` `chart-3` `chart-4`
 
-Other tokens: `--kitory-space-2` to `-64`, `--kitory-radius-small|medium|large|full`, `--kitory-control-small|medium|large` (heights), `--kitory-text-display|title-large|title-medium|heading|body|small|caption` (written as `size/line-height`), `--kitory-font-family`, `--kitory-shadow-small|medium|large`, `--kitory-speed`, `--kitory-popup-gap`.
+Other tokens: `--brickory-space-2` to `-64`, `--brickory-radius-small|medium|large|full`, `--brickory-control-small|medium|large` (heights), `--brickory-text-display|title-large|title-medium|heading|body|small|caption` (written as `size/line-height`), `--brickory-font-family`, `--brickory-shadow-small|medium|large`, `--brickory-speed`, `--brickory-popup-gap`.
 
 ## 2. Your own theme
 
 Give eleven steps from light to dark. Every brand colour, in light and dark, comes from them.
 
 ```css
-[data-kitory-theme="lotus"] {
-  --kitory-brand-50: #fff3f9;  --kitory-brand-100: #ffe4f2; --kitory-brand-200: #fbcae5; --kitory-brand-300: #f1a9d1;
-  --kitory-brand-400: #db84b6; --kitory-brand-500: #bc6398; --kitory-brand-600: #9b467a; --kitory-brand-700: #813263;
-  --kitory-brand-800: #66224d; --kitory-brand-900: #4a1537; --kitory-brand-950: #2d0a20;
+[data-brickory-theme="lotus"] {
+  --brickory-brand-50: #fff3f9;  --brickory-brand-100: #ffe4f2; --brickory-brand-200: #fbcae5; --brickory-brand-300: #f1a9d1;
+  --brickory-brand-400: #db84b6; --brickory-brand-500: #bc6398; --brickory-brand-600: #9b467a; --brickory-brand-700: #813263;
+  --brickory-brand-800: #66224d; --brickory-brand-900: #4a1537; --brickory-brand-950: #2d0a20;
 }
 ```
 
 ```tsx
-<KitoryProvider theme="lotus">
+<BrickoryProvider theme="lotus">
 ```
 
 White text sits on step 600 in light mode, so keep that step dark enough to read.
@@ -67,26 +67,26 @@ White text sits on step 600 in light mode, so keep that step dark enough to read
 
 ```css
 :root {
-  --kitory-button-radius: 999px;          /* every button */
-  --kitory-button-primary-bg: #0f6b4f;    /* only the main kind */
-  --kitory-sidebar-width: 300px;
+  --brickory-button-radius: 999px;          /* every button */
+  --brickory-button-primary-bg: #0f6b4f;    /* only the main kind */
+  --brickory-sidebar-width: 300px;
 }
-.checkout { --kitory-button-height: 56px; } /* only inside .checkout */
+.checkout { --brickory-button-height: 56px; } /* only inside .checkout */
 ```
 
 The full list is at the end of this page.
 
 ## 4. Class names
 
-Every part has a fixed class name: `kitory-button`, `kitory-button__label`, `kitory-table__cell`. Kinds, sizes and states are data attributes.
+Every part has a fixed class name: `brickory-button`, `brickory-button__label`, `brickory-table__cell`. Kinds, sizes and states are data attributes.
 
 ```css
-.kitory-button[data-kind="secondary"] { border-width: 2px; }
-.kitory-button[data-size="large"] .kitory-button__label { letter-spacing: 0.02em; }
-.kitory-nav-item[data-active] { font-weight: 700; }
+.brickory-button[data-kind="secondary"] { border-width: 2px; }
+.brickory-button[data-size="large"] .brickory-button__label { letter-spacing: 0.02em; }
+.brickory-nav-item[data-active] { font-weight: 700; }
 ```
 
-Every rule in Kitory weighs the same as one class. So one class of yours is enough, as long as your CSS loads after `kitory/styles.css`. If you cannot control the order, use `kitory/styles.layer.css`: CSS outside a layer always beats CSS inside one, in any order.
+Every rule in Brickory weighs the same as one class. So one class of yours is enough, as long as your CSS loads after `brickory/styles.css`. If you cannot control the order, use `brickory/styles.layer.css`: CSS outside a layer always beats CSS inside one, in any order.
 
 With `styles.layer.css`, a reset such as `* { padding: 0 }` also beats the library. Put it in a layer:
 
@@ -97,15 +97,15 @@ With `styles.layer.css`, a reset such as `* { padding: 0 }` also beats the libra
 With Tailwind 4, set the order once at the top of your main CSS file. Then Tailwind classes such as `px-8` work on every component:
 
 ```css
-@layer theme, base, kitory, components, utilities;
+@layer theme, base, brickory, components, utilities;
 @import "tailwindcss";
-@import "kitory/styles.layer.css";
+@import "brickory/styles.layer.css";
 ```
 
 ## 5. One component
 
 ```tsx
-<Button className="my-button" style={{ '--kitory-button-radius': '0' }}>Save</Button>
+<Button className="my-button" style={{ '--brickory-button-radius': '0' }}>Save</Button>
 
 <Button classNames={{ label: styles.label, start: styles.icon }} styles={{ label: { fontWeight: 700 } }}>Save</Button>
 ```
@@ -117,7 +117,7 @@ Most components with inner parts take `classNames` and `styles`. Your editor lis
 ## 6. Default props
 
 ```tsx
-<KitoryProvider defaults={{
+<BrickoryProvider defaults={{
   Button: { size: 'small', className: 'my-button' },
   Dialog: { size: 'large' },
   DatePicker: { weekStart: 0, locale: 'hi-IN' },
@@ -129,10 +129,10 @@ A prop on the component still wins. Classes are added together.
 ## 7. Icons
 
 ```tsx
-<KitoryProvider icons={{ check: <MyCheck />, x: <MyClose /> }}>
+<BrickoryProvider icons={{ check: <MyCheck />, x: <MyClose /> }}>
 ```
 
-`--kitory-icon-size` sets the size.
+`--brickory-icon-size` sets the size.
 
 ## What CSS cannot change
 
@@ -145,537 +145,537 @@ A prop on the component still wins. Classes are added together.
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-accordion-border` | `--kitory-color-border-default` |
-| `--kitory-accordion-padding` | `12px 4px` |
+| `--brickory-accordion-border` | `--brickory-color-border-default` |
+| `--brickory-accordion-padding` | `12px 4px` |
 
 ### Alert
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-alert-bg` | `set by the kind` |
-| `--kitory-alert-border` | `transparent` |
-| `--kitory-alert-danger-bg` | `--kitory-color-bg-danger-soft` |
-| `--kitory-alert-danger-text` | `--kitory-color-text-danger` |
-| `--kitory-alert-info-bg` | `--kitory-color-bg-info-soft` |
-| `--kitory-alert-info-text` | `--kitory-color-text-info` |
-| `--kitory-alert-padding` | `12px 16px` |
-| `--kitory-alert-radius` | `10px` |
-| `--kitory-alert-success-bg` | `--kitory-color-bg-success-soft` |
-| `--kitory-alert-success-text` | `--kitory-color-text-success` |
-| `--kitory-alert-text` | `--kitory-color-text-default` |
-| `--kitory-alert-warning-bg` | `--kitory-color-bg-warning-soft` |
-| `--kitory-alert-warning-text` | `--kitory-color-text-warning` |
+| `--brickory-alert-bg` | `set by the kind` |
+| `--brickory-alert-border` | `transparent` |
+| `--brickory-alert-danger-bg` | `--brickory-color-bg-danger-soft` |
+| `--brickory-alert-danger-text` | `--brickory-color-text-danger` |
+| `--brickory-alert-info-bg` | `--brickory-color-bg-info-soft` |
+| `--brickory-alert-info-text` | `--brickory-color-text-info` |
+| `--brickory-alert-padding` | `12px 16px` |
+| `--brickory-alert-radius` | `10px` |
+| `--brickory-alert-success-bg` | `--brickory-color-bg-success-soft` |
+| `--brickory-alert-success-text` | `--brickory-color-text-success` |
+| `--brickory-alert-text` | `--brickory-color-text-default` |
+| `--brickory-alert-warning-bg` | `--brickory-color-bg-warning-soft` |
+| `--brickory-alert-warning-text` | `--brickory-color-text-warning` |
 
 ### Avatar
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-avatar-bg` | `--kitory-color-bg-brand-soft` |
-| `--kitory-avatar-extra-large-size` | `96px` |
-| `--kitory-avatar-large-size` | `56px` |
-| `--kitory-avatar-radius` | `50%` |
-| `--kitory-avatar-size` | `40px` |
-| `--kitory-avatar-small-size` | `28px` |
-| `--kitory-avatar-square-radius` | `22%` |
-| `--kitory-avatar-text` | `--kitory-color-text-brand` |
+| `--brickory-avatar-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-avatar-extra-large-size` | `96px` |
+| `--brickory-avatar-large-size` | `56px` |
+| `--brickory-avatar-radius` | `50%` |
+| `--brickory-avatar-size` | `40px` |
+| `--brickory-avatar-small-size` | `28px` |
+| `--brickory-avatar-square-radius` | `22%` |
+| `--brickory-avatar-text` | `--brickory-color-text-brand` |
 
 ### Badge
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-badge-bg` | `--kitory-color-bg-hover` |
-| `--kitory-badge-brand-bg` | `--kitory-color-bg-brand-soft` |
-| `--kitory-badge-brand-text` | `--kitory-color-text-brand` |
-| `--kitory-badge-danger-bg` | `--kitory-color-bg-danger-soft` |
-| `--kitory-badge-danger-text` | `--kitory-color-text-danger` |
-| `--kitory-badge-info-bg` | `--kitory-color-bg-info-soft` |
-| `--kitory-badge-info-text` | `--kitory-color-text-info` |
-| `--kitory-badge-padding` | `2px 8px` |
-| `--kitory-badge-radius` | `--kitory-radius-full` |
-| `--kitory-badge-success-bg` | `--kitory-color-bg-success-soft` |
-| `--kitory-badge-success-text` | `--kitory-color-text-success` |
-| `--kitory-badge-text` | `--kitory-color-text-default` |
-| `--kitory-badge-warning-bg` | `--kitory-color-bg-warning-soft` |
-| `--kitory-badge-warning-text` | `--kitory-color-text-warning` |
+| `--brickory-badge-bg` | `--brickory-color-bg-hover` |
+| `--brickory-badge-brand-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-badge-brand-text` | `--brickory-color-text-brand` |
+| `--brickory-badge-danger-bg` | `--brickory-color-bg-danger-soft` |
+| `--brickory-badge-danger-text` | `--brickory-color-text-danger` |
+| `--brickory-badge-info-bg` | `--brickory-color-bg-info-soft` |
+| `--brickory-badge-info-text` | `--brickory-color-text-info` |
+| `--brickory-badge-padding` | `2px 8px` |
+| `--brickory-badge-radius` | `--brickory-radius-full` |
+| `--brickory-badge-success-bg` | `--brickory-color-bg-success-soft` |
+| `--brickory-badge-success-text` | `--brickory-color-text-success` |
+| `--brickory-badge-text` | `--brickory-color-text-default` |
+| `--brickory-badge-warning-bg` | `--brickory-color-bg-warning-soft` |
+| `--brickory-badge-warning-text` | `--brickory-color-text-warning` |
 
 ### Bottom sheet
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-bottom-sheet-radius` | `20px 20px 0 0` |
-| `--kitory-bottom-sheet-width` | `560px` |
+| `--brickory-bottom-sheet-radius` | `20px 20px 0 0` |
+| `--brickory-bottom-sheet-width` | `560px` |
 
 ### Button
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-button-bg` | `transparent` |
-| `--kitory-button-border` | `transparent` |
-| `--kitory-button-danger-bg` | `var(--kitory-button-bg, --kitory-color-bg-danger)` |
-| `--kitory-button-danger-border` | `var(--kitory-button-border, transparent)` |
-| `--kitory-button-danger-hover-bg` | `var(--kitory-button-hover-bg, --kitory-color-bg-danger-hover)` |
-| `--kitory-button-danger-text` | `var(--kitory-button-text, --kitory-color-text-on-danger)` |
-| `--kitory-button-disabled-bg` | `--kitory-color-bg-disabled` |
-| `--kitory-button-disabled-text` | `--kitory-color-text-disabled` |
-| `--kitory-button-font` | `--kitory-text-body` |
-| `--kitory-button-gap` | `8px` |
-| `--kitory-button-height` | `--kitory-control-medium` |
-| `--kitory-button-hover-bg` | `--kitory-color-bg-hover` |
-| `--kitory-button-large-font` | `--kitory-text-body` |
-| `--kitory-button-large-height` | `--kitory-control-large` |
-| `--kitory-button-large-padding` | `0 20px` |
-| `--kitory-button-padding` | `0 16px` |
-| `--kitory-button-primary-bg` | `var(--kitory-button-bg, --kitory-color-bg-brand)` |
-| `--kitory-button-primary-border` | `var(--kitory-button-border, transparent)` |
-| `--kitory-button-primary-hover-bg` | `var(--kitory-button-hover-bg, --kitory-color-bg-brand-hover)` |
-| `--kitory-button-primary-text` | `var(--kitory-button-text, --kitory-color-text-on-brand)` |
-| `--kitory-button-quiet-bg` | `var(--kitory-button-bg, transparent)` |
-| `--kitory-button-quiet-border` | `var(--kitory-button-border, transparent)` |
-| `--kitory-button-quiet-hover-bg` | `var(--kitory-button-hover-bg, --kitory-color-bg-hover)` |
-| `--kitory-button-quiet-text` | `var(--kitory-button-text, --kitory-color-text-default)` |
-| `--kitory-button-radius` | `--kitory-radius-medium` |
-| `--kitory-button-secondary-bg` | `var(--kitory-button-bg, --kitory-color-bg-surface)` |
-| `--kitory-button-secondary-border` | `var(--kitory-button-border, --kitory-color-border-strong)` |
-| `--kitory-button-secondary-hover-bg` | `var(--kitory-button-hover-bg, --kitory-color-bg-hover)` |
-| `--kitory-button-secondary-text` | `var(--kitory-button-text, --kitory-color-text-default)` |
-| `--kitory-button-small-font` | `--kitory-text-small` |
-| `--kitory-button-small-height` | `--kitory-control-small` |
-| `--kitory-button-small-padding` | `0 12px` |
-| `--kitory-button-soft-bg` | `var(--kitory-button-bg, --kitory-color-bg-brand-soft)` |
-| `--kitory-button-soft-border` | `var(--kitory-button-border, transparent)` |
-| `--kitory-button-soft-hover-bg` | `var(--kitory-button-hover-bg, color-mix(in srgb, --kitory-color-bg-brand 18%, --kitory-color-bg-brand-soft))` |
-| `--kitory-button-soft-text` | `var(--kitory-button-text, --kitory-color-text-brand)` |
-| `--kitory-button-text` | `--kitory-color-text-default` |
-| `--kitory-button-weight` | `500` |
+| `--brickory-button-bg` | `transparent` |
+| `--brickory-button-border` | `transparent` |
+| `--brickory-button-danger-bg` | `var(--brickory-button-bg, --brickory-color-bg-danger)` |
+| `--brickory-button-danger-border` | `var(--brickory-button-border, transparent)` |
+| `--brickory-button-danger-hover-bg` | `var(--brickory-button-hover-bg, --brickory-color-bg-danger-hover)` |
+| `--brickory-button-danger-text` | `var(--brickory-button-text, --brickory-color-text-on-danger)` |
+| `--brickory-button-disabled-bg` | `--brickory-color-bg-disabled` |
+| `--brickory-button-disabled-text` | `--brickory-color-text-disabled` |
+| `--brickory-button-font` | `--brickory-text-body` |
+| `--brickory-button-gap` | `8px` |
+| `--brickory-button-height` | `--brickory-control-medium` |
+| `--brickory-button-hover-bg` | `--brickory-color-bg-hover` |
+| `--brickory-button-large-font` | `--brickory-text-body` |
+| `--brickory-button-large-height` | `--brickory-control-large` |
+| `--brickory-button-large-padding` | `0 20px` |
+| `--brickory-button-padding` | `0 16px` |
+| `--brickory-button-primary-bg` | `var(--brickory-button-bg, --brickory-color-bg-brand)` |
+| `--brickory-button-primary-border` | `var(--brickory-button-border, transparent)` |
+| `--brickory-button-primary-hover-bg` | `var(--brickory-button-hover-bg, --brickory-color-bg-brand-hover)` |
+| `--brickory-button-primary-text` | `var(--brickory-button-text, --brickory-color-text-on-brand)` |
+| `--brickory-button-quiet-bg` | `var(--brickory-button-bg, transparent)` |
+| `--brickory-button-quiet-border` | `var(--brickory-button-border, transparent)` |
+| `--brickory-button-quiet-hover-bg` | `var(--brickory-button-hover-bg, --brickory-color-bg-hover)` |
+| `--brickory-button-quiet-text` | `var(--brickory-button-text, --brickory-color-text-default)` |
+| `--brickory-button-radius` | `--brickory-radius-medium` |
+| `--brickory-button-secondary-bg` | `var(--brickory-button-bg, --brickory-color-bg-surface)` |
+| `--brickory-button-secondary-border` | `var(--brickory-button-border, --brickory-color-border-strong)` |
+| `--brickory-button-secondary-hover-bg` | `var(--brickory-button-hover-bg, --brickory-color-bg-hover)` |
+| `--brickory-button-secondary-text` | `var(--brickory-button-text, --brickory-color-text-default)` |
+| `--brickory-button-small-font` | `--brickory-text-small` |
+| `--brickory-button-small-height` | `--brickory-control-small` |
+| `--brickory-button-small-padding` | `0 12px` |
+| `--brickory-button-soft-bg` | `var(--brickory-button-bg, --brickory-color-bg-brand-soft)` |
+| `--brickory-button-soft-border` | `var(--brickory-button-border, transparent)` |
+| `--brickory-button-soft-hover-bg` | `var(--brickory-button-hover-bg, color-mix(in srgb, --brickory-color-bg-brand 18%, --brickory-color-bg-brand-soft))` |
+| `--brickory-button-soft-text` | `var(--brickory-button-text, --brickory-color-text-brand)` |
+| `--brickory-button-text` | `--brickory-color-text-default` |
+| `--brickory-button-weight` | `500` |
 
 ### Calendar
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-calendar-chosen-bg` | `--kitory-color-bg-brand` |
-| `--kitory-calendar-chosen-text` | `--kitory-color-text-on-brand` |
-| `--kitory-calendar-day-radius` | `--kitory-radius-medium` |
-| `--kitory-calendar-day-size` | `38px` |
-| `--kitory-calendar-padding` | `12px` |
-| `--kitory-calendar-range-bg` | `--kitory-color-bg-brand-soft` |
-| `--kitory-calendar-today-border` | `--kitory-color-border-brand` |
-| `--kitory-calendar-width` | `304px` |
+| `--brickory-calendar-chosen-bg` | `--brickory-color-bg-brand` |
+| `--brickory-calendar-chosen-text` | `--brickory-color-text-on-brand` |
+| `--brickory-calendar-day-radius` | `--brickory-radius-medium` |
+| `--brickory-calendar-day-size` | `38px` |
+| `--brickory-calendar-padding` | `12px` |
+| `--brickory-calendar-range-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-calendar-today-border` | `--brickory-color-border-brand` |
+| `--brickory-calendar-width` | `304px` |
 
 ### Card
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-card-bg` | `--kitory-color-bg-surface` |
-| `--kitory-card-border` | `--kitory-color-border-default` |
-| `--kitory-card-hover-bg` | `--kitory-color-bg-surface` |
-| `--kitory-card-hover-border` | `--kitory-color-border-strong` |
-| `--kitory-card-padding` | `20px` |
-| `--kitory-card-radius` | `--kitory-radius-large` |
-| `--kitory-card-shadow` | `none` |
-| `--kitory-card-title-font` | `--kitory-text-heading` |
+| `--brickory-card-bg` | `--brickory-color-bg-surface` |
+| `--brickory-card-border` | `--brickory-color-border-default` |
+| `--brickory-card-hover-bg` | `--brickory-color-bg-surface` |
+| `--brickory-card-hover-border` | `--brickory-color-border-strong` |
+| `--brickory-card-padding` | `20px` |
+| `--brickory-card-radius` | `--brickory-radius-large` |
+| `--brickory-card-shadow` | `none` |
+| `--brickory-card-title-font` | `--brickory-text-heading` |
 
 ### Chart
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-chart-grid` | `--kitory-color-border-default` |
-| `--kitory-chart-hint-bg` | `--kitory-color-bg-raised` |
+| `--brickory-chart-grid` | `--brickory-color-border-default` |
+| `--brickory-chart-hint-bg` | `--brickory-color-bg-raised` |
 
 ### Check
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-check-bg` | `--kitory-color-bg-surface` |
-| `--kitory-check-border` | `--kitory-color-border-strong` |
-| `--kitory-check-gap` | `10px` |
-| `--kitory-check-mark` | `--kitory-color-text-on-brand` |
-| `--kitory-check-on-bg` | `--kitory-color-bg-brand` |
-| `--kitory-check-size` | `20px` |
+| `--brickory-check-bg` | `--brickory-color-bg-surface` |
+| `--brickory-check-border` | `--brickory-color-border-strong` |
+| `--brickory-check-gap` | `10px` |
+| `--brickory-check-mark` | `--brickory-color-text-on-brand` |
+| `--brickory-check-on-bg` | `--brickory-color-bg-brand` |
+| `--brickory-check-size` | `20px` |
 
 ### Checkbox
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-checkbox-radius` | `5px` |
+| `--brickory-checkbox-radius` | `5px` |
 
 ### Choice card
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-choice-card-border` | `--kitory-color-border-brand` |
+| `--brickory-choice-card-border` | `--brickory-color-border-brand` |
 
 ### Code input
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-code-input-gap` | `8px` |
-| `--kitory-code-input-height` | `52px` |
-| `--kitory-code-input-width` | `44px` |
+| `--brickory-code-input-gap` | `8px` |
+| `--brickory-code-input-height` | `52px` |
+| `--brickory-code-input-width` | `44px` |
 
 ### Company switcher
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-company-switcher-bg` | `--kitory-color-bg-surface` |
-| `--kitory-company-switcher-border` | `--kitory-color-border-default` |
-| `--kitory-company-switcher-radius` | `10px` |
+| `--brickory-company-switcher-bg` | `--brickory-color-bg-surface` |
+| `--brickory-company-switcher-border` | `--brickory-color-border-default` |
+| `--brickory-company-switcher-radius` | `10px` |
 
 ### Count
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-count-bg` | `--kitory-color-bg-brand-soft` |
-| `--kitory-count-radius` | `--kitory-radius-full` |
-| `--kitory-count-text` | `--kitory-color-text-brand` |
+| `--brickory-count-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-count-radius` | `--brickory-radius-full` |
+| `--brickory-count-text` | `--brickory-color-text-brand` |
 
 ### Dialog
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-dialog-large-width` | `800px` |
-| `--kitory-dialog-medium-width` | `560px` |
-| `--kitory-dialog-radius` | `--kitory-radius-large` |
-| `--kitory-dialog-small-width` | `400px` |
-| `--kitory-dialog-width` | `var(--kitory-dialog-medium-width, 560px)` |
+| `--brickory-dialog-large-width` | `800px` |
+| `--brickory-dialog-medium-width` | `560px` |
+| `--brickory-dialog-radius` | `--brickory-radius-large` |
+| `--brickory-dialog-small-width` | `400px` |
+| `--brickory-dialog-width` | `var(--brickory-dialog-medium-width, 560px)` |
 
 ### Divider
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-divider-color` | `--kitory-color-border-default` |
-| `--kitory-divider-space` | `0` |
+| `--brickory-divider-color` | `--brickory-color-border-default` |
+| `--brickory-divider-space` | `0` |
 
 ### Empty
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-empty-icon` | `--kitory-color-text-subtle` |
-| `--kitory-empty-icon-bg` | `--kitory-color-bg-sunken` |
-| `--kitory-empty-padding` | `40px 24px` |
+| `--brickory-empty-icon` | `--brickory-color-text-subtle` |
+| `--brickory-empty-icon-bg` | `--brickory-color-bg-sunken` |
+| `--brickory-empty-padding` | `40px 24px` |
 
 ### Field
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-field-bg` | `--kitory-color-bg-surface` |
-| `--kitory-field-border` | `--kitory-color-border-strong` |
-| `--kitory-field-disabled-bg` | `--kitory-color-bg-disabled` |
-| `--kitory-field-error-border` | `--kitory-color-border-danger` |
-| `--kitory-field-error-text` | `--kitory-color-text-danger` |
-| `--kitory-field-focus-border` | `--kitory-color-border-focus` |
-| `--kitory-field-focus-shadow` | `0 0 0 1px --kitory-color-border-focus` |
-| `--kitory-field-gap` | `6px` |
-| `--kitory-field-height` | `--kitory-control-medium` |
-| `--kitory-field-help-text` | `--kitory-color-text-subtle` |
-| `--kitory-field-hover-border` | `--kitory-color-text-muted` |
-| `--kitory-field-icon` | `--kitory-color-text-subtle` |
-| `--kitory-field-label-font` | `--kitory-text-small` |
-| `--kitory-field-label-text` | `--kitory-color-text-default` |
-| `--kitory-field-label-weight` | `500` |
-| `--kitory-field-large-height` | `--kitory-control-large` |
-| `--kitory-field-large-padding` | `0 14px` |
-| `--kitory-field-padding` | `0 12px` |
-| `--kitory-field-placeholder` | `--kitory-color-text-subtle` |
-| `--kitory-field-radius` | `--kitory-radius-medium` |
-| `--kitory-field-small-height` | `--kitory-control-small` |
-| `--kitory-field-small-padding` | `0 10px` |
-| `--kitory-field-text` | `--kitory-color-text-default` |
+| `--brickory-field-bg` | `--brickory-color-bg-surface` |
+| `--brickory-field-border` | `--brickory-color-border-strong` |
+| `--brickory-field-disabled-bg` | `--brickory-color-bg-disabled` |
+| `--brickory-field-error-border` | `--brickory-color-border-danger` |
+| `--brickory-field-error-text` | `--brickory-color-text-danger` |
+| `--brickory-field-focus-border` | `--brickory-color-border-focus` |
+| `--brickory-field-focus-shadow` | `0 0 0 1px --brickory-color-border-focus` |
+| `--brickory-field-gap` | `6px` |
+| `--brickory-field-height` | `--brickory-control-medium` |
+| `--brickory-field-help-text` | `--brickory-color-text-subtle` |
+| `--brickory-field-hover-border` | `--brickory-color-text-muted` |
+| `--brickory-field-icon` | `--brickory-color-text-subtle` |
+| `--brickory-field-label-font` | `--brickory-text-small` |
+| `--brickory-field-label-text` | `--brickory-color-text-default` |
+| `--brickory-field-label-weight` | `500` |
+| `--brickory-field-large-height` | `--brickory-control-large` |
+| `--brickory-field-large-padding` | `0 14px` |
+| `--brickory-field-padding` | `0 12px` |
+| `--brickory-field-placeholder` | `--brickory-color-text-subtle` |
+| `--brickory-field-radius` | `--brickory-radius-medium` |
+| `--brickory-field-small-height` | `--brickory-control-small` |
+| `--brickory-field-small-padding` | `0 10px` |
+| `--brickory-field-text` | `--brickory-color-text-default` |
 
 ### File upload
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-file-upload-bg` | `--kitory-color-bg-surface` |
-| `--kitory-file-upload-border` | `--kitory-color-border-strong` |
-| `--kitory-file-upload-hover-bg` | `--kitory-color-bg-hover` |
-| `--kitory-file-upload-padding` | `24px` |
-| `--kitory-file-upload-radius` | `10px` |
+| `--brickory-file-upload-bg` | `--brickory-color-bg-surface` |
+| `--brickory-file-upload-border` | `--brickory-color-border-strong` |
+| `--brickory-file-upload-hover-bg` | `--brickory-color-bg-hover` |
+| `--brickory-file-upload-padding` | `24px` |
+| `--brickory-file-upload-radius` | `10px` |
 
 ### Icon button
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-icon-button-large-size` | `--kitory-control-large` |
-| `--kitory-icon-button-size` | `--kitory-control-medium` |
-| `--kitory-icon-button-small-size` | `--kitory-control-small` |
+| `--brickory-icon-button-large-size` | `--brickory-control-large` |
+| `--brickory-icon-button-size` | `--brickory-control-medium` |
+| `--brickory-icon-button-small-size` | `--brickory-control-small` |
 
 ### List
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-list-border` | `--kitory-color-border-default` |
+| `--brickory-list-border` | `--brickory-color-border-default` |
 
 ### List item
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-list-item-hover-bg` | `--kitory-color-bg-hover` |
-| `--kitory-list-item-padding` | `10px 16px` |
+| `--brickory-list-item-hover-bg` | `--brickory-color-bg-hover` |
+| `--brickory-list-item-padding` | `10px 16px` |
 
 ### Menu
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-menu-danger-hover-bg` | `--kitory-color-bg-danger-soft` |
-| `--kitory-menu-danger-text` | `--kitory-color-text-danger` |
+| `--brickory-menu-danger-hover-bg` | `--brickory-color-bg-danger-soft` |
+| `--brickory-menu-danger-text` | `--brickory-color-text-danger` |
 
 ### Nav item
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-nav-item-active-bg` | `--kitory-color-bg-brand-soft` |
-| `--kitory-nav-item-active-text` | `--kitory-color-text-brand` |
-| `--kitory-nav-item-height` | `40px` |
-| `--kitory-nav-item-hover-bg` | `--kitory-color-bg-hover` |
-| `--kitory-nav-item-padding` | `8px 12px` |
-| `--kitory-nav-item-radius` | `--kitory-radius-medium` |
-| `--kitory-nav-item-text` | `--kitory-color-text-muted` |
+| `--brickory-nav-item-active-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-nav-item-active-text` | `--brickory-color-text-brand` |
+| `--brickory-nav-item-height` | `40px` |
+| `--brickory-nav-item-hover-bg` | `--brickory-color-bg-hover` |
+| `--brickory-nav-item-padding` | `8px 12px` |
+| `--brickory-nav-item-radius` | `--brickory-radius-medium` |
+| `--brickory-nav-item-text` | `--brickory-color-text-muted` |
 
 ### Number card
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-number-card-font` | `--kitory-text-title-large` |
+| `--brickory-number-card-font` | `--brickory-text-title-large` |
 
 ### Option
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-option-height` | `40px` |
-| `--kitory-option-hover-bg` | `--kitory-color-bg-hover` |
-| `--kitory-option-radius` | `--kitory-radius-small` |
-| `--kitory-option-text` | `--kitory-color-text-default` |
+| `--brickory-option-height` | `40px` |
+| `--brickory-option-hover-bg` | `--brickory-color-bg-hover` |
+| `--brickory-option-radius` | `--brickory-radius-small` |
+| `--brickory-option-text` | `--brickory-color-text-default` |
 
 ### Overlay
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-overlay-backdrop` | `rgb(10 13 18 / .5)` |
-| `--kitory-overlay-bg` | `--kitory-color-bg-raised` |
-| `--kitory-overlay-body-padding` | `4px 24px 24px` |
-| `--kitory-overlay-footer-border` | `--kitory-color-border-default` |
-| `--kitory-overlay-footer-padding` | `16px 24px` |
-| `--kitory-overlay-header-padding` | `20px 24px 12px` |
-| `--kitory-overlay-shadow` | `--kitory-shadow-large` |
-| `--kitory-overlay-title-font` | `--kitory-text-heading` |
+| `--brickory-overlay-backdrop` | `rgb(10 13 18 / .5)` |
+| `--brickory-overlay-bg` | `--brickory-color-bg-raised` |
+| `--brickory-overlay-body-padding` | `4px 24px 24px` |
+| `--brickory-overlay-footer-border` | `--brickory-color-border-default` |
+| `--brickory-overlay-footer-padding` | `16px 24px` |
+| `--brickory-overlay-header-padding` | `20px 24px 12px` |
+| `--brickory-overlay-shadow` | `--brickory-shadow-large` |
+| `--brickory-overlay-title-font` | `--brickory-text-heading` |
 
 ### Pagination
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-pagination-active-bg` | `--kitory-color-bg-brand-soft` |
-| `--kitory-pagination-active-text` | `--kitory-color-text-brand` |
-| `--kitory-pagination-radius` | `--kitory-radius-medium` |
+| `--brickory-pagination-active-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-pagination-active-text` | `--brickory-color-text-brand` |
+| `--brickory-pagination-radius` | `--brickory-radius-medium` |
 
 ### Popover
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-popover-padding` | `12px 16px 16px` |
-| `--kitory-popover-width` | `320px` |
+| `--brickory-popover-padding` | `12px 16px 16px` |
+| `--brickory-popover-width` | `320px` |
 
 ### Popup
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-popup-bg` | `--kitory-color-bg-raised` |
-| `--kitory-popup-border` | `--kitory-color-border-default` |
-| `--kitory-popup-max-height` | `320px` |
-| `--kitory-popup-min-width` | `200px` |
-| `--kitory-popup-padding` | `6px` |
-| `--kitory-popup-radius` | `10px` |
-| `--kitory-popup-shadow` | `--kitory-shadow-medium` |
+| `--brickory-popup-bg` | `--brickory-color-bg-raised` |
+| `--brickory-popup-border` | `--brickory-color-border-default` |
+| `--brickory-popup-max-height` | `320px` |
+| `--brickory-popup-min-width` | `200px` |
+| `--brickory-popup-padding` | `6px` |
+| `--brickory-popup-radius` | `10px` |
+| `--brickory-popup-shadow` | `--brickory-shadow-medium` |
 
 ### Progress
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-progress-bar` | `--kitory-color-bg-brand` |
-| `--kitory-progress-done-bar` | `--kitory-color-bg-success` |
-| `--kitory-progress-height` | `8px` |
-| `--kitory-progress-track` | `--kitory-color-bg-track` |
+| `--brickory-progress-bar` | `--brickory-color-bg-brand` |
+| `--brickory-progress-done-bar` | `--brickory-color-bg-success` |
+| `--brickory-progress-height` | `8px` |
+| `--brickory-progress-track` | `--brickory-color-bg-track` |
 
 ### Root
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-root-bg` | `--kitory-color-bg-page` |
+| `--brickory-root-bg` | `--brickory-color-bg-page` |
 
 ### Side panel
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-side-panel-large-width` | `640px` |
-| `--kitory-side-panel-medium-width` | `440px` |
-| `--kitory-side-panel-small-width` | `320px` |
-| `--kitory-side-panel-width` | `var(--kitory-side-panel-medium-width, 440px)` |
+| `--brickory-side-panel-large-width` | `640px` |
+| `--brickory-side-panel-medium-width` | `440px` |
+| `--brickory-side-panel-small-width` | `320px` |
+| `--brickory-side-panel-width` | `var(--brickory-side-panel-medium-width, 440px)` |
 
 ### Sidebar
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-sidebar-bg` | `--kitory-color-bg-surface` |
-| `--kitory-sidebar-border` | `--kitory-color-border-default` |
-| `--kitory-sidebar-narrow-width` | `72px` |
-| `--kitory-sidebar-padding` | `16px 12px` |
-| `--kitory-sidebar-text` | `--kitory-color-text-default` |
-| `--kitory-sidebar-width` | `264px` |
+| `--brickory-sidebar-bg` | `--brickory-color-bg-surface` |
+| `--brickory-sidebar-border` | `--brickory-color-border-default` |
+| `--brickory-sidebar-narrow-width` | `72px` |
+| `--brickory-sidebar-padding` | `16px 12px` |
+| `--brickory-sidebar-text` | `--brickory-color-text-default` |
+| `--brickory-sidebar-width` | `264px` |
 
 ### Skeleton
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-skeleton-bg` | `--kitory-color-bg-track` |
+| `--brickory-skeleton-bg` | `--brickory-color-bg-track` |
 
 ### Slider
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-slider-fill` | `--kitory-color-bg-brand` |
-| `--kitory-slider-thumb` | `--kitory-color-bg-surface` |
-| `--kitory-slider-track` | `--kitory-color-bg-track` |
+| `--brickory-slider-fill` | `--brickory-color-bg-brand` |
+| `--brickory-slider-thumb` | `--brickory-color-bg-surface` |
+| `--brickory-slider-track` | `--brickory-color-bg-track` |
 
 ### Spinner
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-spinner-color` | `--kitory-color-bg-brand` |
-| `--kitory-spinner-size` | `20px` |
+| `--brickory-spinner-color` | `--brickory-color-bg-brand` |
+| `--brickory-spinner-size` | `20px` |
 
 ### Stars
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-stars-off` | `--kitory-color-border-strong` |
-| `--kitory-stars-on` | `--kitory-color-bg-warning` |
+| `--brickory-stars-off` | `--brickory-color-border-strong` |
+| `--brickory-stars-on` | `--brickory-color-bg-warning` |
 
 ### Status
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-status-away` | `--kitory-color-bg-warning` |
-| `--kitory-status-busy` | `--kitory-color-bg-danger` |
-| `--kitory-status-offline` | `--kitory-color-border-strong` |
-| `--kitory-status-online` | `--kitory-color-bg-success` |
-| `--kitory-status-ring` | `--kitory-color-bg-surface` |
+| `--brickory-status-away` | `--brickory-color-bg-warning` |
+| `--brickory-status-busy` | `--brickory-color-bg-danger` |
+| `--brickory-status-offline` | `--brickory-color-border-strong` |
+| `--brickory-status-online` | `--brickory-color-bg-success` |
+| `--brickory-status-ring` | `--brickory-color-bg-surface` |
 
 ### Steps
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-steps-done` | `--kitory-color-bg-brand` |
-| `--kitory-steps-now` | `--kitory-color-bg-brand` |
+| `--brickory-steps-done` | `--brickory-color-bg-brand` |
+| `--brickory-steps-now` | `--brickory-color-bg-brand` |
 
 ### Strength
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-strength-fair` | `--kitory-color-bg-warning` |
-| `--kitory-strength-good` | `--kitory-color-bg-success` |
-| `--kitory-strength-weak` | `--kitory-color-bg-danger` |
+| `--brickory-strength-fair` | `--brickory-color-bg-warning` |
+| `--brickory-strength-good` | `--brickory-color-bg-success` |
+| `--brickory-strength-weak` | `--brickory-color-bg-danger` |
 
 ### Switch
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-switch-bg` | `--kitory-color-border-strong` |
-| `--kitory-switch-height` | `24px` |
-| `--kitory-switch-on-bg` | `--kitory-color-bg-brand` |
-| `--kitory-switch-on-thumb` | `--kitory-color-text-on-brand` |
-| `--kitory-switch-thumb` | `--kitory-white` |
-| `--kitory-switch-width` | `40px` |
+| `--brickory-switch-bg` | `--brickory-color-border-strong` |
+| `--brickory-switch-height` | `24px` |
+| `--brickory-switch-on-bg` | `--brickory-color-bg-brand` |
+| `--brickory-switch-on-thumb` | `--brickory-color-text-on-brand` |
+| `--brickory-switch-thumb` | `--brickory-white` |
+| `--brickory-switch-width` | `40px` |
 
 ### Tab bar
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-tab-bar-active-text` | `--kitory-color-text-brand` |
-| `--kitory-tab-bar-bg` | `--kitory-color-bg-surface` |
-| `--kitory-tab-bar-border` | `--kitory-color-border-default` |
-| `--kitory-tab-bar-text` | `--kitory-color-text-subtle` |
+| `--brickory-tab-bar-active-text` | `--brickory-color-text-brand` |
+| `--brickory-tab-bar-bg` | `--brickory-color-bg-surface` |
+| `--brickory-tab-bar-border` | `--brickory-color-border-default` |
+| `--brickory-tab-bar-text` | `--brickory-color-text-subtle` |
 
 ### Table
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-table-bg` | `--kitory-color-bg-surface` |
-| `--kitory-table-border` | `--kitory-color-border-default` |
-| `--kitory-table-cell-padding` | `12px 16px` |
-| `--kitory-table-head-bg` | `--kitory-color-bg-sunken` |
-| `--kitory-table-head-padding` | `10px 16px` |
-| `--kitory-table-head-text` | `--kitory-color-text-subtle` |
-| `--kitory-table-radius` | `--kitory-radius-large` |
-| `--kitory-table-row-chosen-bg` | `--kitory-color-bg-brand-soft` |
-| `--kitory-table-row-hover-bg` | `--kitory-color-bg-hover` |
+| `--brickory-table-bg` | `--brickory-color-bg-surface` |
+| `--brickory-table-border` | `--brickory-color-border-default` |
+| `--brickory-table-cell-padding` | `12px 16px` |
+| `--brickory-table-head-bg` | `--brickory-color-bg-sunken` |
+| `--brickory-table-head-padding` | `10px 16px` |
+| `--brickory-table-head-text` | `--brickory-color-text-subtle` |
+| `--brickory-table-radius` | `--brickory-radius-large` |
+| `--brickory-table-row-chosen-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-table-row-hover-bg` | `--brickory-color-bg-hover` |
 
 ### Tabs
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-tabs-active-text` | `--kitory-color-text-brand` |
-| `--kitory-tabs-gap` | `24px` |
-| `--kitory-tabs-line` | `--kitory-color-bg-brand` |
-| `--kitory-tabs-panel-space` | `20px` |
-| `--kitory-tabs-pill-active-bg` | `--kitory-color-bg-raised` |
-| `--kitory-tabs-pill-bg` | `--kitory-color-bg-sunken` |
-| `--kitory-tabs-pill-border` | `--kitory-color-border-default` |
-| `--kitory-tabs-pill-radius` | `10px` |
-| `--kitory-tabs-text` | `--kitory-color-text-subtle` |
-| `--kitory-tabs-vertical-width` | `200px` |
+| `--brickory-tabs-active-text` | `--brickory-color-text-brand` |
+| `--brickory-tabs-gap` | `24px` |
+| `--brickory-tabs-line` | `--brickory-color-bg-brand` |
+| `--brickory-tabs-panel-space` | `20px` |
+| `--brickory-tabs-pill-active-bg` | `--brickory-color-bg-raised` |
+| `--brickory-tabs-pill-bg` | `--brickory-color-bg-sunken` |
+| `--brickory-tabs-pill-border` | `--brickory-color-border-default` |
+| `--brickory-tabs-pill-radius` | `10px` |
+| `--brickory-tabs-text` | `--brickory-color-text-subtle` |
+| `--brickory-tabs-vertical-width` | `200px` |
 
 ### Tag
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-tag-bg` | `--kitory-color-bg-hover` |
-| `--kitory-tag-border` | `transparent` |
-| `--kitory-tag-chosen-bg` | `--kitory-color-bg-brand-soft` |
-| `--kitory-tag-chosen-text` | `--kitory-color-text-brand` |
-| `--kitory-tag-height` | `28px` |
-| `--kitory-tag-padding` | `0 10px` |
-| `--kitory-tag-radius` | `--kitory-radius-full` |
-| `--kitory-tag-text` | `--kitory-color-text-default` |
+| `--brickory-tag-bg` | `--brickory-color-bg-hover` |
+| `--brickory-tag-border` | `transparent` |
+| `--brickory-tag-chosen-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-tag-chosen-text` | `--brickory-color-text-brand` |
+| `--brickory-tag-height` | `28px` |
+| `--brickory-tag-padding` | `0 10px` |
+| `--brickory-tag-radius` | `--brickory-radius-full` |
+| `--brickory-tag-text` | `--brickory-color-text-default` |
 
 ### Timeline
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-timeline-done` | `--kitory-color-bg-brand` |
-| `--kitory-timeline-line` | `--kitory-color-border-default` |
+| `--brickory-timeline-done` | `--brickory-color-bg-brand` |
+| `--brickory-timeline-line` | `--brickory-color-border-default` |
 
 ### Toast
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-toast-bg` | `--kitory-color-bg-inverse` |
-| `--kitory-toast-danger-icon-bg` | `--kitory-color-bg-danger` |
-| `--kitory-toast-offset` | `24px` |
-| `--kitory-toast-padding` | `10px 14px` |
-| `--kitory-toast-radius` | `10px` |
-| `--kitory-toast-shadow` | `--kitory-shadow-large` |
-| `--kitory-toast-success-icon` | `--kitory-color-text-inverse` |
-| `--kitory-toast-success-icon-bg` | `--kitory-color-bg-success` |
-| `--kitory-toast-text` | `--kitory-color-text-inverse` |
-| `--kitory-toast-width` | `440px` |
+| `--brickory-toast-bg` | `--brickory-color-bg-inverse` |
+| `--brickory-toast-danger-icon-bg` | `--brickory-color-bg-danger` |
+| `--brickory-toast-offset` | `24px` |
+| `--brickory-toast-padding` | `10px 14px` |
+| `--brickory-toast-radius` | `10px` |
+| `--brickory-toast-shadow` | `--brickory-shadow-large` |
+| `--brickory-toast-success-icon` | `--brickory-color-text-inverse` |
+| `--brickory-toast-success-icon-bg` | `--brickory-color-bg-success` |
+| `--brickory-toast-text` | `--brickory-color-text-inverse` |
+| `--brickory-toast-width` | `440px` |
 
 ### Tooltip
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-tooltip-bg` | `--kitory-color-bg-inverse` |
-| `--kitory-tooltip-padding` | `6px 10px` |
-| `--kitory-tooltip-radius` | `--kitory-radius-small` |
-| `--kitory-tooltip-text` | `--kitory-color-text-inverse` |
-| `--kitory-tooltip-width` | `260px` |
+| `--brickory-tooltip-bg` | `--brickory-color-bg-inverse` |
+| `--brickory-tooltip-padding` | `6px 10px` |
+| `--brickory-tooltip-radius` | `--brickory-radius-small` |
+| `--brickory-tooltip-text` | `--brickory-color-text-inverse` |
+| `--brickory-tooltip-width` | `260px` |
 
 ### Top bar
 
 | Variable | If you leave it out |
 | --- | --- |
-| `--kitory-top-bar-bg` | `--kitory-color-bg-surface` |
-| `--kitory-top-bar-border` | `--kitory-color-border-default` |
-| `--kitory-top-bar-height` | `64px` |
-| `--kitory-top-bar-link` | `--kitory-color-text-muted` |
-| `--kitory-top-bar-link-active` | `--kitory-color-text-brand` |
-| `--kitory-top-bar-padding` | `0 24px` |
-| `--kitory-top-bar-text` | `--kitory-color-text-default` |
+| `--brickory-top-bar-bg` | `--brickory-color-bg-surface` |
+| `--brickory-top-bar-border` | `--brickory-color-border-default` |
+| `--brickory-top-bar-height` | `64px` |
+| `--brickory-top-bar-link` | `--brickory-color-text-muted` |
+| `--brickory-top-bar-link-active` | `--brickory-color-text-brand` |
+| `--brickory-top-bar-padding` | `0 24px` |
+| `--brickory-top-bar-text` | `--brickory-color-text-default` |

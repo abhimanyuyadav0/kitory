@@ -41,7 +41,7 @@ export interface CalendarProps extends PartProps<'header' | 'title' | 'weekday' 
 export function Calendar(props: CalendarProps) {
   const { value, defaultValue = null, onChange, range, min, max, isDisabled, weekStart = 1, locale = 'en-IN', previousLabel = 'Previous month', nextLabel = 'Next month', autoFocus, className, style, classNames, styles } = useProps('Calendar', props);
   const [v, setV] = useControlled<string | DateRange | null>(value, defaultValue, onChange);
-  const s = parts<'header' | 'title' | 'weekday' | 'day' | 'grid'>('kitory-calendar', { classNames, styles });
+  const s = parts<'header' | 'title' | 'weekday' | 'day' | 'grid'>('brickory-calendar', { classNames, styles });
   const [from, to] = Array.isArray(v) ? v : [v, v];
   const [today, setToday] = useState<string | null>(null);
   const [cursor, setCursor] = useState(from ?? min ?? '');
@@ -88,22 +88,22 @@ export function Calendar(props: CalendarProps) {
   const end = range ? (Array.isArray(v) ? to ?? hover : null) : null;
   const [lo, hi] = from && end ? (from < end ? [from, end] : [end, from]) : [from, from];
   return (
-    <div className={cx('kitory-calendar', className)} style={style}>
+    <div className={cx('brickory-calendar', className)} style={style}>
       <div {...s('header')}>
         <IconButton size="small" label={previousLabel} onClick={() => setCursor(addMonth(cursor, -1))}><Icon name="chevron-left" /></IconButton>
         <div {...s('title')} aria-live="polite">{month && fmt.month.format(fromISO(month + '-01'))}</div>
         <IconButton size="small" label={nextLabel} onClick={() => setCursor(addMonth(cursor, 1))}><Icon name="chevron-right" /></IconButton>
       </div>
       <div ref={grid} {...s('grid')} role="grid" onKeyDown={key} onPointerLeave={() => setHover(null)}>
-        <div role="row" className="kitory-calendar__row">
+        <div role="row" className="brickory-calendar__row">
           {days.slice(0, 7).map((d) => <span key={d} {...s('weekday')} role="columnheader">{fmt.week.format(fromISO(d))}</span>)}
         </div>
         {Array.from({ length: days.length / 7 }, (_, w) => (
-          <div role="row" className="kitory-calendar__row" key={w}>
+          <div role="row" className="brickory-calendar__row" key={w}>
             {days.slice(w * 7, w * 7 + 7).map((d) => {
               const chosen = d === from || d === to;
               return (
-                <span role="gridcell" key={d} aria-selected={chosen} className="kitory-calendar__cell" data-in-range={(range && lo && hi && d >= lo && d <= hi && lo !== hi) || undefined} data-edge={lo !== hi ? (d === lo ? 'start' : d === hi ? 'end' : undefined) : undefined}>
+                <span role="gridcell" key={d} aria-selected={chosen} className="brickory-calendar__cell" data-in-range={(range && lo && hi && d >= lo && d <= hi && lo !== hi) || undefined} data-edge={lo !== hi ? (d === lo ? 'start' : d === hi ? 'end' : undefined) : undefined}>
                   <button type="button" {...s('day')} data-day={d} data-chosen={chosen || undefined} data-today={d === today || undefined} data-outside={d.slice(0, 7) !== month || undefined}
                     aria-label={fmt.long.format(fromISO(d))} aria-current={d === today ? 'date' : undefined} disabled={off(d)} tabIndex={d === cursor ? 0 : -1}
                     onPointerEnter={() => range && setHover(d)} onClick={() => pick(d)}>
@@ -171,14 +171,14 @@ export function DatePicker(props: DatePickerProps) {
     if (!bad) { setV(d); setText(null); }
   };
   return (
-    <div ref={root} className={cx('kitory-anchor kitory-date-picker', className)}>
+    <div ref={root} className={cx('brickory-anchor brickory-date-picker', className)}>
       <TextField ref={input} {...rest} error={error ?? (wrong ? wrongText : undefined)} value={text ?? (v ? show(v) : '')} autoComplete="off"
         onChange={(e) => { setText(e.target.value); setWrong(false); }}
         onBlur={(e) => { done(); rest.onBlur?.(e); }}
         onKeyDown={(e) => { if (e.key === 'Enter') done(); if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); } rest.onKeyDown?.(e); }}
         end={<IconButton size="small" label={openLabel} aria-expanded={open} aria-haspopup="dialog" disabled={rest.disabled} onClick={() => setOpen(!open)}><Icon name="calendar" /></IconButton>} />
       {open && (
-        <div ref={pop} className="kitory-popup kitory-popup--plain" role="dialog" aria-label={openLabel} data-side={place.side} data-align={place.align}>
+        <div ref={pop} className="brickory-popup brickory-popup--plain" role="dialog" aria-label={openLabel} data-side={place.side} data-align={place.align}>
           <Calendar {...{ min, max, isDisabled, weekStart, locale }} value={v} autoFocus onChange={(d: string) => { setV(d); setText(null); setWrong(false); close(); }} />
         </div>
       )}
@@ -234,7 +234,7 @@ export function TimePicker(props: TimePickerProps) {
     set(t);
   };
   return (
-    <div ref={root} className={cx('kitory-anchor kitory-time-picker', className)}>
+    <div ref={root} className={cx('brickory-anchor brickory-time-picker', className)}>
       <TextField {...rest} id={id} error={error ?? (wrong ? wrongText : undefined)} role="combobox" aria-expanded={open} aria-controls={id + '-list'} aria-activedescendant={open && at >= 0 ? `${id}-t${at}` : undefined} autoComplete="off"
         value={text ?? (v ? format(v) : '')}
         onChange={(e) => { setText(e.target.value); setWrong(false); }}
@@ -247,8 +247,8 @@ export function TimePicker(props: TimePickerProps) {
         }}
         end={<Icon name="clock" />} />
       {open && (
-        <div ref={pop} id={id + '-list'} className="kitory-popup" role="listbox" data-side={place.side} data-wide onPointerDown={(e) => e.preventDefault()}>
-          {list.map((t, i) => <div key={t} id={`${id}-t${i}`} role="option" className="kitory-option" aria-selected={t === v} data-active={i === at || undefined} onPointerMove={() => setAt(i)} onClick={() => set(t)}><span>{format(t)}</span>{t === v && <Icon name="check" />}</div>)}
+        <div ref={pop} id={id + '-list'} className="brickory-popup" role="listbox" data-side={place.side} data-wide onPointerDown={(e) => e.preventDefault()}>
+          {list.map((t, i) => <div key={t} id={`${id}-t${i}`} role="option" className="brickory-option" aria-selected={t === v} data-active={i === at || undefined} onPointerMove={() => setAt(i)} onClick={() => set(t)}><span>{format(t)}</span>{t === v && <Icon name="check" />}</div>)}
         </div>
       )}
       {name && <input type="hidden" name={name} value={v ?? ''} />}

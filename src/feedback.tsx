@@ -8,7 +8,7 @@ export type Tone = 'neutral' | 'brand' | 'info' | 'success' | 'warning' | 'dange
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> { tone?: Tone }
 export function Badge(props: BadgeProps) {
   const { tone = 'neutral', className, ...rest } = useProps('Badge', props);
-  return <span className={cx('kitory-badge', className)} data-tone={tone} {...rest} />;
+  return <span className={cx('brickory-badge', className)} data-tone={tone} {...rest} />;
 }
 
 const ICON: Record<string, IconName> = { info: 'info', success: 'circle-check', warning: 'triangle-alert', danger: 'circle-alert' };
@@ -22,9 +22,9 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
 }
 export function Alert(props: AlertProps) {
   const { tone = 'info', title, icon, actions, onClose, closeLabel = 'Close', className, children, classNames, styles, ...rest } = useProps('Alert', props);
-  const s = parts('kitory-alert', { classNames, styles });
+  const s = parts('brickory-alert', { classNames, styles });
   return (
-    <div className={cx('kitory-alert', className)} data-tone={tone} role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'} {...rest}>
+    <div className={cx('brickory-alert', className)} data-tone={tone} role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'} {...rest}>
       {icon !== null && <span {...s('icon')}>{icon ?? <Icon name={ICON[tone]} />}</span>}
       <div {...s('body')}>
         {title != null && <div {...s('title')}>{title}</div>}
@@ -71,8 +71,8 @@ export function ToastProvider(props: ToastProviderProps) {
   const n = useRef(0);
   const anchor = useRef<HTMLSpanElement>(null);
   const [host, setHost] = useState<Element | null>(null);
-  // Stay inside the nearest Kitory root, so theme and mode still apply.
-  useEffect(() => setHost(anchor.current?.closest('.kitory-root') ?? document.body), []);
+  // Stay inside the nearest Brickory root, so theme and mode still apply.
+  useEffect(() => setHost(anchor.current?.closest('.brickory-root') ?? document.body), []);
   const box = useRef<HTMLDivElement>(null);
   // Goes back on top each time, so a toast also shows above an open dialog.
   useEffect(() => {
@@ -93,7 +93,7 @@ export function ToastProvider(props: ToastProviderProps) {
       {children}
       <span ref={anchor} hidden />
       {host && createPortal(
-        <div ref={box} {...{ popover: 'manual' }} className={cx('kitory-toasts', className)} data-position={position} role="region" aria-live="polite">
+        <div ref={box} {...{ popover: 'manual' }} className={cx('brickory-toasts', className)} data-position={position} role="region" aria-live="polite">
           {list.map((t) => <Toast key={t.id} {...t} closeLabel={closeLabel} onClose={() => close(t.id)} />)}
         </div>, host)}
     </ToastContext.Provider>
@@ -110,11 +110,11 @@ function Toast({ message, tone = 'neutral', action, duration, onClose, closeLabe
     return () => clearTimeout(t);
   }, [ms, hold, message]);
   return (
-    <div className={cx('kitory-toast', className)} style={style} data-tone={tone} role={tone === 'danger' ? 'alert' : undefined} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
-      <span className="kitory-toast__icon">{tone === 'loading' ? <span className="kitory-spinner" /> : <Icon name={tone === 'success' ? 'check' : tone === 'danger' ? 'circle-alert' : 'info'} size={16} />}</span>
-      <span className="kitory-toast__message">{message}</span>
-      {action && <button type="button" className="kitory-toast__action" onClick={() => { action.onPress(); onClose(); }}>{action.label}</button>}
-      {tone === 'danger' && <button type="button" className="kitory-toast__close" aria-label={closeLabel} onClick={onClose}><Icon name="x" size={16} /></button>}
+    <div className={cx('brickory-toast', className)} style={style} data-tone={tone} role={tone === 'danger' ? 'alert' : undefined} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+      <span className="brickory-toast__icon">{tone === 'loading' ? <span className="brickory-spinner" /> : <Icon name={tone === 'success' ? 'check' : tone === 'danger' ? 'circle-alert' : 'info'} size={16} />}</span>
+      <span className="brickory-toast__message">{message}</span>
+      {action && <button type="button" className="brickory-toast__action" onClick={() => { action.onPress(); onClose(); }}>{action.label}</button>}
+      {tone === 'danger' && <button type="button" className="brickory-toast__close" aria-label={closeLabel} onClick={onClose}><Icon name="x" size={16} /></button>}
     </div>
   );
 }
@@ -130,10 +130,10 @@ export interface ProgressBarProps extends PartProps<'top' | 'label' | 'value' | 
 }
 export function ProgressBar(props: ProgressBarProps) {
   const { value, max = 100, label, format = (v: number, m: number) => Math.round((v / m) * 100) + '%', className, style, classNames, styles } = useProps('ProgressBar', props);
-  const s = parts('kitory-progress', { classNames, styles });
+  const s = parts('brickory-progress', { classNames, styles });
   const p = Math.min(100, Math.max(0, (value / max) * 100));
   return (
-    <div className={cx('kitory-progress', className)} style={style} data-done={p === 100 || undefined}>
+    <div className={cx('brickory-progress', className)} style={style} data-done={p === 100 || undefined}>
       {label != null && <div {...s('top')}><span {...s('label')}>{label}</span><span {...s('value')}>{format(value, max)}</span></div>}
       <div {...s('track')} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} aria-label={typeof label === 'string' ? label : undefined}>
         <div {...s('bar')} style={{ width: p + '%', ...styles?.bar }} />
@@ -144,12 +144,12 @@ export function ProgressBar(props: ProgressBarProps) {
 export interface SpinnerProps { size?: 'small' | 'medium' | 'large'; label?: string; className?: string; style?: CSSProperties }
 export function Spinner(props: SpinnerProps) {
   const { size = 'medium', label = 'Loading', className, style } = useProps('Spinner', props);
-  return <span className={cx('kitory-spinner', className)} style={style} data-size={size} role="status" aria-label={label} />;
+  return <span className={cx('brickory-spinner', className)} style={style} data-size={size} role="status" aria-label={label} />;
 }
 export interface SkeletonProps { shape?: 'line' | 'circle' | 'block'; width?: number | string; height?: number | string; className?: string; style?: CSSProperties }
 export function Skeleton(props: SkeletonProps) {
   const { shape = 'line', width, height, className, style } = useProps('Skeleton', props);
-  return <span className={cx('kitory-skeleton', className)} data-shape={shape} style={{ width, height, ...style }} aria-hidden />;
+  return <span className={cx('brickory-skeleton', className)} data-shape={shape} style={{ width, height, ...style }} aria-hidden />;
 }
 export interface EmptyStateProps extends PartProps<'icon' | 'title' | 'message' | 'action'> {
   kind?: 'empty' | 'no-results' | 'offline' | 'no-access';
@@ -162,9 +162,9 @@ export interface EmptyStateProps extends PartProps<'icon' | 'title' | 'message' 
 }
 export function EmptyState(props: EmptyStateProps) {
   const { kind = 'empty', icon, title, children, action, className, style, classNames, styles } = useProps('EmptyState', props);
-  const s = parts('kitory-empty', { classNames, styles });
+  const s = parts('brickory-empty', { classNames, styles });
   return (
-    <div className={cx('kitory-empty', className)} style={style} data-kind={kind}>
+    <div className={cx('brickory-empty', className)} style={style} data-kind={kind}>
       {icon !== null && <div {...s('icon')}>{icon ?? <Icon name={({ empty: 'folder', 'no-results': 'search', offline: 'wifi-off', 'no-access': 'lock' } as const)[kind]} size={24} />}</div>}
       <div {...s('title')}>{title}</div>
       {children != null && <div {...s('message')}>{children}</div>}

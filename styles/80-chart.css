@@ -1,88 +1,88 @@
-.kitory-chart {
+.brickory-chart {
   margin: 0;
-  padding: var(--kitory-card-padding, 20px);
+  padding: var(--brickory-card-padding, 20px);
   overflow: visible;
 }
-.kitory-chart__header {
+.brickory-chart__header {
   display: flex;
   flex-direction: column;
   margin-bottom: 12px;
 }
-.kitory-chart__title {
-  font: 600 var(--kitory-text-heading) var(--kitory-font-family);
+.brickory-chart__title {
+  font: 600 var(--brickory-text-heading) var(--brickory-font-family);
 }
-.kitory-chart__note {
-  color: var(--kitory-color-text-subtle);
-  font: 400 var(--kitory-text-small) var(--kitory-font-family);
+.brickory-chart__note {
+  color: var(--brickory-color-text-subtle);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
 }
-.kitory-chart__legend {
+.brickory-chart__legend {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
   margin-bottom: 8px;
-  color: var(--kitory-color-text-muted);
-  font: 400 var(--kitory-text-small) var(--kitory-font-family);
+  color: var(--brickory-color-text-muted);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
 }
-.kitory-chart__legend > span {
+.brickory-chart__legend > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
-.kitory-chart i {
+.brickory-chart i {
   display: inline-block;
   flex: none;
   width: 10px;
   height: 10px;
   border-radius: 3px;
 }
-.kitory-chart__plot {
+.brickory-chart__plot {
   position: relative;
   outline: none;
   touch-action: pan-y;
 }
-.kitory-chart__plot:focus-visible {
-  outline: 2px solid var(--kitory-color-border-focus);
+.brickory-chart__plot:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
   outline-offset: 4px;
   border-radius: 4px;
 }
-.kitory-chart__plot > svg {
+.brickory-chart__plot > svg {
   display: block;
   max-width: 100%;
   overflow: visible;
 }
-.kitory-chart__grid {
-  stroke: var(--kitory-chart-grid, var(--kitory-color-border-default));
+.brickory-chart__grid {
+  stroke: var(--brickory-chart-grid, var(--brickory-color-border-default));
   stroke-width: 1;
 }
-.kitory-chart__cross {
-  stroke: var(--kitory-color-border-strong);
+.brickory-chart__cross {
+  stroke: var(--brickory-color-border-strong);
   stroke-width: 1;
 }
-.kitory-chart__tick {
-  fill: var(--kitory-color-text-subtle);
-  font: 400 var(--kitory-text-caption) var(--kitory-font-family);
+.brickory-chart__tick {
+  fill: var(--brickory-color-text-subtle);
+  font: 400 var(--brickory-text-caption) var(--brickory-font-family);
 }
-.kitory-chart__value {
-  fill: var(--kitory-color-text-default);
-  font: 600 var(--kitory-text-small) var(--kitory-font-family);
+.brickory-chart__value {
+  fill: var(--brickory-color-text-default);
+  font: 600 var(--brickory-text-small) var(--brickory-font-family);
 }
-.kitory-chart__bar {
-  transition: opacity var(--kitory-speed);
+.brickory-chart__bar {
+  transition: opacity var(--brickory-speed);
 }
-.kitory-chart__bar[data-dim] {
+.brickory-chart__bar[data-dim] {
   opacity: .4;
 }
-.kitory-chart__line {
+.brickory-chart__line {
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.kitory-chart__dot {
-  stroke: var(--kitory-color-bg-surface);
+.brickory-chart__dot {
+  stroke: var(--brickory-color-bg-surface);
   stroke-width: 2;
 }
-.kitory-chart__hint {
+.brickory-chart__hint {
   position: absolute;
   top: 0;
   box-sizing: border-box;
@@ -91,45 +91,45 @@
   gap: 2px;
   margin-inline-start: 12px;
   padding: 8px 12px;
-  border: 1px solid var(--kitory-color-border-default);
-  border-radius: var(--kitory-radius-medium);
-  background: var(--kitory-chart-hint-bg, var(--kitory-color-bg-raised));
-  box-shadow: var(--kitory-shadow-medium);
-  color: var(--kitory-color-text-default);
-  font: 400 var(--kitory-text-small) var(--kitory-font-family);
+  border: 1px solid var(--brickory-color-border-default);
+  border-radius: var(--brickory-radius-medium);
+  background: var(--brickory-chart-hint-bg, var(--brickory-color-bg-raised));
+  box-shadow: var(--brickory-shadow-medium);
+  color: var(--brickory-color-text-default);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
   white-space: nowrap;
   pointer-events: none;
 }
-.kitory-chart__hint[data-flip] {
+.brickory-chart__hint[data-flip] {
   margin-inline-start: -12px;
   transform: translateX(-100%);
 }
-.kitory-chart__hint > span {
-  color: var(--kitory-color-text-subtle);
+.brickory-chart__hint > span {
+  color: var(--brickory-color-text-subtle);
 }
-.kitory-chart__hint > strong {
+.brickory-chart__hint > strong {
   display: flex;
   align-items: center;
   gap: 6px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.kitory-chart__donut {
+.brickory-chart__donut {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 24px;
 }
-.kitory-chart__ring {
+.brickory-chart__ring {
   position: relative;
   flex: none;
 }
-.kitory-chart__ring > svg {
+.brickory-chart__ring > svg {
   display: block;
   width: 100%;
   height: 100%;
 }
-.kitory-chart__center {
+.brickory-chart__center {
   position: absolute;
   inset: 0;
   display: flex;
@@ -138,16 +138,16 @@
   justify-content: center;
   pointer-events: none;
 }
-.kitory-chart__center > strong {
-  font: 600 var(--kitory-text-title-large) var(--kitory-font-family);
+.brickory-chart__center > strong {
+  font: 600 var(--brickory-text-title-large) var(--brickory-font-family);
 }
-.kitory-chart__center > span {
+.brickory-chart__center > span {
   max-width: 60%;
-  color: var(--kitory-color-text-subtle);
-  font: 400 var(--kitory-text-caption) var(--kitory-font-family);
+  color: var(--brickory-color-text-subtle);
+  font: 400 var(--brickory-text-caption) var(--brickory-font-family);
   text-align: center;
 }
-.kitory-chart__parts {
+.brickory-chart__parts {
   flex: 1 1 180px;
   display: flex;
   flex-direction: column;
@@ -156,43 +156,43 @@
   padding: 0;
   list-style: none;
 }
-.kitory-chart__parts > li {
+.brickory-chart__parts > li {
   display: flex;
   justify-content: space-between;
   gap: 16px;
 }
-.kitory-chart__parts > li > span {
+.brickory-chart__parts > li > span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
-.kitory-chart__parts strong {
+.brickory-chart__parts strong {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-.kitory-chart__table {
+.brickory-chart__table {
   margin-top: 12px;
-  color: var(--kitory-color-text-subtle);
-  font: 400 var(--kitory-text-small) var(--kitory-font-family);
+  color: var(--brickory-color-text-subtle);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
 }
-.kitory-chart__table > summary {
+.brickory-chart__table > summary {
   width: fit-content;
   cursor: pointer;
 }
-.kitory-chart__table > summary:focus-visible {
-  outline: 2px solid var(--kitory-color-border-focus);
+.brickory-chart__table > summary:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
   outline-offset: 2px;
 }
-.kitory-chart__table > table {
+.brickory-chart__table > table {
   width: 100%;
   margin-top: 8px;
   border-collapse: collapse;
-  color: var(--kitory-color-text-default);
+  color: var(--brickory-color-text-default);
 }
-.kitory-chart__table th, .kitory-chart__table td {
+.brickory-chart__table th, .brickory-chart__table td {
   padding: 6px 8px;
   border: 0;
-  border-bottom: 1px solid var(--kitory-color-border-default);
+  border-bottom: 1px solid var(--brickory-color-border-default);
   text-align: start;
   font-weight: 400;
 }

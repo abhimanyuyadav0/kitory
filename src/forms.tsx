@@ -23,14 +23,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, Pa
 }
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
   const { kind = 'primary', size = 'medium', start, end, loading, fullWidth, as, classNames, styles, className, children, disabled, type, onClick, ...rest } = useProps('Button', props);
-  const s = parts('kitory-button', { classNames, styles });
+  const s = parts('brickory-button', { classNames, styles });
   const El: ElementType = as ?? (rest.href ? 'a' : 'button');
   const off = disabled || loading;
   const native = El === 'button';
   return (
     <El
       ref={ref}
-      className={cx('kitory-button', className)}
+      className={cx('brickory-button', className)}
       data-kind={kind}
       data-size={size}
       data-loading={loading || undefined}
@@ -40,7 +40,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       onClick={off ? (e: React.MouseEvent) => e.preventDefault() : onClick}
       {...rest}
     >
-      {loading && <span {...s('spinner', 'kitory-spinner')} aria-hidden />}
+      {loading && <span {...s('spinner', 'brickory-spinner')} aria-hidden />}
       {start != null && <span {...s('start')}>{start}</span>}
       <span {...s('label')}>{children}</span>
       {end != null && <span {...s('end')}>{end}</span>}
@@ -59,7 +59,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   const { label, kind = 'quiet', size = 'medium', as, className, children, type, ...rest } = useProps('IconButton', props);
   const El: ElementType = as ?? (rest.href ? 'a' : 'button');
   return (
-    <El ref={ref} className={cx('kitory-button kitory-icon-button', className)} data-kind={kind} data-size={size} aria-label={label} title={label} {...(El === 'button' ? { type: type ?? 'button' } : {})} {...rest}>
+    <El ref={ref} className={cx('brickory-button brickory-icon-button', className)} data-kind={kind} data-size={size} aria-label={label} title={label} {...(El === 'button' ? { type: type ?? 'button' } : {})} {...rest}>
       {children}
     </El>
   );
@@ -89,13 +89,13 @@ interface ShellProps extends FieldProps<any> {
   children: ReactNode;
 }
 export function FieldShell({ id, base, label, help, error, className, style, disabled, required, labelId, labelAs: L = 'label', children, classNames, styles }: ShellProps) {
-  const s = parts<FieldPart>('kitory-field', { classNames, styles });
+  const s = parts<FieldPart>('brickory-field', { classNames, styles });
   return (
-    <div className={cx('kitory-field', base, className)} style={style} data-disabled={disabled || undefined} data-error={error ? true : undefined}>
+    <div className={cx('brickory-field', base, className)} style={style} data-disabled={disabled || undefined} data-error={error ? true : undefined}>
       {label != null && (
         <L {...s('label')} id={labelId} {...(L === 'label' ? { htmlFor: id } : {})}>
           {label}
-          {required && <span className="kitory-field__required" aria-hidden> *</span>}
+          {required && <span className="brickory-field__required" aria-hidden> *</span>}
         </L>
       )}
       {children}
@@ -117,9 +117,9 @@ export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElemen
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(props, ref) {
   const { label, help, error, start, end, size = 'medium', id: given, className, style, classNames, styles, ...rest } = useProps('TextField', props);
   const id = useFieldId(given);
-  const s = parts<FieldPart>('kitory-field', { classNames, styles });
+  const s = parts<FieldPart>('brickory-field', { classNames, styles });
   return (
-    <FieldShell {...{ id, label, help, error, className, style, classNames, styles }} base="kitory-text-field" disabled={rest.disabled} required={rest.required}>
+    <FieldShell {...{ id, label, help, error, className, style, classNames, styles }} base="brickory-text-field" disabled={rest.disabled} required={rest.required}>
       <div {...s('control')} data-size={size}>
         {start != null && <span {...s('start')}>{start}</span>}
         <input ref={ref} id={id} {...s('input')} aria-invalid={error ? true : undefined} {...rest} aria-describedby={describe(id, help, error, rest['aria-describedby'])} />
@@ -133,9 +133,9 @@ export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(props, ref) {
   const { label, help, error, id: given, className, style, classNames, styles, rows = 4, ...rest } = useProps('TextArea', props);
   const id = useFieldId(given);
-  const s = parts<FieldPart>('kitory-field', { classNames, styles });
+  const s = parts<FieldPart>('brickory-field', { classNames, styles });
   return (
-    <FieldShell {...{ id, label, help, error, className, style, classNames, styles }} base="kitory-text-area" disabled={rest.disabled} required={rest.required}>
+    <FieldShell {...{ id, label, help, error, className, style, classNames, styles }} base="brickory-text-area" disabled={rest.disabled} required={rest.required}>
       <div {...s('control')}>
         <textarea ref={ref} id={id} rows={rows} {...s('input')} aria-invalid={error ? true : undefined} {...rest} aria-describedby={describe(id, help, error, rest['aria-describedby'])} />
       </div>
@@ -155,7 +155,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(fu
   const { strength, strengthText, showLabel = 'Show password', hideLabel = 'Hide password', className, ...rest } = useProps('PasswordField', props);
   const [shown, setShown] = useState(false);
   return (
-    <div className={cx('kitory-password-field', className)}>
+    <div className={cx('brickory-password-field', className)}>
       <TextField
         ref={ref}
         autoComplete="current-password"
@@ -164,9 +164,9 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(fu
         end={<IconButton size="small" label={shown ? hideLabel : showLabel} aria-pressed={shown} disabled={rest.disabled} onClick={() => setShown(!shown)}><Icon name={shown ? 'eye-off' : 'eye'} /></IconButton>}
       />
       {strength !== undefined && (
-        <div className="kitory-password-field__strength" data-strength={strength}>
-          <div className="kitory-password-field__bars" aria-hidden>{[1, 2, 3, 4].map((n) => <span key={n} data-on={strength >= n || undefined} />)}</div>
-          {strengthText != null && <div className="kitory-password-field__text" aria-live="polite">{strengthText}</div>}
+        <div className="brickory-password-field__strength" data-strength={strength}>
+          <div className="brickory-password-field__bars" aria-hidden>{[1, 2, 3, 4].map((n) => <span key={n} data-on={strength >= n || undefined} />)}</div>
+          {strengthText != null && <div className="brickory-password-field__text" aria-live="polite">{strengthText}</div>}
         </div>
       )}
     </div>
@@ -205,7 +205,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
       aria-valuemin={min > -Infinity ? min : undefined}
       aria-valuemax={max < Infinity ? max : undefined}
       {...rest}
-      className={cx('kitory-number-field', className)}
+      className={cx('brickory-number-field', className)}
       value={text ?? (v === null ? '' : String(v))}
       onChange={(e) => setText(e.target.value)}
       onBlur={(e) => { done(); onBlur?.(e); }}
@@ -239,10 +239,10 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(props, ref) {
   const { label, help, error, options, placeholder, size = 'medium', id: given, className, style, classNames, styles, children, ...rest } = useProps('Select', props);
   const id = useFieldId(given);
-  const s = parts<FieldPart>('kitory-field', { classNames, styles });
+  const s = parts<FieldPart>('brickory-field', { classNames, styles });
   const free = rest.value === undefined && rest.defaultValue === undefined;
   return (
-    <FieldShell {...{ id, label, help, error, className, style, classNames, styles }} base="kitory-select" disabled={rest.disabled} required={rest.required}>
+    <FieldShell {...{ id, label, help, error, className, style, classNames, styles }} base="brickory-select" disabled={rest.disabled} required={rest.required}>
       <div {...s('control')} data-size={size}>
         <select ref={ref} id={id} {...s('input')} aria-invalid={error ? true : undefined} {...(free && placeholder ? { defaultValue: '' } : {})} {...rest} aria-describedby={describe(id, help, error, rest['aria-describedby'])}>
           {placeholder && <option value="" disabled>{placeholder}</option>}
@@ -282,7 +282,7 @@ export function SearchSelect(props: SearchSelectProps) {
     removeLabel = (l: string) => `Remove ${l}`, disabled, required, id: given, name, label, help, error, className, style, classNames, styles,
   } = useProps('SearchSelect', props);
   const id = useFieldId(given);
-  const s = parts<FieldPart | 'list' | 'option' | 'tag' | 'empty'>('kitory-field', { classNames, styles });
+  const s = parts<FieldPart | 'list' | 'option' | 'tag' | 'empty'>('brickory-field', { classNames, styles });
   const all = asChoices(options);
   const [v, setV] = useControlled<string | string[] | null>(value, defaultValue ?? (multiple ? [] : null), onChange);
   const chosen = Array.isArray(v) ? v : v ? [v] : [];
@@ -310,13 +310,13 @@ export function SearchSelect(props: SearchSelectProps) {
   };
   useEffect(() => { list.current?.querySelector('[data-active]')?.scrollIntoView({ block: 'nearest' }); }, [at, open]);
   return (
-    <FieldShell {...{ id, label, help, error, className, style, classNames, styles, disabled, required }} base="kitory-search-select">
-      <div ref={root} className="kitory-anchor">
+    <FieldShell {...{ id, label, help, error, className, style, classNames, styles, disabled, required }} base="brickory-search-select">
+      <div ref={root} className="brickory-anchor">
         <div {...s('control')} data-multiple={multiple || undefined} onClick={() => !disabled && input.current?.focus()}>
           {multiple && chosen.map((c) => (
-            <span key={c} {...s('tag', 'kitory-tag')} data-chosen>
+            <span key={c} {...s('tag', 'brickory-tag')} data-chosen>
               {named(c)}
-              <button type="button" className="kitory-tag__remove" aria-label={removeLabel(named(c))} disabled={disabled} onClick={(e) => { e.stopPropagation(); setV(chosen.filter((x) => x !== c)); }}><Icon name="x" size={14} /></button>
+              <button type="button" className="brickory-tag__remove" aria-label={removeLabel(named(c))} disabled={disabled} onClick={(e) => { e.stopPropagation(); setV(chosen.filter((x) => x !== c)); }}><Icon name="x" size={14} /></button>
             </span>
           ))}
           <input
@@ -344,10 +344,10 @@ export function SearchSelect(props: SearchSelectProps) {
           )}
         </div>
         {open && (
-          <div ref={list} id={id + '-list'} {...s('list', 'kitory-popup')} role="listbox" aria-multiselectable={multiple || undefined} aria-busy={loading || undefined} data-side={place.side} data-wide onPointerDown={(e) => e.preventDefault()}>
-            {loading ? <div {...s('empty')}><span className="kitory-spinner" /></div>
+          <div ref={list} id={id + '-list'} {...s('list', 'brickory-popup')} role="listbox" aria-multiselectable={multiple || undefined} aria-busy={loading || undefined} data-side={place.side} data-wide onPointerDown={(e) => e.preventDefault()}>
+            {loading ? <div {...s('empty')}><span className="brickory-spinner" /></div>
               : seen.length ? seen.map((o, i) => (
-                <div key={o.value} id={`${id}-o${i}`} {...s('option', 'kitory-option')} role="option" aria-selected={chosen.includes(o.value)} aria-disabled={o.disabled || undefined} data-active={i === at || undefined} onPointerMove={() => setAt(i)} onClick={() => pick(o)}>
+                <div key={o.value} id={`${id}-o${i}`} {...s('option', 'brickory-option')} role="option" aria-selected={chosen.includes(o.value)} aria-disabled={o.disabled || undefined} data-active={i === at || undefined} onPointerMove={() => setAt(i)} onClick={() => pick(o)}>
                   <span>{o.label}</span>{chosen.includes(o.value) && <Icon name="check" />}
                 </div>
               )) : <div {...s('empty')}>{emptyText(text)}</div>}
@@ -367,11 +367,11 @@ export interface CheckboxProps extends CheckBase {
 }
 const useCheck = (base: string, p: CheckBase) => {
   const { label, help, className, style, classNames, styles, ...rest } = p;
-  const s = parts<'input' | 'text' | 'label' | 'help'>('kitory-check', { classNames, styles });
+  const s = parts<'input' | 'text' | 'label' | 'help'>('brickory-check', { classNames, styles });
   return {
     s, rest,
     wrap: (input: ReactNode) => (
-      <label className={cx('kitory-check', base, className)} style={style} data-disabled={rest.disabled || undefined}>
+      <label className={cx('brickory-check', base, className)} style={style} data-disabled={rest.disabled || undefined}>
         {input}
         {(label != null || help != null) && <span {...s('text')}>{label != null && <span {...s('label')}>{label}</span>}{help != null && <span {...s('help')}>{help}</span>}</span>}
       </label>
@@ -380,19 +380,19 @@ const useCheck = (base: string, p: CheckBase) => {
 };
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(props, ref) {
   const { mixed, ...p } = useProps('Checkbox', props);
-  const { s, rest, wrap } = useCheck('kitory-checkbox', p);
+  const { s, rest, wrap } = useCheck('brickory-checkbox', p);
   const own = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => own.current!);
   useEffect(() => { if (own.current) own.current.indeterminate = !!mixed; }, [mixed]);
   return wrap(<input ref={own} type="checkbox" {...s('input')} {...rest} />);
 });
 export const Radio = forwardRef<HTMLInputElement, CheckBase>(function Radio(props, ref) {
-  const { s, rest, wrap } = useCheck('kitory-radio', useProps('Radio', props));
+  const { s, rest, wrap } = useCheck('brickory-radio', useProps('Radio', props));
   return wrap(<input ref={ref} type="radio" {...s('input')} {...rest} />);
 });
 export type RadioProps = CheckBase;
 export const Switch = forwardRef<HTMLInputElement, CheckBase>(function Switch(props, ref) {
-  const { s, rest, wrap } = useCheck('kitory-switch', useProps('Switch', props));
+  const { s, rest, wrap } = useCheck('brickory-switch', useProps('Switch', props));
   return wrap(<input ref={ref} type="checkbox" role="switch" {...s('input')} {...rest} />);
 });
 export type SwitchProps = CheckBase;
@@ -415,8 +415,8 @@ export function RadioGroup(props: RadioGroupProps) {
   const id = useFieldId();
   const [v, setV] = useControlled(value, defaultValue, onChange);
   return (
-    <FieldShell {...{ id, label, help, error, className, style, classNames, styles, disabled, required }} base="kitory-radio-group" labelAs="span" labelId={id + '-label'}>
-      <div className={cx('kitory-radio-group__items', classNames?.group)} style={styles?.group} role="radiogroup" aria-labelledby={id + '-label'} aria-describedby={describe(id, help, error)} data-row={row || undefined}>
+    <FieldShell {...{ id, label, help, error, className, style, classNames, styles, disabled, required }} base="brickory-radio-group" labelAs="span" labelId={id + '-label'}>
+      <div className={cx('brickory-radio-group__items', classNames?.group)} style={styles?.group} role="radiogroup" aria-labelledby={id + '-label'} aria-describedby={describe(id, help, error)} data-row={row || undefined}>
         {options.map((o) => {
           const c = typeof o === 'string' ? { value: o, label: o } : o;
           return <Radio key={c.value} name={name ?? id} value={c.value} label={c.label} help={'help' in c ? c.help : undefined} disabled={disabled || ('disabled' in c && c.disabled)} checked={v === c.value} onChange={() => setV(c.value)} />;
@@ -455,10 +455,10 @@ export function CodeInput(props: CodeInputProps) {
     if (next.length === length) onComplete?.(next);
   };
   return (
-    <FieldShell {...{ id: id + '-0', label, help, error, className, style, classNames, styles, disabled }} base="kitory-code-input">
-      <div ref={box} className="kitory-code-input__digits" role="group">
+    <FieldShell {...{ id: id + '-0', label, help, error, className, style, classNames, styles, disabled }} base="brickory-code-input">
+      <div ref={box} className="brickory-code-input__digits" role="group">
         {Array.from({ length }, (_, i) => (
-          <input key={i} id={`${id}-${i}`} className={cx('kitory-code-input__digit', classNames?.digit)} style={styles?.digit} inputMode="numeric" autoComplete={i ? 'off' : 'one-time-code'} aria-label={digitLabel(i + 1, length)} aria-invalid={error ? true : undefined} disabled={disabled} autoFocus={autoFocus && i === 0} value={v[i] ?? ''}
+          <input key={i} id={`${id}-${i}`} className={cx('brickory-code-input__digit', classNames?.digit)} style={styles?.digit} inputMode="numeric" autoComplete={i ? 'off' : 'one-time-code'} aria-label={digitLabel(i + 1, length)} aria-invalid={error ? true : undefined} disabled={disabled} autoFocus={autoFocus && i === 0} value={v[i] ?? ''}
             onFocus={(e) => e.target.select()}
             onChange={(e) => put(i, v[i] && e.target.value.length === 2 ? e.target.value.replace(v[i], '') || v[i] : e.target.value)}
             onPaste={(e) => { e.preventDefault(); put(0, e.clipboardData.getData('text')); }}
@@ -493,15 +493,15 @@ export function Slider(props: SliderProps) {
   const { value, min = 0, max = 100, defaultValue = min, onChange, step = 1, format = String, fromLabel = 'From', toLabel = 'To', disabled, label, help, error, className, style, classNames, styles } = useProps('Slider', props);
   const id = useFieldId();
   const [v, setV] = useControlled<number | [number, number]>(value, defaultValue, onChange);
-  const s = parts<'top' | 'value' | 'track' | 'input'>('kitory-slider', { classNames, styles });
+  const s = parts<'top' | 'value' | 'track' | 'input'>('brickory-slider', { classNames, styles });
   const range = Array.isArray(v);
   const [a, b] = range ? v : [min, v as number];
   const pct = (n: number) => ((n - min) / (max - min || 1)) * 100 + '%';
   const common = { type: 'range', min, max, step, disabled } as const;
   return (
-    <FieldShell {...{ id, help, error, className, style, classNames, styles, disabled } as ShellProps} base="kitory-slider">
+    <FieldShell {...{ id, help, error, className, style, classNames, styles, disabled } as ShellProps} base="brickory-slider">
       <div {...s('top')}>
-        {label != null && <label className={cx('kitory-field__label', classNames?.label)} style={styles?.label} htmlFor={id} id={id + '-label'}>{label}</label>}
+        {label != null && <label className={cx('brickory-field__label', classNames?.label)} style={styles?.label} htmlFor={id} id={id + '-label'}>{label}</label>}
         <output {...s('value')} htmlFor={id}>{range ? `${format(a)} – ${format(b)}` : format(b)}</output>
       </div>
       <div {...s('track')} style={{ '--_from': range ? pct(a) : '0%', '--_to': pct(b), ...styles?.track } as CSSProperties} data-range={range || undefined}>
@@ -531,7 +531,7 @@ export interface FileUploadProps extends PartProps<'icon' | 'title' | 'hint' | '
 }
 export function FileUpload(props: FileUploadProps) {
   const { title = 'Choose a file or drop it here', dropTitle = 'Drop it here', hint, error, accept, multiple, disabled, maxSize = Infinity, onFiles, onReject, name, className, style, classNames, styles } = useProps('FileUpload', props);
-  const s = parts<'icon' | 'title' | 'hint' | 'input'>('kitory-file-upload', { classNames, styles });
+  const s = parts<'icon' | 'title' | 'hint' | 'input'>('brickory-file-upload', { classNames, styles });
   const [over, setOver] = useState(false);
   const id = useFieldId();
   const take = (l: FileList | null) => {
@@ -542,7 +542,7 @@ export function FileUpload(props: FileUploadProps) {
     if (no.length) onReject?.(no);
   };
   return (
-    <label className={cx('kitory-file-upload', className)} style={style} data-over={over || undefined} data-error={error ? true : undefined} data-disabled={disabled || undefined}
+    <label className={cx('brickory-file-upload', className)} style={style} data-over={over || undefined} data-error={error ? true : undefined} data-disabled={disabled || undefined}
       onDragOver={(e) => { e.preventDefault(); if (!disabled) setOver(true); }} onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); if (!disabled) take(e.dataTransfer.files); }}>
       <input {...s('input')} type="file" {...{ accept, multiple, disabled, name }} aria-describedby={id} onChange={(e) => { take(e.target.files); e.target.value = ''; }} />
@@ -565,9 +565,9 @@ export function Tag(props: TagProps) {
   const { chosen, onPress, onRemove, removeLabel = 'Remove', className, children, ...rest } = useProps('Tag', props);
   const El = (onPress ? 'button' : 'span') as ElementType;
   return (
-    <span className={cx('kitory-tag', className)} data-chosen={chosen || undefined} {...rest}>
-      {onPress ? <El type="button" className="kitory-tag__press" aria-pressed={!!chosen} onClick={onPress}>{children}</El> : children}
-      {onRemove && <button type="button" className="kitory-tag__remove" aria-label={`${removeLabel}${typeof children === 'string' ? ' ' + children : ''}`} onClick={onRemove}><Icon name="x" size={14} /></button>}
+    <span className={cx('brickory-tag', className)} data-chosen={chosen || undefined} {...rest}>
+      {onPress ? <El type="button" className="brickory-tag__press" aria-pressed={!!chosen} onClick={onPress}>{children}</El> : children}
+      {onRemove && <button type="button" className="brickory-tag__remove" aria-label={`${removeLabel}${typeof children === 'string' ? ' ' + children : ''}`} onClick={onRemove}><Icon name="x" size={14} /></button>}
     </span>
   );
 }

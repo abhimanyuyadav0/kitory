@@ -1,126 +1,126 @@
-.kitory-button {
-  --_bg: var(--kitory-button-bg, transparent);
-  --_text: var(--kitory-button-text, var(--kitory-color-text-default));
-  --_hover: var(--kitory-button-hover-bg, var(--kitory-color-bg-hover));
-  --_border: var(--kitory-button-border, transparent);
+.brickory-button {
+  --_bg: var(--brickory-button-bg, transparent);
+  --_text: var(--brickory-button-text, var(--brickory-color-text-default));
+  --_hover: var(--brickory-button-hover-bg, var(--brickory-color-bg-hover));
+  --_border: var(--brickory-button-border, transparent);
   position: relative;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--kitory-button-gap, 8px);
-  min-height: var(--kitory-button-height, var(--kitory-control-medium));
+  gap: var(--brickory-button-gap, 8px);
+  min-height: var(--brickory-button-height, var(--brickory-control-medium));
   margin: 0;
-  padding: var(--kitory-button-padding, 0 16px);
+  padding: var(--brickory-button-padding, 0 16px);
   border: 1px solid var(--_border);
-  border-radius: var(--kitory-button-radius, var(--kitory-radius-medium));
+  border-radius: var(--brickory-button-radius, var(--brickory-radius-medium));
   background: var(--_bg);
   color: var(--_text);
-  font: var(--kitory-button-weight, 500) var(--kitory-button-font, var(--kitory-text-body)) var(--kitory-font-family);
+  font: var(--brickory-button-weight, 500) var(--brickory-button-font, var(--brickory-text-body)) var(--brickory-font-family);
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  transition: background-color var(--kitory-speed), border-color var(--kitory-speed), color var(--kitory-speed);
+  transition: background-color var(--brickory-speed), border-color var(--brickory-speed), color var(--brickory-speed);
 }
-.kitory-button[data-kind="primary"] {
-  --_bg: var(--kitory-button-primary-bg, var(--kitory-button-bg, var(--kitory-color-bg-brand)));
-  --_hover: var(--kitory-button-primary-hover-bg, var(--kitory-button-hover-bg, var(--kitory-color-bg-brand-hover)));
-  --_text: var(--kitory-button-primary-text, var(--kitory-button-text, var(--kitory-color-text-on-brand)));
-  --_border: var(--kitory-button-primary-border, var(--kitory-button-border, transparent));
+.brickory-button[data-kind="primary"] {
+  --_bg: var(--brickory-button-primary-bg, var(--brickory-button-bg, var(--brickory-color-bg-brand)));
+  --_hover: var(--brickory-button-primary-hover-bg, var(--brickory-button-hover-bg, var(--brickory-color-bg-brand-hover)));
+  --_text: var(--brickory-button-primary-text, var(--brickory-button-text, var(--brickory-color-text-on-brand)));
+  --_border: var(--brickory-button-primary-border, var(--brickory-button-border, transparent));
 }
-.kitory-button[data-kind="secondary"] {
-  --_bg: var(--kitory-button-secondary-bg, var(--kitory-button-bg, var(--kitory-color-bg-surface)));
-  --_hover: var(--kitory-button-secondary-hover-bg, var(--kitory-button-hover-bg, var(--kitory-color-bg-hover)));
-  --_text: var(--kitory-button-secondary-text, var(--kitory-button-text, var(--kitory-color-text-default)));
-  --_border: var(--kitory-button-secondary-border, var(--kitory-button-border, var(--kitory-color-border-strong)));
+.brickory-button[data-kind="secondary"] {
+  --_bg: var(--brickory-button-secondary-bg, var(--brickory-button-bg, var(--brickory-color-bg-surface)));
+  --_hover: var(--brickory-button-secondary-hover-bg, var(--brickory-button-hover-bg, var(--brickory-color-bg-hover)));
+  --_text: var(--brickory-button-secondary-text, var(--brickory-button-text, var(--brickory-color-text-default)));
+  --_border: var(--brickory-button-secondary-border, var(--brickory-button-border, var(--brickory-color-border-strong)));
 }
-.kitory-button[data-kind="soft"] {
-  --_bg: var(--kitory-button-soft-bg, var(--kitory-button-bg, var(--kitory-color-bg-brand-soft)));
-  --_hover: var(--kitory-button-soft-hover-bg, var(--kitory-button-hover-bg, color-mix(in srgb, var(--kitory-color-bg-brand) 18%, var(--kitory-color-bg-brand-soft))));
-  --_text: var(--kitory-button-soft-text, var(--kitory-button-text, var(--kitory-color-text-brand)));
-  --_border: var(--kitory-button-soft-border, var(--kitory-button-border, transparent));
+.brickory-button[data-kind="soft"] {
+  --_bg: var(--brickory-button-soft-bg, var(--brickory-button-bg, var(--brickory-color-bg-brand-soft)));
+  --_hover: var(--brickory-button-soft-hover-bg, var(--brickory-button-hover-bg, color-mix(in srgb, var(--brickory-color-bg-brand) 18%, var(--brickory-color-bg-brand-soft))));
+  --_text: var(--brickory-button-soft-text, var(--brickory-button-text, var(--brickory-color-text-brand)));
+  --_border: var(--brickory-button-soft-border, var(--brickory-button-border, transparent));
 }
-.kitory-button[data-kind="quiet"] {
-  --_bg: var(--kitory-button-quiet-bg, var(--kitory-button-bg, transparent));
-  --_hover: var(--kitory-button-quiet-hover-bg, var(--kitory-button-hover-bg, var(--kitory-color-bg-hover)));
-  --_text: var(--kitory-button-quiet-text, var(--kitory-button-text, var(--kitory-color-text-default)));
-  --_border: var(--kitory-button-quiet-border, var(--kitory-button-border, transparent));
+.brickory-button[data-kind="quiet"] {
+  --_bg: var(--brickory-button-quiet-bg, var(--brickory-button-bg, transparent));
+  --_hover: var(--brickory-button-quiet-hover-bg, var(--brickory-button-hover-bg, var(--brickory-color-bg-hover)));
+  --_text: var(--brickory-button-quiet-text, var(--brickory-button-text, var(--brickory-color-text-default)));
+  --_border: var(--brickory-button-quiet-border, var(--brickory-button-border, transparent));
 }
-.kitory-button[data-kind="danger"] {
-  --_bg: var(--kitory-button-danger-bg, var(--kitory-button-bg, var(--kitory-color-bg-danger)));
-  --_hover: var(--kitory-button-danger-hover-bg, var(--kitory-button-hover-bg, var(--kitory-color-bg-danger-hover)));
-  --_text: var(--kitory-button-danger-text, var(--kitory-button-text, var(--kitory-color-text-on-danger)));
-  --_border: var(--kitory-button-danger-border, var(--kitory-button-border, transparent));
+.brickory-button[data-kind="danger"] {
+  --_bg: var(--brickory-button-danger-bg, var(--brickory-button-bg, var(--brickory-color-bg-danger)));
+  --_hover: var(--brickory-button-danger-hover-bg, var(--brickory-button-hover-bg, var(--brickory-color-bg-danger-hover)));
+  --_text: var(--brickory-button-danger-text, var(--brickory-button-text, var(--brickory-color-text-on-danger)));
+  --_border: var(--brickory-button-danger-border, var(--brickory-button-border, transparent));
 }
-.kitory-button[data-size="small"] {
-  min-height: var(--kitory-button-small-height, var(--kitory-control-small));
-  padding: var(--kitory-button-small-padding, 0 12px);
+.brickory-button[data-size="small"] {
+  min-height: var(--brickory-button-small-height, var(--brickory-control-small));
+  padding: var(--brickory-button-small-padding, 0 12px);
   gap: 6px;
-  font: var(--kitory-button-weight, 500) var(--kitory-button-small-font, var(--kitory-text-small)) var(--kitory-font-family);
-  --kitory-icon-size: 16px;
+  font: var(--brickory-button-weight, 500) var(--brickory-button-small-font, var(--brickory-text-small)) var(--brickory-font-family);
+  --brickory-icon-size: 16px;
 }
-.kitory-button[data-size="large"] {
-  min-height: var(--kitory-button-large-height, var(--kitory-control-large));
-  padding: var(--kitory-button-large-padding, 0 20px);
-  font: var(--kitory-button-weight, 500) var(--kitory-button-large-font, var(--kitory-text-body)) var(--kitory-font-family);
+.brickory-button[data-size="large"] {
+  min-height: var(--brickory-button-large-height, var(--brickory-control-large));
+  padding: var(--brickory-button-large-padding, 0 20px);
+  font: var(--brickory-button-weight, 500) var(--brickory-button-large-font, var(--brickory-text-body)) var(--brickory-font-family);
 }
-.kitory-button[data-full] {
+.brickory-button[data-full] {
   width: 100%;
 }
-.kitory-button:hover {
+.brickory-button:hover {
   background: var(--_hover);
 }
-.kitory-button:focus-visible {
-  outline: 2px solid var(--kitory-color-border-focus);
+.brickory-button:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
   outline-offset: 2px;
 }
-.kitory-button:disabled, .kitory-button[aria-disabled="true"] {
-  background: var(--kitory-button-disabled-bg, var(--kitory-color-bg-disabled));
-  color: var(--kitory-button-disabled-text, var(--kitory-color-text-disabled));
+.brickory-button:disabled, .brickory-button[aria-disabled="true"] {
+  background: var(--brickory-button-disabled-bg, var(--brickory-color-bg-disabled));
+  color: var(--brickory-button-disabled-text, var(--brickory-color-text-disabled));
   border-color: transparent;
   cursor: not-allowed;
 }
-.kitory-button[data-kind="quiet"]:disabled {
+.brickory-button[data-kind="quiet"]:disabled {
   background: transparent;
 }
-.kitory-button[data-loading] {
+.brickory-button[data-loading] {
   background: var(--_bg);
   color: var(--_text);
   border-color: var(--_border);
   cursor: progress;
 }
-.kitory-button[data-loading] > span {
+.brickory-button[data-loading] > span {
   visibility: hidden;
 }
-.kitory-button__start, .kitory-button__end {
+.brickory-button__start, .brickory-button__end {
   display: inline-flex;
   flex: none;
 }
-.kitory-button__spinner {
+.brickory-button__spinner {
   position: absolute;
 }
-.kitory-button[data-loading] > .kitory-button__spinner {
+.brickory-button[data-loading] > .brickory-button__spinner {
   visibility: visible;
 }
-.kitory-icon-button {
-  width: var(--kitory-icon-button-size, var(--kitory-control-medium));
-  min-height: var(--kitory-icon-button-size, var(--kitory-control-medium));
+.brickory-icon-button {
+  width: var(--brickory-icon-button-size, var(--brickory-control-medium));
+  min-height: var(--brickory-icon-button-size, var(--brickory-control-medium));
   padding: 0;
   flex: none;
 }
-.kitory-icon-button[data-size="small"] {
-  width: var(--kitory-icon-button-small-size, var(--kitory-control-small));
-  min-height: var(--kitory-icon-button-small-size, var(--kitory-control-small));
+.brickory-icon-button[data-size="small"] {
+  width: var(--brickory-icon-button-small-size, var(--brickory-control-small));
+  min-height: var(--brickory-icon-button-small-size, var(--brickory-control-small));
   padding: 0;
-  --kitory-icon-size: 18px;
+  --brickory-icon-size: 18px;
 }
-.kitory-icon-button[data-size="large"] {
-  width: var(--kitory-icon-button-large-size, var(--kitory-control-large));
-  min-height: var(--kitory-icon-button-large-size, var(--kitory-control-large));
+.brickory-icon-button[data-size="large"] {
+  width: var(--brickory-icon-button-large-size, var(--brickory-control-large));
+  min-height: var(--brickory-icon-button-large-size, var(--brickory-control-large));
   padding: 0;
-  --kitory-icon-size: 22px;
+  --brickory-icon-size: 22px;
 }
-@media (pointer: coarse) { .kitory-icon-button[data-size="small"]::after { content: ""; position: absolute; inset: -6px; } }
-@media (forced-colors: active) { .kitory-button { border-color: ButtonText; } }
+@media (pointer: coarse) { .brickory-icon-button[data-size="small"]::after { content: ""; position: absolute; inset: -6px; } }
+@media (forced-colors: active) { .brickory-button { border-color: ButtonText; } }
