@@ -32,6 +32,71 @@ function Lab({ set }: { set: (v: { tokens: Record<string, string>; css: string }
   );
 }
 
+const full = (v: string) => (v.includes('@') && !v.includes('.') ? `“${v}” is not a full address` : undefined);
+function Invite() {
+  const [people, set] = useState(['u1', 'ravi@lotus']);
+  const toast = N.useToast();
+  return (
+    <form className="d-grid" onSubmit={(e) => { e.preventDefault(); const problem = N.firstProblem(people, full); toast.show(problem ?? `Invited ${people.length}`, { tone: problem ? 'danger' : 'success' }); }}>
+      <div className="d-stack">
+        <N.TagField label="Invite to the event" value={people} onChange={set} check={full} max={10} name="guests" placeholder="Name or email" help="Press Enter after each one"
+          suggestions={[{ value: 'u1', label: 'Arjun Rao', note: 'Team lead' }, { value: 'u2', label: 'Meera Nair', note: 'Product designer' }, 'Tara Menon', 'Dev Patel']} />
+        <div className="d-line"><Button type="submit" size="small">Send invites</Button></div>
+      </div>
+      <N.TagField label="Topics" defaultValue={['Venue', 'Food']} placeholder="Add a topic" help="Anything you type becomes a tag" />
+    </form>
+  );
+}
+function Files() {
+  const [files, set] = useState([
+    { id: '1', name: 'Plan for the visit on Tuesday with everyone from both offices.pdf', size: 240000, state: 'ready' as N.FileState, progress: undefined as number | undefined },
+    { id: '2', name: 'Front page.png', size: 6100000, state: 'uploading' as N.FileState, progress: 0.6 },
+    { id: '3', name: 'Price list.pdf', size: 86000, state: 'error' as N.FileState, progress: undefined },
+  ]);
+  const remove = (id: string) => set((all) => all.filter((f) => f.id !== id));
+  return (
+    <div className="d-grid">
+      {files.map((f) => (
+        <N.FileItem key={f.id} name={f.name} size={f.size} state={f.state} progress={f.progress} error={f.state === 'error' ? 'Could not upload. Check your internet.' : undefined}
+          onRemove={() => remove(f.id)} onRetry={f.state === 'error' ? () => set((all) => all.map((x) => (x.id === f.id ? { ...x, state: 'uploading', progress: 0.1 } : x))) : undefined}
+          onSave={f.state === 'ready' ? () => {} : undefined} />
+      ))}
+    </div>
+  );
+}
+const team = [
+  { name: 'Meera Nair', role: 'Product designer', town: 'Pune' }, { name: 'Arjun Rao', role: 'Team lead', town: 'Bengaluru' },
+  { name: 'Tara Menon', role: 'Office manager', town: 'Kochi' }, { name: 'Dev Patel', role: 'Support', town: 'Delhi' },
+];
+function Directory() {
+  const [id, set] = useState<string | null>(null);
+  const one = team.find((x) => x.name === id);
+  return (
+    <div className="d-split">
+      <N.SplitView label="Team" look="card" resizable open={!!one} onBack={() => set(null)} backLabel="Team"
+        empty={<N.EmptyState title="Nobody chosen">Choose a person to see more.</N.EmptyState>}
+        list={<N.List>{team.map((x) => <N.ListItem key={x.name} start={<Avatar name={x.name} decorative />} title={x.name} note={x.role} chosen={x.name === id} onPress={() => set(x.name)} />)}</N.List>}>
+        {one && <N.Person name={one.name} role={`${one.role}, ${one.town}`} />}
+      </N.SplitView>
+    </div>
+  );
+}
+const shops = [
+  { name: 'Market Road', today: 23, days: [10, 14, 12, null, 22, 8, 16, 19, 21, 6, 26, 23] },
+  { name: 'Lake View', today: 15, days: [18, 17, 19, 16, 14, 15, 12, 13, 16, 14, 13, 15] },
+  { name: 'Old Town', today: 9, days: [2, 3, 5, 4, 6, 8, 7, 9, 8, 10, 11, 9] },
+];
+function Shops() {
+  const say = (x: (typeof shops)[number]) => { const n = x.days.filter((d): d is number => d !== null); return `${x.name}, last ${x.days.length} days. Lowest ${Math.min(...n)}, highest ${Math.max(...n)}, today ${x.today}.`; };
+  return (
+    <N.Card title="Shops" message="People each day">
+      <N.Table caption="People in each shop" rows={shops} rowKey={(r) => r.name}
+        columns={[{ key: 'name', header: 'Shop' }, { key: 'today', header: 'Today', align: 'end' }, { key: 'days', header: '12 days', cell: (r) => <N.SmallChart label={say(r)} values={r.days} mark="last" max={30} width={96} /> },
+          { key: 'trend', header: 'Trend', cell: (r) => <N.SmallChart label={say(r)} values={r.days} look="line" mark="last" width={72} height={24} /> }]} />
+    </N.Card>
+  );
+}
+
 function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: string }) => void }) {
   const toast = N.useToast();
   const [open, setOpen] = useState<string | null>(null);
@@ -78,6 +143,8 @@ function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: s
           <N.FileUpload hint="PDF or JPG, up to 5 MB" onFiles={(f) => toast.show(`Added ${f[0].name}`, { tone: 'success' })} />
         </div>
         <Row name="Choices"><N.Checkbox label="Send me an email" help="Once a week" defaultChecked /><N.Checkbox label="Some chosen" mixed /><N.Radio name="r" label="Monthly" defaultChecked /><N.Radio name="r" label="Yearly" /><N.Switch label="Dark sidebar" defaultChecked /></Row>
+        <Invite />
+        <Files />
         <Row name="Code"><N.CodeInput label="Code from your email" value={code} onChange={setCode} onComplete={() => toast.show('Code is complete', { tone: 'success' })} /></Row>
         <div className="d-grid"><N.Slider label="Volume" defaultValue={40} /><N.Slider label="Salary" defaultValue={[20, 65]} format={(n) => `₹${n}k`} /></div>
         <Row name="Tags">{['Design', 'Sales', 'Remote'].map((t) => <N.Tag key={t} chosen={tags.includes(t)} onPress={() => setTags(tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t])}>{t}</N.Tag>)}<N.Tag onRemove={() => {}}>Pune</N.Tag></Row>
@@ -159,6 +226,7 @@ function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: s
           <N.Timeline items={[{ title: 'Applied', note: '2 January' }, { title: 'Interview', note: 'Tomorrow, 11:00 am', state: 'now' }, { title: 'Offer', state: 'next' }]} />
           <N.StarRating value={stars} onChange={setStars} />
         </div>
+        <Directory />
       </Group>
 
       <Group id="charts" title="Charts">
@@ -167,6 +235,8 @@ function Demo({ setLab }: { setLab: (v: { tokens: Record<string, string>; css: s
           <N.LineChart title="Joined and left" labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']} series={[{ name: 'Joined', values: [12, 18, 9, 24, 31, 27] }, { name: 'Left', values: [4, 6, 5, 9, 7, 11] }]} />
           <N.DonutChart title="People by team" parts={[{ name: 'Design', value: 42 }, { name: 'Sales', value: 78 }, { name: 'Support', value: 64 }, { name: 'Other', value: 30 }]} centerNote="people" />
           <N.HorizontalBarChart title="Open work by person" note="All teams" rows={['Meera Nair', 'Arjun Rao', 'Sana Khan', 'Dev Patel'].map((name, i) => ({ name, value: [7, 4, 5, 6][i], start: <Avatar name={name} size="small" decorative /> }))} />
+          <N.StackedBar title="Where the time went" note="This month, 100 hours" parts={[{ name: 'Design', value: 46 }, { name: 'Sales', value: 28 }, { name: 'Support', value: 18 }, { name: 'Delivery', value: 8 }]} format={(v, share) => `${v} hours, ${share}%`} />
+          <Shops />
         </div>
       </Group>
 

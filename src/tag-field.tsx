@@ -256,7 +256,7 @@ export function TagField(props: TagFieldProps) {
               {values.map((v, i) => {
                 const t = tagOf(v);
                 return (
-                  <Tag key={v} {...s('tag')} role="listitem" title={t.label} invalid={!!check?.(v)} invalidLabel={invalidLabel}
+                  <Tag key={v} {...s('tag')} chosen role="listitem" title={t.label} invalid={!!check?.(v)} invalidLabel={invalidLabel}
                     onRemove={locked ? undefined : () => { setMark(null); remove(i); input.current?.focus(); }} removeLabel={removeLabel(t.label)}
                     data-marked={mark?.i === i || undefined} data-flash={flash === v || undefined}
                     onDoubleClick={(e) => { if (!(e.target as HTMLElement).closest('button')) edit(i); }}>

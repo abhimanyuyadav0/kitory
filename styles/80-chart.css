@@ -352,6 +352,9 @@ button.brickory-stacked-bar__part {
   z-index: 1;
   transform: translateX(-50%);
 }
+.brickory-stacked-bar__hint > span {
+  color: var(--brickory-stacked-bar-hint-name-text, var(--brickory-color-text-muted));
+}
 .brickory-stacked-bar__hint[data-at="start"] {
   transform: translateX(-12px);
 }

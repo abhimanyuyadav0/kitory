@@ -109,7 +109,7 @@ with sync_playwright() as p:
     # ---- contrast in all themes and modes
     js = """()=>{const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});const px=(s)=>{c.clearRect(0,0,1,1);c.fillStyle=s;c.fillRect(0,0,1,1);const d=c.getImageData(0,0,1,1).data;return [d[0],d[1],d[2],d[3]/255]};
     const L=(r)=>{const f=r.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};const out={};
-    const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){if(!t.data.trim())continue;const e=t.parentElement;if(e.closest(':disabled,[aria-disabled=true],[data-disabled],option,.brickory-spoken,[data-loading],[hidden],#change,svg'))continue;if(!e.checkVisibility({visibilityProperty:true}))continue;
+    const w=document.createTreeWalker(document.querySelector('main,.h-page'),NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){if(!t.data.trim())continue;const e=t.parentElement;if(e.closest(':disabled,[aria-disabled=true],[data-disabled],option,.brickory-spoken,[data-loading],[hidden],#change,svg'))continue;if(!e.checkVisibility({visibilityProperty:true}))continue;
     let bg=null,x=e;while(x){const b=px(getComputedStyle(x).backgroundColor);if(b[3]>.98){bg=b;break}x=x.parentElement}if(!bg)continue;const a=L(px(getComputedStyle(e).color)),b2=L(bg);const r=(Math.max(a,b2)+.05)/(Math.min(a,b2)+.05);if(r<4.5)out[(e.className||e.tagName)+' '+t.data.slice(0,20)]=r.toFixed(2)}return out}"""
     for th in ('blue', 'green', 'brick', 'ink'):
         for m in ('light', 'dark'):
@@ -405,8 +405,42 @@ with sync_playwright() as p:
         ok(t('HorizontalBarChart styles'), at(f'{H} .brickory-chart__title', 'letterSpacing') == '3px')
         ok(t('HorizontalBarChart default props'), at(f'{H} .brickory-horizontal-bar-chart__name', 'textTransform') == 'uppercase')
         ok(t('planning: no console problems'), not pg.errs, pg.errs); pg.close()
+    for build, url in (('plain', HARNESS), ('layer', HARNESS_LAYER)):
+        pg = harness('changednew', url=url)
+        pg.add_style_tag(content='.brickory-tag-field__tag{border-radius:0} .brickory-file-item__icon{width:50px} .brickory-split-view__details{padding-left:33px} .brickory-stacked-bar__part{height:50%} .brickory-small-chart__bar{fill:rgb(4,5,6)}'
+            ':root{--brickory-tag-field-count-text:rgb(1,2,3);--brickory-file-item-radius:1px;--brickory-split-view-line-color:rgb(1,2,3);--brickory-stacked-bar-height:30px;--brickory-small-chart-line:rgb(1,2,3)}')
+        t = lambda s: f'{build}: {s}'
+        at = lambda sel, prop: css(pg, sel, prop)
+        T, F, V, K, C = '.brickory-tag-field', '.brickory-file-item', '.brickory-split-view', '.brickory-stacked-bar', '.brickory-small-chart'
+        ok(t('TagField one class'), at(f'{T}__tag', 'borderTopLeftRadius') == '0px')
+        ok(t('TagField one variable'), at(f'{T}__count', 'color') == 'rgb(1, 2, 3)')
+        ok(t('TagField classNames, also over a state'), at(f'{T} .brickory-field__label', 'textDecorationLine') == 'underline' and at(f'{T}__tag[data-invalid]', 'backgroundColor') == 'rgb(9, 9, 9)')
+        ok(t('TagField styles'), at(f'{T} .brickory-field__control', 'letterSpacing') == '3px')
+        ok(t('TagField default props'), at(f'{T}__count', 'textTransform') == 'uppercase')
+        ok(t('FileItem one class'), at(f'{F}__icon', 'width') == '50px')
+        ok(t('FileItem one variable'), at(F, 'borderTopLeftRadius') == '1px')
+        ok(t('FileItem classNames'), at(f'{F}__name', 'textDecorationLine') == 'underline' and at(f'{F}__bar', 'backgroundColor') == 'rgb(9, 9, 9)')
+        ok(t('FileItem styles'), at(f'{F}__words', 'letterSpacing') == '3px')
+        ok(t('FileItem default props'), at(f'{F}__note', 'textTransform') == 'uppercase')
+        ok(t('SplitView one class'), at(f'{V}__details', 'paddingLeft') == '33px')
+        ok(t('SplitView one variable'), at(f'{V}__line', 'backgroundColor') == 'rgb(1, 2, 3)')
+        ok(t('SplitView classNames'), at(f'{V}__list', 'textDecorationLine') == 'underline' and at(f'{V}__details', 'backgroundColor') == 'rgb(9, 9, 9)')
+        ok(t('SplitView styles'), at(f'{V}__line', 'letterSpacing') == '3px')
+        ok(t('SplitView default props'), at(f'{V}__details', 'textTransform') == 'uppercase')
+        ok(t('StackedBar one class'), at(f'{K}__part', 'height') == '15px', at(f'{K}__part', 'height'))
+        ok(t('StackedBar one variable'), at(f'{K}__track', 'height') == '30px')
+        ok(t('StackedBar classNames, also over its colour'), at(f'{K}__value', 'textDecorationLine') == 'underline' and at(f'{K}__part', 'backgroundColor') == 'rgb(9, 9, 9)')
+        ok(t('StackedBar styles'), at(f'{K}__title', 'letterSpacing') == '3px')
+        ok(t('StackedBar default props'), at(f'{K}__name', 'textTransform') == 'uppercase')
+        ok(t('SmallChart one class'), at(f'{C}__bar', 'fill') == 'rgb(4, 5, 6)')
+        ok(t('SmallChart one variable'), at(f'{C}__line', 'stroke') == 'rgb(1, 2, 3)')
+        ok(t('SmallChart classNames'), at(f'{C}__bar', 'textDecorationLine') == 'underline' and at(f'{C}__dot', 'textDecorationLine') == 'underline')
+        ok(t('SmallChart styles'), at(f'{C}__line', 'letterSpacing') == '3px')
+        ok(t('SmallChart default props'), at('[aria-label="c"] .brickory-small-chart__bar', 'textDecorationLine') == 'underline' and 'h-def' in pg.locator('[aria-label="c"] path').first.get_attribute('class'))
+        ok(t('new parts: no console problems'), not pg.errs, pg.errs); pg.close()
+
     heavy = []
-    for f in ('board', 'drag-list', 'event-calendar', 'project-timeline', 'chart'):
+    for f in ('board', 'drag-list', 'event-calendar', 'project-timeline', 'chart', 'tag-field', 'file-item', 'split-view', 'choice', 'data'):
         for rule in re.findall(r'([^{}]+)\{', (ROOT / 'dist' / 'css' / f'{f}.css').read_text(encoding='utf-8')):
             if rule.strip().startswith('@'): continue
             for sel in re.split(r',\s*\n', rule.strip()):
@@ -557,6 +591,7 @@ with sync_playwright() as p:
     L, D = '.brickory-split-view__list', '.brickory-split-view__details'
     seen = lambda pg, s: pg.locator(s).is_visible()
     wid = lambda pg: round(pg.locator(L).bounding_box()['width'])
+    ok('split wide: no arrows on the lines', not pg.locator(L + ' .brickory-list-item__arrow').first.is_visible())
     ok('split wide: both sides, and the empty words', seen(pg, L) and seen(pg, D) and 'Nobody chosen' in pg.inner_text(D) and not seen(pg, '.brickory-split-view__back') and wid(pg) == 320)
     pg.get_by_role('button', name='Person 2 Team').click(); pg.wait_for_timeout(80)
     ok('split wide: focus is not moved', pg.evaluate("document.activeElement.textContent.includes('Person 2')") and pg.inner_text(D + ' h2') == 'Person 2')
@@ -574,10 +609,12 @@ with sync_playwright() as p:
     pg = harness('split', '&side=right'); ok('split: list on the right', pg.locator(L).bounding_box()['x'] > pg.locator(D).bounding_box()['x'])
     sep = pg.get_by_role('separator'); sep.focus(); pg.keyboard.press('ArrowLeft'); ok('split right: Left makes the list wider', wid(pg) == 336); pg.close()
     def narrow_checks(name, pg):
+        ok(f'{name}: lines have their arrow', pg.locator(L + ' .brickory-list-item__arrow').first.is_visible())
         ok(f'{name}: only the list', seen(pg, L) and not seen(pg, D) and not seen(pg, '.brickory-split-view__line'))
         pg.locator(L).evaluate('e => e.scrollTop = 600')
         row = pg.get_by_role('button', name='Person 14 Team'); row.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(120)
         ok(f'{name}: only the details, with a way back', seen(pg, D) and not seen(pg, L) and seen(pg, '.brickory-split-view__back'))
+        ok(f'{name}: the way back is above the details', pg.locator('.brickory-split-view__back').bounding_box()['y'] + 10 < pg.locator(D + ' h2').bounding_box()['y'])
         ok(f'{name}: focus on the details', pg.evaluate("document.activeElement.classList.contains('brickory-split-view__details')"), pg.evaluate('document.activeElement.outerHTML.slice(0,60)'))
         inside = []
         for _ in range(6):
@@ -643,6 +680,18 @@ with sync_playwright() as p:
     ok('small: 200 in a table, three elements each at most', pg.locator('svg.brickory-small-chart').count() == 200 and pg.evaluate("document.querySelectorAll('table svg, table svg *').length") <= 600)
     pg.close()
 
+    # ---- contrast of states that only show after something is done
+    for th in ('blue', 'green', 'brick', 'ink'):
+        for m in ('light', 'dark'):
+            found = {}
+            for show, extra in (('split', '&open=Person+2'), ('tags', ''), ('files', ''), ('stacked', ''), ('small', '')):
+                pg = harness(show, f'{extra}&theme={th}&mode={m}')
+                if show == 'tags':
+                    pg.get_by_role('combobox', name='People').fill('ravi@lotus'); pg.keyboard.press('Enter'); pg.get_by_role('combobox', name='People').type('ar'); pg.keyboard.press('ArrowDown')
+                if show == 'stacked': pg.locator('#main .brickory-stacked-bar__part').first.hover()
+                pg.wait_for_timeout(250); found.update(pg.evaluate(js)); pg.close()
+            ok(f'new states: text contrast {th} {m}', not found, found)
+
     # ---- server and browser draw the same first page
     drawn = {}
     for zone in ('America/Los_Angeles', 'Pacific/Auckland'):
@@ -652,6 +701,7 @@ with sync_playwright() as p:
     west, east = drawn.get('America/Los_Angeles'), drawn.get('Pacific/Auckland')
     ok('server render: one zone is behind UTC and one ahead', bool(west and east) and west['offset'] > 0 > east['offset'])
     ok('server render: the same in both time zones', bool(west and east) and west['html'] == east['html'])
+    ok('server render: all the newer parts', bool(west) and all(f'brickory-{k}' in west['html'] for k in ('tag-field', 'file-item', 'split-view', 'stacked-bar', 'small-chart')) and '@container (width < 500px)' in west['html'])
     ok('server render: dates are right', bool(west) and 'Training, 31 January 2027 to 2 February 2027' in west['html'] and '1 January 2027 to 31 March 2027' in west['html'])
     for zone in ('America/Los_Angeles', 'Asia/Kolkata'):
         ctx = b.new_context(timezone_id=zone); pg = ctx.new_page(); errs = []

@@ -71,6 +71,7 @@
 }
 .brickory-split-view__back {
   display: none;
+  width: fit-content;
   align-items: center;
   gap: 4px;
   margin: 0 0 var(--brickory-split-view-back-gap, 16px);
@@ -86,12 +87,17 @@
   outline: 2px solid var(--brickory-color-border-focus);
   outline-offset: 2px;
 }
+/* With both sides in view, the lines need no arrow to say there is more. */
+.brickory-split-view__list .brickory-list-item__arrow {
+  display: none;
+}
 /* Narrow: one side at a time. The hidden one stays in the page, so it keeps its scroll place. */
 @container (width < 720px) {
   .brickory-split-view[data-narrow="720"] > .brickory-split-view__list { flex-basis: 100%; max-width: 100%; }
   .brickory-split-view[data-narrow="720"] > .brickory-split-view__line { display: none; }
   .brickory-split-view[data-narrow="720"]:not([data-open]) > .brickory-split-view__details,
   .brickory-split-view[data-narrow="720"][data-open] > .brickory-split-view__list { position: absolute; inset: 0; visibility: hidden; }
-  .brickory-split-view[data-narrow="720"] > * > .brickory-split-view__back { display: inline-flex; }
+  .brickory-split-view[data-narrow="720"] > * > .brickory-split-view__back { display: flex; }
+  .brickory-split-view[data-narrow="720"] > .brickory-split-view__list .brickory-list-item__arrow { display: block; }
 }
 @media (forced-colors: active) { .brickory-split-view__line { background: CanvasText; } .brickory-split-view__line[data-resizable]:focus-visible { background: Highlight; } }

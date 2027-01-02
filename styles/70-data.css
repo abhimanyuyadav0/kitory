@@ -376,9 +376,6 @@
 .brickory-list-item[data-chosen], .brickory-list-item[data-chosen]:hover {
   background: var(--brickory-list-item-chosen-bg, var(--brickory-color-bg-brand-soft));
 }
-.brickory-list-item[data-chosen] .brickory-list-item__note, .brickory-list-item[data-chosen] .brickory-list-item__end {
-  color: var(--brickory-list-item-chosen-note-text, var(--brickory-color-text-muted));
-}
 .brickory-list-item[data-chosen] .brickory-list-item__start .brickory-avatar[data-kind="letters"] > .brickory-avatar__face {
   background: var(--brickory-list-item-chosen-picture-bg, var(--brickory-color-bg-surface));
 }
@@ -410,6 +407,10 @@
 }
 .brickory-list-item__arrow {
   color: var(--brickory-color-text-subtle);
+}
+/* After the note's own rule, so that it wins on the chosen line. */
+.brickory-list-item[data-chosen] .brickory-list-item__note, .brickory-list-item[data-chosen] .brickory-list-item__end {
+  color: var(--brickory-list-item-chosen-note-text, var(--brickory-color-text-muted));
 }
 
 .brickory-table {

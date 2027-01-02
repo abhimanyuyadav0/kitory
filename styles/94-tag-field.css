@@ -45,6 +45,9 @@
   color: var(--brickory-tag-field-note-text, var(--brickory-color-text-subtle));
   font: 400 var(--brickory-text-caption) var(--brickory-font-family);
 }
+.brickory-tag-field__option[data-active] .brickory-tag-field__note {
+  color: var(--brickory-tag-field-active-note-text, var(--brickory-color-text-muted));
+}
 .brickory-tag-field__option {
   overflow-wrap: anywhere;
 }

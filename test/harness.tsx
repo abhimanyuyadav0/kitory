@@ -190,7 +190,21 @@ const Charts = () => (
 );
 const Many = () => <table><tbody>{Array.from({ length: 200 }, (_, i) => <tr key={i}><td><N.SmallChart label={'Shop ' + i} values={[i % 7, 3, 5, 8, 2, 6, 4, 9, 1, 7]} mark="last" /></td></tr>)}</tbody></table>;
 
+const ChangedNew = () => (
+  <N.BrickoryProvider defaults={{ TagField: { classNames: { count: 'h-def' } }, FileItem: { classNames: { note: 'h-def' } }, SplitView: { classNames: { details: 'h-def' } }, StackedBar: { classNames: { name: 'h-def' } }, SmallChart: { classNames: { bar: 'h-def' } } }}>
+    <div style={{ maxWidth: 400, display: 'grid', gap: 12 }}>
+      <N.TagField label="T" value={['a', 'b@c']} max={5} check={notFull} classNames={{ tag: 'h-one', label: 'h-cn' }} styles={{ control: spaced }} />
+      <N.FileItem name="a.pdf" size={2} state="uploading" progress={0.5} classNames={{ name: 'h-cn', bar: 'h-one' }} styles={{ words: spaced }} />
+      <div style={{ height: 120 }}><N.SplitView label="S" list={<span>List</span>} narrowBelow={100} classNames={{ list: 'h-cn', details: 'h-one' }} styles={{ line: spaced }} /></div>
+      <N.StackedBar title="S" parts={[{ name: 'x', value: 1 }, { name: 'y', value: 1 }]} classNames={{ value: 'h-cn', part: 'h-one' }} styles={{ title: spaced }} />
+      <N.SmallChart label="c" values={[1, 2, 3]} mark="last" classNames={{ bar: 'h-cn' }} />
+      <N.SmallChart label="d" values={[1, 2, 3]} look="line" mark="last" styles={{ line: spaced }} classNames={{ dot: 'h-cn' }} />
+    </div>
+  </N.BrickoryProvider>
+);
+
 const show: Record<string, () => React.ReactNode> = {
+  changednew: () => <ChangedNew />,
   stacked: () => <Stacked />, small: () => <Charts />, many: () => <Many />,
   split: () => <Split />,
   lines: () => <N.List><N.ListItem title="Plain" onPress={() => {}} /><N.ListItem title="Not" chosen={false} onPress={() => {}} /><N.ListItem title="Yes" chosen href="#x" /></N.List>,

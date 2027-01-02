@@ -40,7 +40,8 @@ export interface SplitViewProps extends PartProps<SplitViewPart> {
 const narrowRules = (n: number) => {
   const at = (part: string, when = '') => `.brickory-split-view__${part}:where([data-narrow="${n}"]${when}>*)`;
   return `@container (width < ${n}px){${at('list')}{flex-basis:100%;max-width:100%}${at('line')}{display:none}${at('details', ':not([data-open])')},${at('list', '[data-open]')}{position:absolute;inset:0;visibility:hidden}`
-    + `.brickory-split-view__back:where([data-narrow="${n}"]>*>*){display:inline-flex}}`;
+    + `.brickory-split-view__back:where([data-narrow="${n}"]>*>*){display:flex}`
+    + `.brickory-list-item__arrow:where([data-narrow="${n}"]>.brickory-split-view__list *){display:block}}`;
 };
 const useBrowserEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 

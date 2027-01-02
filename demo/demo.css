@@ -37,6 +37,7 @@ h3 { font: 500 .875rem/1.25rem var(--brickory-font-family); color: var(--brickor
 .d-rows .d-card-note { display: none; }
 .d-step { display: flex; justify-content: space-between; gap: 12px; }
 .d-step small { color: var(--brickory-color-text-subtle); font-size: .875rem; }
+.d-split { height: 420px; min-width: 0; }
 /* The five ways */
 .my-button { background: #7A1F5C; color: #fff; border-radius: 0; letter-spacing: .02em; }
 .my-button:hover { background: #5E1546; }
