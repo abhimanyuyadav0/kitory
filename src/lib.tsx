@@ -206,7 +206,9 @@ export interface BrickoryDefaults {
   Skeleton?: Partial<import('./feedback.js').SkeletonProps>;
   Slider?: Partial<import('./forms.js').SliderProps>;
   Spinner?: Partial<import('./feedback.js').SpinnerProps>;
+  StackedBar?: Partial<import('./stacked-bar.js').StackedBarProps<any>>;
   StarRating?: Partial<import('./data.js').StarRatingProps>;
+  SmallChart?: Partial<import('./small-chart.js').SmallChartProps>;
   SplitView?: Partial<import('./split-view.js').SplitViewProps>;
   Steps?: Partial<import('./navigation.js').StepsProps>;
   Switch?: Partial<import('./forms.js').SwitchProps>;

@@ -599,6 +599,50 @@ with sync_playwright() as p:
         jumps.append(len(set(pg.evaluate('window.seen') + [wid(pg)])) == 1); pg.close()
     ok('split: no jump after loading', all(jumps), jumps)
 
+    # ---------------- stacked bar ----------------
+    pg = harness('stacked')
+    vals = lambda i: pg.locator(f'#{i} .brickory-stacked-bar__value').all_inner_texts()
+    widths = lambda i: pg.locator(f'#{i} .brickory-stacked-bar__part').evaluate_all('e => e.map(x => x.getBoundingClientRect().width)')
+    full = lambda i: pg.locator(f'#{i} .brickory-stacked-bar__track').evaluate('t => Math.abs(t.lastElementChild.getBoundingClientRect().right - t.getBoundingClientRect().right) < 1')
+    ok('stacked: names and numbers', vals('main') == ['46 hours, 46%', '28 hours, 28%', '18 hours, 18%', '8 hours, 8%'])
+    ok('stacked: shares add up to 100', vals('thirds') == ['1, 34%', '1, 33%', '1, 33%'], vals('thirds'))
+    ok('stacked: a very small part is visible and the bar stays full', abs(widths('tiny')[1] - 3) < .6 and full('tiny'), widths('tiny'))
+    ok('stacked: 2px between parts', abs(pg.locator('#main .brickory-stacked-bar__part').evaluate_all('e => e[1].getBoundingClientRect().left - e[0].getBoundingClientRect().right') - 2) < .1)
+    ok('stacked small: one sentence with every name and number', pg.locator('#tiny .brickory-spoken').inner_text() == 'Tiny: big 1,00,000, 100%; tiny 1, 0%', pg.locator('#tiny .brickory-spoken').inner_text())
+    ok('stacked: total larger than the sum names the rest', vals('rest') == ['25, 25%', '0, 0%', '75, 75%'] and 'Free' in pg.inner_text('#rest') and len(widths('rest')) == 1, vals('rest'))
+    ok('stacked: rest takes its share', abs(widths('rest')[0] / pg.locator('#rest .brickory-stacked-bar__track').bounding_box()['width'] - .25) < .01)
+    ok('stacked: all zero', len(widths('zero')) == 0 and 'Nothing yet' in pg.inner_text('#zero') and pg.locator('#zero .brickory-stacked-bar__track[data-empty]').count() == 1)
+    ok('stacked: after four, stripes as well as order and names', pg.locator('#many .brickory-stacked-bar__part[data-again]').count() == 2 and pg.locator('#many .brickory-card .brickory-card').count() == 0)
+    b1 = pg.get_by_role('button', name='Design, 46 hours, 46%'); b1.focus()
+    ok('stacked: focus shows the hint', pg.locator('#main .brickory-chart__hint').inner_text().split() == ['Design', '46', 'hours,', '46%'])
+    pg.keyboard.press('ArrowRight'); ok('stacked: arrow keys', 'Sales' in focused(pg, 'aria-label'))
+    pg.keyboard.press('End'); pg.keyboard.press('Enter'); ok('stacked: press a part', log(pg) == [['part', 'Delivery']])
+    ok('stacked: one tab stop', pg.locator('#main button[tabindex="0"]').count() == 1)
+    pg.locator('#main .brickory-stacked-bar__part').nth(1).hover(); ok('stacked: pointing shows the hint', 'Sales' in pg.locator('#main .brickory-chart__hint').inner_text())
+    ok('stacked: no console problems', not pg.errs, pg.errs); pg.close()
+
+    # ---------------- small chart ----------------
+    pg = harness('small')
+    kids = lambda i: pg.locator(f'#{i} svg > *').count()
+    d = lambda i, k=0: pg.locator(f'#{i} svg path').nth(k).get_attribute('d')
+    ok('small: an image with its name', pg.get_by_role('img', name='Chart gap').count() == 1)
+    ok('small: one value', kids('one') == 1 and d('one').count('M') == 1)
+    ok('small: a gap is left out', d('gap').count('M') == 4)
+    ok('small: all zero is still drawn', d('zero').count('M') == 3)
+    ok('small: empty', all(pg.inner_text('#' + i).endswith('No numbers yet') and pg.locator(f'#{i} svg').count() == 0 for i in ('none', 'nulls')))
+    loud = lambda i: pg.locator(f'#{i} path:not([data-quiet])').get_attribute('d').split('v')[0]
+    ok('small: mark last', loud('last') == 'M52 32', loud('last'))
+    ok('small: mark highest and by place', float(loud('highest')[1:].split()[0]) > 0 and loud('first') == 'M0 32')
+    ok('small: marked one main colour, the rest grey', css(pg, '#highest path[data-quiet]', 'fill') != css(pg, '#highest path:not([data-quiet])', 'fill') and pg.locator('#nomark path').count() == 1)
+    ok('small: half of max is half as tall', abs(pg.locator('#half path').bounding_box()['height'] - 16) < 1)
+    ok('small: a line breaks at a gap and has a dot at the mark', d('line').count('M') == 2 and kids('line') == 2)
+    ok('small: a line with one value shows', 'h0' in d('lineone') and d('flat').count('16') >= 3)
+    ok('small: width 100% fills the parent, strokes keep their size', abs(pg.locator('#wide svg').bounding_box()['width'] - 300) < 1 and pg.locator('#wide path').evaluate_all("e => e.every(p => p.getAttribute('vector-effect') === 'non-scaling-stroke')"))
+    ok('small: no console problems', not pg.errs, pg.errs); pg.close()
+    pg = harness('many')
+    ok('small: 200 in a table, three elements each at most', pg.locator('svg.brickory-small-chart').count() == 200 and pg.evaluate("document.querySelectorAll('table svg, table svg *').length") <= 600)
+    pg.close()
+
     # ---- server and browser draw the same first page
     drawn = {}
     for zone in ('America/Los_Angeles', 'Pacific/Auckland'):

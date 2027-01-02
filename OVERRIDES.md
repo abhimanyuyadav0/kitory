@@ -139,7 +139,7 @@ A prop on the component still wins. Classes are added together.
 - Page widths where the layout changes for phones (767px for the sidebar and top bar, 600px for tables and steps, 480px for dialogs and page numbers) are fixed. So is the 560px width of the component below which `EventCalendar` shows a list (use its `view` prop) and `ProjectTimeline` narrows its names. Browsers do not allow variables there. Write your own `@media` rule for another width.
 - Chart shapes are drawn by code. Use `height`, `color` in `series` and the chart variables.
 
-## All 398 component variables
+## All 410 component variables
 
 ### Accordion
 
@@ -660,6 +660,17 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-slider-thumb` | `--brickory-color-bg-surface` |
 | `--brickory-slider-track` | `--brickory-color-bg-track` |
 
+### Small chart
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-small-chart-bar` | `var(--_color, var(--brickory-chart-one, --brickory-color-bg-brand))` |
+| `--brickory-small-chart-dot-size` | `6` |
+| `--brickory-small-chart-empty-text` | `--brickory-color-text-subtle` |
+| `--brickory-small-chart-line` | `var(--_color, var(--brickory-chart-one, --brickory-color-bg-brand))` |
+| `--brickory-small-chart-line-width` | `2` |
+| `--brickory-small-chart-quiet-bar` | `--brickory-color-border-strong` |
+
 ### Spinner
 
 | Variable | If you leave it out |
@@ -683,6 +694,17 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-split-view-list-bg` | `transparent` |
 | `--brickory-split-view-list-padding` | `0` |
 | `--brickory-split-view-radius` | `--brickory-radius-large` |
+
+### Stacked bar
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-stacked-bar-gap` | `2px` |
+| `--brickory-stacked-bar-height` | `16px` |
+| `--brickory-stacked-bar-names-gap` | `16px` |
+| `--brickory-stacked-bar-radius` | `--brickory-radius-full` |
+| `--brickory-stacked-bar-small-height` | `8px` |
+| `--brickory-stacked-bar-track-bg` | `--brickory-color-bg-track` |
 
 ### Stars
 

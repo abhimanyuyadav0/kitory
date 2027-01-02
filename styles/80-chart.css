@@ -275,3 +275,134 @@
   text-align: center;
 }
 @media (forced-colors: active) { .brickory-horizontal-bar-chart__bar { background: Highlight; forced-color-adjust: none; } }
+
+/* One bar in parts that add up to a whole. */
+.brickory-stacked-bar[data-look="small"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 80px;
+}
+.brickory-stacked-bar[data-plain] {
+  padding: 0;
+}
+.brickory-stacked-bar__bar {
+  position: relative;
+}
+.brickory-stacked-bar__track {
+  display: flex;
+  gap: var(--brickory-stacked-bar-gap, 2px);
+  height: var(--brickory-stacked-bar-height, 16px);
+}
+.brickory-stacked-bar[data-look="small"] .brickory-stacked-bar__track {
+  height: var(--brickory-stacked-bar-small-height, 8px);
+}
+.brickory-stacked-bar__track[data-empty] {
+  border-radius: var(--brickory-stacked-bar-radius, var(--brickory-radius-full));
+  background: var(--brickory-stacked-bar-track-bg, var(--brickory-color-bg-track));
+}
+.brickory-stacked-bar__part, .brickory-stacked-bar__rest {
+  box-sizing: border-box;
+  flex: 0 1 0px;
+  min-width: 3px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.brickory-stacked-bar__part {
+  background-color: var(--_color);
+  cursor: default;
+}
+button.brickory-stacked-bar__part {
+  cursor: pointer;
+}
+.brickory-stacked-bar__part:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
+  outline-offset: 2px;
+}
+.brickory-stacked-bar__rest {
+  min-width: 0;
+  background: var(--brickory-stacked-bar-track-bg, var(--brickory-color-bg-track));
+}
+.brickory-stacked-bar__part:first-child, .brickory-stacked-bar__rest:first-child {
+  border-start-start-radius: var(--brickory-stacked-bar-radius, var(--brickory-radius-full));
+  border-end-start-radius: var(--brickory-stacked-bar-radius, var(--brickory-radius-full));
+}
+.brickory-stacked-bar__part:last-child, .brickory-stacked-bar__rest:last-child {
+  border-start-end-radius: var(--brickory-stacked-bar-radius, var(--brickory-radius-full));
+  border-end-end-radius: var(--brickory-stacked-bar-radius, var(--brickory-radius-full));
+}
+/* From the fifth part the colours come again, with stripes. */
+.brickory-stacked-bar__part[data-again], .brickory-stacked-bar__swatch[data-again] {
+  background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--brickory-color-bg-surface) 3px 5px);
+}
+.brickory-stacked-bar__swatch {
+  background-color: var(--_color);
+}
+.brickory-stacked-bar__swatch[data-rest] {
+  background: var(--brickory-stacked-bar-track-bg, var(--brickory-color-bg-track));
+}
+.brickory-stacked-bar__names {
+  margin-top: var(--brickory-stacked-bar-names-gap, 16px);
+}
+.brickory-stacked-bar__hint {
+  top: auto;
+  bottom: calc(100% + 6px);
+  margin: 0;
+  z-index: 1;
+  transform: translateX(-50%);
+}
+.brickory-stacked-bar__hint[data-at="start"] {
+  transform: translateX(-12px);
+}
+.brickory-stacked-bar__hint[data-at="end"] {
+  transform: translateX(calc(-100% + 12px));
+}
+.brickory-stacked-bar__empty {
+  margin-top: 16px;
+  color: var(--brickory-color-text-subtle);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
+}
+@media (forced-colors: active) {
+  .brickory-stacked-bar__part, .brickory-stacked-bar__swatch { background-color: CanvasText; forced-color-adjust: none; }
+  .brickory-stacked-bar__rest, .brickory-stacked-bar__track[data-empty] { border: 1px solid CanvasText; }
+}
+
+/* A tiny chart inside a line, a table or a card. */
+.brickory-small-chart {
+  display: inline-block;
+  max-width: 100%;
+  overflow: visible;
+  vertical-align: middle;
+}
+.brickory-small-chart[data-empty] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+}
+.brickory-small-chart__empty {
+  color: var(--brickory-small-chart-empty-text, var(--brickory-color-text-subtle));
+  font: 400 var(--brickory-text-caption) var(--brickory-font-family);
+  white-space: nowrap;
+}
+.brickory-small-chart__bar {
+  fill: var(--brickory-small-chart-bar, var(--_color, var(--brickory-chart-one, var(--brickory-color-bg-brand))));
+}
+.brickory-small-chart__bar[data-quiet] {
+  fill: var(--brickory-small-chart-quiet-bar, var(--brickory-color-border-strong));
+}
+.brickory-small-chart__line, .brickory-small-chart__dot {
+  fill: none;
+  stroke: var(--brickory-small-chart-line, var(--_color, var(--brickory-chart-one, var(--brickory-color-bg-brand))));
+  stroke-width: var(--brickory-small-chart-line-width, 2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brickory-small-chart__dot {
+  stroke-width: var(--brickory-small-chart-dot-size, 6);
+}
+@media (forced-colors: active) {
+  .brickory-small-chart__bar { fill: CanvasText; }
+  .brickory-small-chart__bar[data-quiet] { fill: GrayText; }
+  .brickory-small-chart__line, .brickory-small-chart__dot { stroke: CanvasText; }
+}

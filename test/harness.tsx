@@ -165,7 +165,33 @@ function Split() {
   );
 }
 
+const work = [{ name: 'Design', value: 46 }, { name: 'Sales', value: 28 }, { name: 'Support', value: 18 }, { name: 'Delivery', value: 8 }];
+const named = (parts: string[], values: number[]) => parts.map((name, i) => ({ name, value: values[i] }));
+function Stacked() {
+  const hours = (v: number, s: number) => `${v} hours, ${s}%`;
+  return (
+    <div style={{ display: 'grid', gap: 16, maxWidth: 560, paddingTop: 60 }}>
+      <div id="main"><N.StackedBar title="Where the time went" note="This month, 100 hours" parts={work} format={hours} onPartPress={(p) => note('part', p.name)} /></div>
+      <div id="thirds"><N.StackedBar title="Thirds" parts={named(['a', 'b', 'c'], [1, 1, 1])} /></div>
+      <div id="tiny"><N.StackedBar look="small" label="Tiny" parts={named(['big', 'tiny'], [100000, 1])} /></div>
+      <div id="rest"><N.StackedBar title="Space" total={100} restLabel="Free" parts={named(['Used', 'Bad'], [25, -4])} /></div>
+      <div id="zero"><N.StackedBar title="None" parts={named(['a', 'b'], [0, NaN])} emptyText="Nothing yet" /></div>
+      <div id="many"><N.Card title="Inside a card"><N.StackedBar card={false} parts={named(['a', 'b', 'c', 'd', 'e', 'f'], [1, 2, 3, 1, 2, 3])} /></N.Card></div>
+    </div>
+  );
+}
+const Charts = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: 300 }}>
+    {([['one', { values: [5] }], ['gap', { values: [3, 5, null, 2, 4] }], ['zero', { values: [0, 0, 0] }], ['none', { values: [] }], ['nulls', { values: [null, null] }],
+      ['last', { values: [1, 9, 3, null], mark: 'last' as const }], ['highest', { values: [1, 9, 3], mark: 'highest' as const }], ['first', { values: [1, 9, 3], mark: 0 }], ['nomark', { values: [1, 9, 3], mark: 'none' as const }],
+      ['line', { values: [3, 5, null, 2, 4], look: 'line' as const, mark: 'last' as const }], ['lineone', { values: [4], look: 'line' as const }], ['flat', { values: [2, 2, 2], look: 'line' as const }],
+      ['wide', { values: [1, 5, 2, 8], look: 'line' as const, mark: 'highest' as const, width: '100%' }], ['half', { values: [5], max: 10 }]] as const).map(([k, p]) => <div key={k} id={k}><N.SmallChart label={'Chart ' + k} {...p} /></div>)}
+  </div>
+);
+const Many = () => <table><tbody>{Array.from({ length: 200 }, (_, i) => <tr key={i}><td><N.SmallChart label={'Shop ' + i} values={[i % 7, 3, 5, 8, 2, 6, 4, 9, 1, 7]} mark="last" /></td></tr>)}</tbody></table>;
+
 const show: Record<string, () => React.ReactNode> = {
+  stacked: () => <Stacked />, small: () => <Charts />, many: () => <Many />,
   split: () => <Split />,
   lines: () => <N.List><N.ListItem title="Plain" onPress={() => {}} /><N.ListItem title="Not" chosen={false} onPress={() => {}} /><N.ListItem title="Yes" chosen href="#x" /></N.List>,
   files: () => <Files />,
