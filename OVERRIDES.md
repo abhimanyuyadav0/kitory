@@ -139,7 +139,7 @@ A prop on the component still wins. Classes are added together.
 - Page widths where the layout changes for phones (767px for the sidebar and top bar, 600px for tables and steps, 480px for dialogs and page numbers) are fixed. So is the 560px width of the component below which `EventCalendar` shows a list (use its `view` prop) and `ProjectTimeline` narrows its names. Browsers do not allow variables there. Write your own `@media` rule for another width.
 - Chart shapes are drawn by code. Use `height`, `color` in `series` and the chart variables.
 
-## All 355 component variables
+## All 366 component variables
 
 ### Accordion
 
@@ -732,9 +732,25 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-tag-chosen-bg` | `--brickory-color-bg-brand-soft` |
 | `--brickory-tag-chosen-text` | `--brickory-color-text-brand` |
 | `--brickory-tag-height` | `28px` |
+| `--brickory-tag-invalid-bg` | `--brickory-color-bg-danger-soft` |
+| `--brickory-tag-invalid-border` | `--brickory-color-border-danger` |
+| `--brickory-tag-invalid-text` | `--brickory-color-text-danger` |
 | `--brickory-tag-padding` | `0 10px` |
 | `--brickory-tag-radius` | `--brickory-radius-full` |
 | `--brickory-tag-text` | `--brickory-color-text-default` |
+
+### Tag field
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-tag-field-count-text` | `--brickory-color-text-muted` |
+| `--brickory-tag-field-empty-padding` | `10px` |
+| `--brickory-tag-field-gap` | `6px 8px` |
+| `--brickory-tag-field-input-min-width` | `100px` |
+| `--brickory-tag-field-marked-outline` | `--brickory-color-border-focus` |
+| `--brickory-tag-field-note-text` | `--brickory-color-text-subtle` |
+| `--brickory-tag-field-padding` | `5px 8px` |
+| `--brickory-tag-field-picture-zoom` | `.6` |
 
 ### Timeline
 

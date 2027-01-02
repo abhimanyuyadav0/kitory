@@ -94,7 +94,39 @@ function InDialog() {
   return <N.Dialog open={open} onClose={() => { note('closed'); set(false); }} title="Order"><List handle="start" /></N.Dialog>;
 }
 
+const notFull = (v: string) => (v.includes('@') && !v.includes('.') ? `“${v}” is not a full address` : undefined);
+const known = [{ value: 'u1', label: 'Arjun Rao', note: 'Team lead' }, 'Tara Menon', 'Dev Patel'];
+function Tags({ label = 'People', start = [] as string[], ...p }: Partial<N.TagFieldProps> & { start?: string[] }) {
+  const [v, set] = useState(start);
+  return <N.TagField label={label} suggestions={known} check={notFull} {...p} value={v} onChange={(next) => { note(label, next.join('|')); set(next); }} />;
+}
+function FromServer() {
+  const [found, set] = useState<string[]>([]);
+  const [loading, busy] = useState(false);
+  return <Tags label="Server" suggestions={found} loading={loading} onSearch={(t) => { note('search', t); busy(true); setTimeout(() => { set([t + ' one', t + ' two']); busy(false); }, 120); }} />;
+}
+function TagForm() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ display: 'grid', gap: 16, maxWidth: 360 }}>
+      <form onSubmit={(e) => { e.preventDefault(); note('sent', new FormData(e.currentTarget).getAll('people').join('|')); }}>
+        <Tags name="people" placeholder="Name or email" help="Press Enter after each one" />
+        <button type="submit">Send</button>
+      </form>
+      <Tags label="Limited" max={3} start={['a']} />
+      <Tags label="Listed" onlySuggestions />
+      <FromServer />
+      <Tags label="Off" disabled start={['Arjun']} />
+      <Tags label="Read" readOnly start={['Arjun', 'a-very-long-single-word-that-goes-on-and-on-and-on-past-the-edge@example.org']} />
+      <N.Button onClick={() => setOpen(true)}>Open dialog</N.Button>
+      <N.Dialog open={open} onClose={() => { note('closed'); setOpen(false); }} title="Invite"><Tags label="Inside" /></N.Dialog>
+      <N.Tag invalid onRemove={() => {}}>Wrong one</N.Tag>
+    </div>
+  );
+}
+
 const show: Record<string, () => React.ReactNode> = {
+  tags: () => <TagForm />,
   board: () => <Board look="columns" />, rows: () => <Board look="rows" />, list: () => <><List handle="start" /><List handle="none" prefix="whole " /></>,
   calendar: () => <Calendar />, timeline: () => <Timeline />, chart: () => <Chart />, changed: () => <Changed />, dialog: () => <InDialog />,
   long: () => <><div style={{ height: 300, overflow: 'auto' }} id="scroller"><List handle="start" /><div style={{ height: 600 }} /></div><div style={{ height: 1500 }} /></>,

@@ -13,4 +13,6 @@ export { DragList } from './drag-list.js';
 export type { DragListProps, DragListPart } from './drag-list.js';
 export * from './event-calendar.js';
 export * from './project-timeline.js';
+export { TagField, firstProblem } from './tag-field.js';
+export type { TagFieldProps, TagFieldPart, TagSuggestion } from './tag-field.js';
 export type { MoveTextProps } from './drag.js';

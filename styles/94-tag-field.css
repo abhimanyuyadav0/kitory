@@ -1,0 +1,62 @@
+/* Tag field: type anything, and it becomes a tag. */
+.brickory-tag-field .brickory-field__control {
+  flex-wrap: wrap;
+  gap: var(--brickory-tag-field-gap, 6px 8px);
+  padding: var(--brickory-tag-field-padding, 5px 8px);
+  cursor: text;
+}
+.brickory-field[data-disabled] .brickory-field__control[data-readonly], .brickory-tag-field .brickory-field__control[data-readonly] {
+  cursor: default;
+}
+.brickory-tag-field__tags {
+  display: contents;
+}
+.brickory-tag-field__tag {
+  min-width: 0;
+  max-width: 100%;
+}
+.brickory-tag-field__tag[data-marked] {
+  outline: 2px solid var(--brickory-tag-field-marked-outline, var(--brickory-color-border-focus));
+  outline-offset: 1px;
+}
+.brickory-tag-field__tag[data-flash] {
+  animation: brickory-flash 450ms ease-in-out 2;
+}
+.brickory-tag-field__text {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.brickory-tag-field__text > .brickory-avatar {
+  display: inline-flex;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+  zoom: var(--brickory-tag-field-picture-zoom, .6);
+}
+.brickory-tag-field .brickory-field__input {
+  flex: 1 1 var(--brickory-tag-field-input-min-width, 100px);
+  width: var(--brickory-tag-field-input-min-width, 100px);
+  padding: 2px 4px;
+}
+.brickory-tag-field__note {
+  display: block;
+  color: var(--brickory-tag-field-note-text, var(--brickory-color-text-subtle));
+  font: 400 var(--brickory-text-caption) var(--brickory-font-family);
+}
+.brickory-tag-field__option {
+  overflow-wrap: anywhere;
+}
+.brickory-tag-field__empty {
+  padding: var(--brickory-tag-field-empty-padding, 10px);
+  color: var(--brickory-color-text-subtle);
+}
+.brickory-tag-field__count {
+  color: var(--brickory-tag-field-count-text, var(--brickory-color-text-muted));
+  font: 400 var(--brickory-text-caption) var(--brickory-font-family);
+  font-variant-numeric: tabular-nums;
+}
+@keyframes brickory-flash { 50% { box-shadow: 0 0 0 3px var(--brickory-color-border-focus); } }
+@media (prefers-reduced-motion: reduce) { .brickory-tag-field__tag[data-flash] { animation: none; outline: 2px dashed var(--brickory-color-border-focus); } }
+@media (forced-colors: active) { .brickory-tag-field__tag[data-marked], .brickory-tag-field__tag[data-flash] { outline: 2px solid Highlight; } }

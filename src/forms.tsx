@@ -560,13 +560,18 @@ export interface TagProps extends Omit<ButtonHTMLAttributes<HTMLElement>, 'onSel
   onPress?: () => void;
   onRemove?: () => void;
   removeLabel?: string;
+  /** Shows the tag as wrong. Say why in words near it too. */
+  invalid?: boolean;
+  /** Said by screen readers after a wrong tag. */
+  invalidLabel?: string;
 }
 export function Tag(props: TagProps) {
-  const { chosen, onPress, onRemove, removeLabel = 'Remove', className, children, ...rest } = useProps('Tag', props);
+  const { chosen, onPress, onRemove, removeLabel = 'Remove', invalid, invalidLabel = 'Problem', className, children, ...rest } = useProps('Tag', props);
+  const words = invalid ? <>{children}<span className="brickory-spoken">, {invalidLabel}</span></> : children;
   const El = (onPress ? 'button' : 'span') as ElementType;
   return (
-    <span className={cx('brickory-tag', className)} data-chosen={chosen || undefined} {...rest}>
-      {onPress ? <El type="button" className="brickory-tag__press" aria-pressed={!!chosen} onClick={onPress}>{children}</El> : children}
+    <span className={cx('brickory-tag', className)} data-chosen={chosen || undefined} data-invalid={invalid || undefined} {...rest}>
+      {onPress ? <El type="button" className="brickory-tag__press" aria-pressed={!!chosen} onClick={onPress}>{words}</El> : words}
       {onRemove && <button type="button" className="brickory-tag__remove" aria-label={`${removeLabel}${typeof children === 'string' ? ' ' + children : ''}`} onClick={onRemove}><Icon name="x" size={14} /></button>}
     </span>
   );

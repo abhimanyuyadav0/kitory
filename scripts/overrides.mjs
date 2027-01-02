@@ -14,7 +14,7 @@ for (const f of readdirSync('styles')) {
 const groups = {};
 for (const [k, v] of [...found].sort()) {
   if (k === '--brickory-icon-size') continue;
-  const two = k.match(/^--brickory-(icon-button|nav-item|top-bar|tab-bar|list-item|side-panel|bottom-sheet|file-upload|code-input|number-card|choice-card|company-switcher|drag-list|event-calendar|project-timeline|horizontal-bar-chart)-/);
+  const two = k.match(/^--brickory-(icon-button|nav-item|top-bar|tab-bar|list-item|side-panel|bottom-sheet|file-upload|code-input|number-card|choice-card|company-switcher|drag-list|event-calendar|project-timeline|horizontal-bar-chart|tag-field|file-item|split-view|stacked-bar|small-chart)-/);
   const g = two?.[1] ?? k.split('-')[3];
   (groups[g] ??= []).push(`| \`${k}\` | \`${v}\` |`);
 }

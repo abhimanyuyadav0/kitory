@@ -209,6 +209,7 @@ export interface BrickoryDefaults {
   Table?: Partial<import('./data.js').TableProps<any>>;
   Tabs?: Partial<import('./navigation.js').TabsProps>;
   Tag?: Partial<import('./forms.js').TagProps>;
+  TagField?: Partial<import('./tag-field.js').TagFieldProps>;
   TextArea?: Partial<import('./forms.js').TextAreaProps>;
   TextField?: Partial<import('./forms.js').TextFieldProps>;
   TimePicker?: Partial<import('./dates.js').TimePickerProps>;

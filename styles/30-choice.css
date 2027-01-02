@@ -128,6 +128,12 @@
   color: var(--brickory-tag-chosen-text, var(--brickory-color-text-brand));
   font-weight: 500;
 }
+.brickory-tag[data-invalid] {
+  border-color: var(--brickory-tag-invalid-border, var(--brickory-color-border-danger));
+  background: var(--brickory-tag-invalid-bg, var(--brickory-color-bg-danger-soft));
+  color: var(--brickory-tag-invalid-text, var(--brickory-color-text-danger));
+}
+@media (forced-colors: active) { .brickory-tag[data-invalid] { border-style: dashed; border-color: CanvasText; } }
 .brickory-tag__press {
   margin: -1px -10px;
   padding: 0 10px;
