@@ -15,6 +15,8 @@ export * from './event-calendar.js';
 export * from './project-timeline.js';
 export { FileItem, formatSize } from './file-item.js';
 export type { FileItemProps, FileItemPart, FileState, FileNoteInfo } from './file-item.js';
+export { SplitView } from './split-view.js';
+export type { SplitViewProps, SplitViewPart } from './split-view.js';
 export { TagField, firstProblem } from './tag-field.js';
 export type { TagFieldProps, TagFieldPart, TagSuggestion } from './tag-field.js';
 export type { MoveTextProps } from './drag.js';

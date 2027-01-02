@@ -139,7 +139,7 @@ A prop on the component still wins. Classes are added together.
 - Page widths where the layout changes for phones (767px for the sidebar and top bar, 600px for tables and steps, 480px for dialogs and page numbers) are fixed. So is the 560px width of the component below which `EventCalendar` shows a list (use its `view` prop) and `ProjectTimeline` narrows its names. Browsers do not allow variables there. Write your own `@media` rule for another width.
 - Chart shapes are drawn by code. Use `height`, `color` in `series` and the chart variables.
 
-## All 383 component variables
+## All 398 component variables
 
 ### Accordion
 
@@ -509,6 +509,9 @@ A prop on the component still wins. Classes are added together.
 
 | Variable | If you leave it out |
 | --- | --- |
+| `--brickory-list-item-chosen-bg` | `--brickory-color-bg-brand-soft` |
+| `--brickory-list-item-chosen-note-text` | `--brickory-color-text-muted` |
+| `--brickory-list-item-chosen-picture-bg` | `--brickory-color-bg-surface` |
 | `--brickory-list-item-hover-bg` | `--brickory-color-bg-hover` |
 | `--brickory-list-item-padding` | `10px 16px` |
 
@@ -663,6 +666,23 @@ A prop on the component still wins. Classes are added together.
 | --- | --- |
 | `--brickory-spinner-color` | `--brickory-color-bg-brand` |
 | `--brickory-spinner-size` | `20px` |
+
+### Split view
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-split-view-back-gap` | `16px` |
+| `--brickory-split-view-back-text` | `--brickory-color-text-brand` |
+| `--brickory-split-view-bg` | `--brickory-color-bg-surface` |
+| `--brickory-split-view-border` | `--brickory-color-border-default` |
+| `--brickory-split-view-details-bg` | `transparent` |
+| `--brickory-split-view-details-padding` | `24px` |
+| `--brickory-split-view-height` | `100%` |
+| `--brickory-split-view-line-color` | `--brickory-color-border-default` |
+| `--brickory-split-view-line-hover-color` | `--brickory-color-border-focus` |
+| `--brickory-split-view-list-bg` | `transparent` |
+| `--brickory-split-view-list-padding` | `0` |
+| `--brickory-split-view-radius` | `--brickory-radius-large` |
 
 ### Stars
 

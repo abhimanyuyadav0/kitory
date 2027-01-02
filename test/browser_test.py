@@ -547,6 +547,58 @@ with sync_playwright() as p:
     q = harness('files', reduced_motion='reduce')
     ok('files: reduced motion keeps the bar still', css(q, '[data-unknown] .brickory-file-item__bar', 'animationName') == 'none'); q.close()
 
+    # ---------------- split view ----------------
+    pg = harness('lines')
+    html = pg.locator('.brickory-list-item').evaluate_all('e => e.map(x => x.outerHTML)')
+    ok('ListItem without chosen: nothing new in its HTML', all('chosen' not in h and 'aria-current' not in h for h in html[:2]) and html[0].replace('Plain', 'Not') == html[1])
+    ok('ListItem chosen: marked on what people press', pg.locator('a.brickory-list-item[data-chosen][aria-current=true]').count() == 1)
+    pg.close()
+    pg = harness('split')
+    L, D = '.brickory-split-view__list', '.brickory-split-view__details'
+    seen = lambda pg, s: pg.locator(s).is_visible()
+    wid = lambda pg: round(pg.locator(L).bounding_box()['width'])
+    ok('split wide: both sides, and the empty words', seen(pg, L) and seen(pg, D) and 'Nobody chosen' in pg.inner_text(D) and not seen(pg, '.brickory-split-view__back') and wid(pg) == 320)
+    pg.get_by_role('button', name='Person 2 Team').click(); pg.wait_for_timeout(80)
+    ok('split wide: focus is not moved', pg.evaluate("document.activeElement.textContent.includes('Person 2')") and pg.inner_text(D + ' h2') == 'Person 2')
+    ok('split: each side scrolls by itself', pg.locator(L).evaluate('e => e.scrollHeight > e.clientHeight') and pg.evaluate('document.documentElement.scrollHeight <= innerHeight'))
+    sep = pg.get_by_role('separator', name='Width of the list')
+    ok('split: separator has values', [sep.get_attribute(a) for a in ('aria-valuenow', 'aria-valuemin', 'aria-valuemax')] == ['320', '240', '480'])
+    r = sep.bounding_box(); x, y = r['x'], r['y'] + 100
+    drag(pg, (x, y), (x + 60, y)); ok('split: drag changes the width', abs(wid(pg) - 380) <= 2, wid(pg))
+    r = sep.bounding_box(); drag(pg, (r['x'], y), (r['x'] + 600, y)); ok('split: drag stops at the largest', wid(pg) == 480)
+    r = sep.bounding_box(); drag(pg, (r['x'], y), (r['x'] - 600, y)); ok('split: and at the smallest', wid(pg) == 240)
+    log(pg); sep.focus(); pg.keyboard.press('ArrowRight'); ok('split: arrow keys', wid(pg) == 256 and log(pg) == [['width', 256]])
+    pg.keyboard.press('End'); ok('split: End', wid(pg) == 480); pg.keyboard.press('Home'); ok('split: Home', wid(pg) == 240)
+    sep.dblclick(); pg.wait_for_timeout(80); ok('split: double press goes back', wid(pg) == 320, wid(pg))
+    ok('split: no console problems', not pg.errs, pg.errs); pg.close()
+    pg = harness('split', '&side=right'); ok('split: list on the right', pg.locator(L).bounding_box()['x'] > pg.locator(D).bounding_box()['x'])
+    sep = pg.get_by_role('separator'); sep.focus(); pg.keyboard.press('ArrowLeft'); ok('split right: Left makes the list wider', wid(pg) == 336); pg.close()
+    def narrow_checks(name, pg):
+        ok(f'{name}: only the list', seen(pg, L) and not seen(pg, D) and not seen(pg, '.brickory-split-view__line'))
+        pg.locator(L).evaluate('e => e.scrollTop = 600')
+        row = pg.get_by_role('button', name='Person 14 Team'); row.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(120)
+        ok(f'{name}: only the details, with a way back', seen(pg, D) and not seen(pg, L) and seen(pg, '.brickory-split-view__back'))
+        ok(f'{name}: focus on the details', pg.evaluate("document.activeElement.classList.contains('brickory-split-view__details')"), pg.evaluate('document.activeElement.outerHTML.slice(0,60)'))
+        inside = []
+        for _ in range(6):
+            pg.keyboard.press('Tab'); inside.append(pg.evaluate("!!document.activeElement.closest('.brickory-split-view__list')"))
+        ok(f'{name}: the hidden list cannot be reached', not any(inside))
+        ok(f'{name}: hidden from screen readers', pg.get_by_role('region', name='People').count() == 0)
+        pg.locator('.brickory-split-view__back').click(); pg.wait_for_timeout(120)
+        ok(f'{name}: back returns focus and the scroll place', pg.evaluate("document.activeElement.textContent.includes('Person 14')") and pg.locator(L).evaluate('e => e.scrollTop') == 600, pg.locator(L).evaluate('e => e.scrollTop'))
+        ok(f'{name}: no console problems', not pg.errs, pg.errs)
+    pg = harness('split', w=390); narrow_checks('split narrow', pg); ok('split narrow: no sideways scroll', pg.evaluate('document.documentElement.scrollWidth') <= 390); pg.close()
+    pg = harness('split', '&box=400'); narrow_checks('split in a small panel', pg); pg.close()
+    pg = harness('split', '&below=1400'); narrow_checks('split with its own narrowBelow', pg); pg.close()
+    pg = harness('split', '&below=300&box=600'); ok('split: a smaller narrowBelow stays wide', seen(pg, L) and seen(pg, D)); pg.close()
+    jumps = []
+    for width in (390, 1280):
+        pg = b.new_page(viewport={'width': width, 'height': 900})
+        pg.add_init_script("window.seen=[]; new MutationObserver((_, o) => { const l = document.querySelector('.brickory-split-view__list'); if (l && l.offsetWidth) { window.seen.push(l.offsetWidth); requestAnimationFrame(() => window.seen.push(l.offsetWidth)); o.disconnect(); } }).observe(document, { childList: true, subtree: true });")
+        pg.goto(HARNESS + '?show=split'); pg.wait_for_timeout(500)
+        jumps.append(len(set(pg.evaluate('window.seen') + [wid(pg)])) == 1); pg.close()
+    ok('split: no jump after loading', all(jumps), jumps)
+
     # ---- server and browser draw the same first page
     drawn = {}
     for zone in ('America/Los_Angeles', 'Pacific/Auckland'):

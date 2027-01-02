@@ -149,7 +149,25 @@ function Files() {
   );
 }
 
+const persons = Array.from({ length: 30 }, (_, i) => 'Person ' + (i + 1));
+function Split() {
+  const [id, set] = useState<string | null>(q.get('open'));
+  const box = Number(q.get('box') ?? 0);
+  return (
+    <div style={{ height: 500, width: box || undefined }}>
+      <N.SplitView label="People" open={id != null} onBack={() => set(null)} backLabel="People" side={(q.get('side') as 'left') ?? 'left'} look="card"
+        resizable={!q.get('fixed')} narrowBelow={Number(q.get('below') ?? 720)} onListWidthChange={(px) => note('width', px)}
+        empty={<N.EmptyState title="Nobody chosen">Choose a person.</N.EmptyState>}
+        list={<><input aria-label="Find" /><N.List>{persons.map((n) => <N.ListItem key={n} title={n} note="Team" chosen={id === n} onPress={() => set(n)} />)}</N.List></>}>
+        <h2>{id}</h2><button type="button">Change</button>
+      </N.SplitView>
+    </div>
+  );
+}
+
 const show: Record<string, () => React.ReactNode> = {
+  split: () => <Split />,
+  lines: () => <N.List><N.ListItem title="Plain" onPress={() => {}} /><N.ListItem title="Not" chosen={false} onPress={() => {}} /><N.ListItem title="Yes" chosen href="#x" /></N.List>,
   files: () => <Files />,
   sizes: () => <pre>{[0, 999, 1000, 240000, 6100000, 999999, 1500000000].map(N.formatSize).join('|')}</pre>,
   tags: () => <TagForm />,

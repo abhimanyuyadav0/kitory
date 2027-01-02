@@ -373,6 +373,16 @@
 .brickory-list-item[data-press]:hover {
   background: var(--brickory-list-item-hover-bg, var(--brickory-color-bg-hover));
 }
+.brickory-list-item[data-chosen], .brickory-list-item[data-chosen]:hover {
+  background: var(--brickory-list-item-chosen-bg, var(--brickory-color-bg-brand-soft));
+}
+.brickory-list-item[data-chosen] .brickory-list-item__note, .brickory-list-item[data-chosen] .brickory-list-item__end {
+  color: var(--brickory-list-item-chosen-note-text, var(--brickory-color-text-muted));
+}
+.brickory-list-item[data-chosen] .brickory-list-item__start .brickory-avatar[data-kind="letters"] > .brickory-avatar__face {
+  background: var(--brickory-list-item-chosen-picture-bg, var(--brickory-color-bg-surface));
+}
+@media (forced-colors: active) { .brickory-list-item[data-chosen] { outline: 2px solid Highlight; outline-offset: -2px; } }
 .brickory-list-item:focus-visible {
   outline: 2px solid var(--brickory-color-border-focus);
   outline-offset: -2px;

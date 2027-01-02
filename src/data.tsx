@@ -170,15 +170,15 @@ export function NumberCard(props: NumberCardProps) {
 }
 
 /* ---------- List ---------- */
-export interface ListItemProps extends Omit<HTMLAttributes<HTMLElement>, 'title'>, PartProps<'start' | 'text' | 'title' | 'note' | 'end'>, AsProp { title: ReactNode; note?: ReactNode; start?: ReactNode; end?: ReactNode; href?: string; onPress?: () => void }
+export interface ListItemProps extends Omit<HTMLAttributes<HTMLElement>, 'title'>, PartProps<'start' | 'text' | 'title' | 'note' | 'end'>, AsProp { title: ReactNode; note?: ReactNode; start?: ReactNode; end?: ReactNode; href?: string; onPress?: () => void; /** Shows this line as the chosen one. */ chosen?: boolean }
 export function ListItem(props: ListItemProps) {
-  const { title, note, start, end, href, onPress, as, className, classNames, styles, ...rest } = useProps('ListItem', props);
+  const { title, note, start, end, href, onPress, chosen, as, className, classNames, styles, ...rest } = useProps('ListItem', props);
   const s = parts('brickory-list-item', { classNames, styles });
   const press = !!href || !!onPress;
   const El: ElementType = as ?? (href ? 'a' : onPress ? 'button' : 'div');
   return (
     <li className="brickory-list__row">
-      <El className={cx('brickory-list-item', className)} data-press={press || undefined} {...(href ? { href } : {})} {...(El === 'button' ? { type: 'button' } : {})} {...(onPress ? { onClick: onPress } : {})} {...rest}>
+      <El className={cx('brickory-list-item', className)} data-press={press || undefined} {...(chosen ? { 'data-chosen': true, 'aria-current': 'true' } : {})} {...(href ? { href } : {})} {...(El === 'button' ? { type: 'button' } : {})} {...(onPress ? { onClick: onPress } : {})} {...rest}>
         {start != null && <span {...s('start')}>{start}</span>}
         <span {...s('text')}><span {...s('title')}>{title}</span>{note != null && <span {...s('note')}>{note}</span>}</span>
         {end != null && <span {...s('end')}>{end}</span>}
