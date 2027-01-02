@@ -42,6 +42,8 @@
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/overrides.mjs && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
+    "check:package": "node scripts/check-package.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run check:package",
     "demo": "node scripts/demo.mjs",
     "test": "python3 test/browser_test.py"
   },
