@@ -1,0 +1,126 @@
+/* File item: one file, with its name, size and progress. */
+.brickory-file-item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--brickory-file-item-gap, 8px);
+  min-width: 0;
+  padding: var(--brickory-file-item-padding, 12px);
+  border: 1px solid var(--brickory-file-item-border, var(--brickory-color-border-default));
+  border-radius: var(--brickory-file-item-radius, var(--brickory-radius-medium));
+  background: var(--brickory-file-item-bg, var(--brickory-color-bg-surface));
+  color: var(--brickory-color-text-default);
+  font: 400 var(--brickory-text-small) var(--brickory-font-family);
+  text-align: start;
+}
+.brickory-file-item[data-listed] {
+  border-color: transparent;
+  border-radius: 0;
+}
+.brickory-file-item[data-invalid] {
+  border-color: var(--brickory-file-item-invalid-border, var(--brickory-color-border-danger));
+}
+.brickory-file-item__line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.brickory-file-item__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--brickory-file-item-icon-box, 40px);
+  height: var(--brickory-file-item-icon-box, 40px);
+  overflow: hidden;
+  border-radius: var(--brickory-file-item-icon-radius, var(--brickory-radius-small));
+  background: var(--brickory-file-item-icon-bg, var(--brickory-color-bg-sunken));
+  color: var(--brickory-file-item-icon-text, var(--brickory-color-text-muted));
+}
+.brickory-file-item[data-invalid] .brickory-file-item__icon {
+  background: var(--brickory-file-item-invalid-icon-bg, var(--brickory-color-bg-danger-soft));
+  color: var(--brickory-color-text-danger);
+}
+.brickory-file-item__icon > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.brickory-file-item__words {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.brickory-file-item__name {
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brickory-file-item-name-text, var(--brickory-color-text-default));
+  font: 600 var(--brickory-text-small) var(--brickory-font-family);
+  text-align: start;
+}
+button.brickory-file-item__name {
+  cursor: pointer;
+  border-radius: var(--brickory-radius-small);
+}
+button.brickory-file-item__name:hover {
+  text-decoration: underline;
+}
+button.brickory-file-item__name:focus-visible {
+  outline: 2px solid var(--brickory-color-border-focus);
+  outline-offset: 1px;
+}
+.brickory-file-item__cut {
+  display: flex;
+  min-width: 0;
+  white-space: pre;
+}
+.brickory-file-item__head {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brickory-file-item__tail {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+}
+.brickory-file-item__note {
+  color: var(--brickory-file-item-note-text, var(--brickory-color-text-muted));
+  font: 400 var(--brickory-text-caption) var(--brickory-font-family);
+  overflow-wrap: anywhere;
+}
+.brickory-file-item[data-invalid] .brickory-file-item__note {
+  color: var(--brickory-file-item-invalid-text, var(--brickory-color-text-danger));
+}
+.brickory-file-item__buttons {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.brickory-file-item__track {
+  height: var(--brickory-file-item-bar-height, 4px);
+  overflow: hidden;
+  border-radius: var(--brickory-radius-full);
+  background: var(--brickory-file-item-track-bg, var(--brickory-color-bg-track));
+}
+.brickory-file-item__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brickory-file-item-bar-bg, var(--brickory-color-bg-brand));
+  transition: width 240ms ease-out;
+}
+.brickory-file-item__track[data-unknown] .brickory-file-item__bar {
+  width: 40%;
+  animation: brickory-slide 1.2s ease-in-out infinite;
+}
+@keyframes brickory-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .brickory-file-item__bar { transition: none; } .brickory-file-item__track[data-unknown] .brickory-file-item__bar { animation: none; margin-inline-start: 30%; } }
+@media (forced-colors: active) { .brickory-file-item__track { border: 1px solid CanvasText; height: 6px; } .brickory-file-item__bar { background: Highlight; forced-color-adjust: none; } .brickory-file-item[data-invalid] { border: 2px dashed CanvasText; } }

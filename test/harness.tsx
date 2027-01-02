@@ -125,7 +125,33 @@ function TagForm() {
   );
 }
 
+const long = 'Plan for the visit on Tuesday morning with everyone from both offices and their guests.pdf';
+function Files() {
+  const [state, set] = useState<N.FileState>('uploading');
+  const [gone, drop] = useState<string[]>([]);
+  return (
+    <div style={{ display: 'grid', gap: 12, maxWidth: 360 }}>
+      <N.FileItem name="Office tour.mp4" size={8000000} state="waiting" onRemove={() => note('remove', 'tour')} />
+      <N.FileItem name="Front page.png" size={6100000} state="uploading" progress={0.6} onRemove={() => note('remove', 'front')} />
+      <N.FileItem name="Unknown.bin" size={1000} state="uploading" />
+      <N.FileItem name="Plan.pdf" size={240000} />
+      <N.FileItem name="Price list.pdf" size={999} error="Could not upload. Check your internet." onRetry={() => note('retry')} onSave={() => note('save')} onRemove={() => note('remove', 'price')} />
+      <N.FileItem name="Bill 1182.pdf" size={0} href="#bill" onSave={() => note('save', 'bill')} />
+      <N.FileItem name={long} size={86000} onPress={() => note('open')} />
+      <N.FileItem name="Photo.jpg" preview="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+      <N.FileItem name="Changing.txt" size={5000} state={state} progress={state === 'uploading' ? 0.5 : undefined} />
+      <button type="button" onClick={() => set('ready')}>Finish</button>
+      <button type="button" onClick={() => set('error')}>Break</button>
+      <N.List aria-label="Files">
+        {['a.txt', 'b.txt', 'c.txt'].filter((n) => !gone.includes(n)).map((n) => <N.FileItem key={n} name={n} size={2000} onRemove={() => drop((g) => [...g, n])} />)}
+      </N.List>
+    </div>
+  );
+}
+
 const show: Record<string, () => React.ReactNode> = {
+  files: () => <Files />,
+  sizes: () => <pre>{[0, 999, 1000, 240000, 6100000, 999999, 1500000000].map(N.formatSize).join('|')}</pre>,
   tags: () => <TagForm />,
   board: () => <Board look="columns" />, rows: () => <Board look="rows" />, list: () => <><List handle="start" /><List handle="none" prefix="whole " /></>,
   calendar: () => <Calendar />, timeline: () => <Timeline />, chart: () => <Chart />, changed: () => <Changed />, dialog: () => <InDialog />,

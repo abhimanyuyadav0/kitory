@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
-import { Icon, cx, initials, parts, useProps, type AsProp, type PartProps } from './lib.js';
+import { Icon, InList, cx, initials, parts, useProps, type AsProp, type PartProps } from './lib.js';
 import { Button, Checkbox, IconButton } from './forms.js';
 import { Badge } from './feedback.js';
 
@@ -188,7 +188,7 @@ export function ListItem(props: ListItemProps) {
   );
 }
 export function List({ className, ...rest }: HTMLAttributes<HTMLUListElement>) {
-  return <ul className={cx('brickory-list', className)} {...rest} />;
+  return <InList.Provider value><ul className={cx('brickory-list', className)} {...rest} /></InList.Provider>;
 }
 
 /* ---------- Table ---------- */

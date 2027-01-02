@@ -507,6 +507,46 @@ with sync_playwright() as p:
     pg.keyboard.press('Escape'); pg.wait_for_timeout(250); ok('tags: a second Escape closes the dialog', pg.locator('dialog[open]').count() == 0)
     ok('tags: no console problems', not pg.errs, pg.errs); pg.close()
 
+    # ---------------- file item ----------------
+    pg = harness('sizes')
+    ok('formatSize', pg.locator('pre').inner_text() == '0 B|999 B|1 KB|240 KB|6.1 MB|1 MB|1.5 GB', pg.locator('pre').inner_text()); pg.close()
+    pg = harness('files')
+    item = lambda n: pg.locator('.brickory-file-item', has=pg.locator(f'.brickory-file-item__name[title="{n}"]'))
+    noted = lambda n: item(n).locator('.brickory-file-item__note').inner_text()
+    ok('files: waiting', noted('Office tour.mp4') == '8 MB, waiting' and item('Office tour.mp4').get_attribute('data-state') == 'waiting' and item('Office tour.mp4').get_by_role('progressbar').count() == 0)
+    bar = item('Front page.png').get_by_role('progressbar')
+    ok('files: uploading with a number', noted('Front page.png') == '3.7 of 6.1 MB' and bar.get_attribute('aria-valuenow') == '60' and bar.get_attribute('aria-label') == 'Front page.png', noted('Front page.png'))
+    ok('files: the bar is 60% wide', abs(bar.evaluate('e => e.firstElementChild.getBoundingClientRect().width / e.getBoundingClientRect().width') - .6) < .02)
+    un = item('Unknown.bin').get_by_role('progressbar')
+    ok('files: progress without a number moves', un.get_attribute('aria-valuenow') is None and noted('Unknown.bin') == '1 KB, uploading' and css(pg, '[data-unknown] .brickory-file-item__bar', 'animationName') == 'brickory-slide')
+    ok('files: ready', noted('Plan.pdf') == '240 KB' and item('Plan.pdf').get_attribute('data-state') == 'ready')
+    ok('files: error', noted('Price list.pdf').startswith('Could not upload') and item('Price list.pdf').get_attribute('data-invalid') == 'true' and item('Price list.pdf').get_attribute('data-state') == 'error')
+    ok('files: icon by type', [item(n).locator('.brickory-file-item__icon svg').get_attribute('data-icon') for n in ('Office tour.mp4', 'Front page.png', 'Plan.pdf')] == ['file', 'image', 'file-text'])
+    ok('files: preview in place of the icon', item('Photo.jpg').locator('.brickory-file-item__icon img').count() == 1)
+    ok('files: buttons in order, named with the file', item('Price list.pdf').locator('.brickory-file-item__buttons > *').evaluate_all('e => e.map(x => x.getAttribute("aria-label"))') == ['Try Price list.pdf again', 'Save Price list.pdf', 'Remove Price list.pdf'])
+    ok('files: no function, no button', item('Plan.pdf').locator('button,a').count() == 0)
+    for label in ('Try Price list.pdf again', 'Save Price list.pdf', 'Remove Price list.pdf'): pg.get_by_role('button', name=label).click()
+    ok('files: each button', log(pg) == [['retry'], ['save'], ['remove', 'price']])
+    link = pg.get_by_role('link', name='Save Bill 1182.pdf')
+    ok('files: href makes save a link', link.get_attribute('href') == '#bill' and link.get_attribute('download') == 'Bill 1182.pdf' and noted('Bill 1182.pdf') == '0 B')
+    long = 'Plan for the visit on Tuesday morning with everyone from both offices and their guests.pdf'
+    pg.get_by_role('button', name=long).click(); ok('files: the name is the button', log(pg) == [['open']] and pg.locator('button button').count() == 0)
+    says = item('Changing.txt').locator('[aria-live=polite]')
+    ok('files: nothing said at first', all(x == '' for x in pg.locator('.brickory-file-item [aria-live]').all_inner_texts()))
+    pg.get_by_role('button', name='Finish').click(); pg.wait_for_timeout(80); ok('files: says ready', says.inner_text() == 'Changing.txt ready')
+    pg.get_by_role('button', name='Break').click(); pg.wait_for_timeout(80); ok('files: says the error', says.inner_text() == 'Changing.txt: Something went wrong')
+    ls = pg.get_by_role('list', name='Files')
+    ok('files: list words in a List', ls.get_by_role('listitem').count() == 3 and ls.evaluate('e => [...e.children].every(c => c.tagName === "LI")'))
+    pg.get_by_role('button', name='Remove b.txt').click(); ok('files: list gets shorter', ls.get_by_role('listitem').count() == 2)
+    ok('files: no console problems', not pg.errs, pg.errs); pg.close()
+    q = harness('files', w=390)
+    cutok = q.evaluate('''() => { const n = [...document.querySelectorAll('.brickory-file-item__name')].find(x => x.title.startsWith('Plan for the visit'));
+      const head = n.querySelector('.brickory-file-item__head'), tail = n.querySelector('.brickory-file-item__tail'), box = n.closest('.brickory-file-item').getBoundingClientRect();
+      return head.scrollWidth > head.clientWidth && tail.textContent === '.pdf' && tail.getBoundingClientRect().right <= box.right && n.getBoundingClientRect().height < 30; }''')
+    ok('files: a long name is cut in the middle at 390px', cutok and q.evaluate('document.documentElement.scrollWidth') <= 390); q.close()
+    q = harness('files', reduced_motion='reduce')
+    ok('files: reduced motion keeps the bar still', css(q, '[data-unknown] .brickory-file-item__bar', 'animationName') == 'none'); q.close()
+
     # ---- server and browser draw the same first page
     drawn = {}
     for zone in ('America/Los_Angeles', 'Pacific/Auckland'):

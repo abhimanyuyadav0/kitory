@@ -139,7 +139,7 @@ A prop on the component still wins. Classes are added together.
 - Page widths where the layout changes for phones (767px for the sidebar and top bar, 600px for tables and steps, 480px for dialogs and page numbers) are fixed. So is the 560px width of the component below which `EventCalendar` shows a list (use its `view` prop) and `ProjectTimeline` narrows its names. Browsers do not allow variables there. Write your own `@media` rule for another width.
 - Chart shapes are drawn by code. Use `height`, `color` in `series` and the chart variables.
 
-## All 366 component variables
+## All 383 component variables
 
 ### Accordion
 
@@ -448,6 +448,28 @@ A prop on the component still wins. Classes are added together.
 | `--brickory-field-small-height` | `--brickory-control-small` |
 | `--brickory-field-small-padding` | `0 10px` |
 | `--brickory-field-text` | `--brickory-color-text-default` |
+
+### File item
+
+| Variable | If you leave it out |
+| --- | --- |
+| `--brickory-file-item-bar-bg` | `--brickory-color-bg-brand` |
+| `--brickory-file-item-bar-height` | `4px` |
+| `--brickory-file-item-bg` | `--brickory-color-bg-surface` |
+| `--brickory-file-item-border` | `--brickory-color-border-default` |
+| `--brickory-file-item-gap` | `8px` |
+| `--brickory-file-item-icon-bg` | `--brickory-color-bg-sunken` |
+| `--brickory-file-item-icon-box` | `40px` |
+| `--brickory-file-item-icon-radius` | `--brickory-radius-small` |
+| `--brickory-file-item-icon-text` | `--brickory-color-text-muted` |
+| `--brickory-file-item-invalid-border` | `--brickory-color-border-danger` |
+| `--brickory-file-item-invalid-icon-bg` | `--brickory-color-bg-danger-soft` |
+| `--brickory-file-item-invalid-text` | `--brickory-color-text-danger` |
+| `--brickory-file-item-name-text` | `--brickory-color-text-default` |
+| `--brickory-file-item-note-text` | `--brickory-color-text-muted` |
+| `--brickory-file-item-padding` | `12px` |
+| `--brickory-file-item-radius` | `--brickory-radius-medium` |
+| `--brickory-file-item-track-bg` | `--brickory-color-bg-track` |
 
 ### File upload
 
