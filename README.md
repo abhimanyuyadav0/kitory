@@ -2,7 +2,7 @@
 
 React components in plain CSS. Your project can change any of it: one colour everywhere, or a single label inside a single button. You never need `!important`.
 
-- 60+ components, typed with TypeScript
+- 70+ components, typed with TypeScript
 - Four themes (blue, green, brick, ink), light and dark, plus your own
 - No other packages needed besides React 18 or newer
 - Keyboard and screen reader support built in
@@ -111,14 +111,14 @@ See [OVERRIDES.md](./OVERRIDES.md). The short version:
 | Group | Names |
 | --- | --- |
 | Buttons | `Button` `IconButton` |
-| Forms | `TextField` `TextArea` `PasswordField` `NumberField` `Select` `SearchSelect` `Checkbox` `Radio` `RadioGroup` `Switch` `CodeInput` `Slider` `FileUpload` `Tag` |
+| Forms | `TextField` `TextArea` `PasswordField` `NumberField` `Select` `SearchSelect` `Checkbox` `Radio` `RadioGroup` `Switch` `CodeInput` `Slider` `FileUpload` `FileItem` `Tag` `TagField` |
 | Dates | `Calendar` `DatePicker` `TimePicker` |
 | Planning | `Board` `DragList` `EventCalendar` `ProjectTimeline` |
 | Messages | `Badge` `Alert` `ToastProvider` + `useToast` `ProgressBar` `Spinner` `Skeleton` `EmptyState` |
 | Windows | `Dialog` `ConfirmDialog` `SidePanel` `BottomSheet` `CommandMenu` `Popover` `Menu` `Tooltip` |
 | Navigation | `Sidebar` `NavItem` `NavGroup` `CompanySwitcher` `TopBar` `TabBar` `Tabs` `Breadcrumb` `Pagination` `Steps` `Accordion` |
-| People and data | `Avatar` `AvatarGroup` `AvatarUpload` `Person` `StatusDot` `Card` `ChoiceCards` `PriceCard` `NumberCard` `List` `ListItem` `Table` `Timeline` `StarRating` `Divider` |
-| Charts | `BarChart` `LineChart` `DonutChart` `HorizontalBarChart` |
+| People and data | `Avatar` `AvatarGroup` `AvatarUpload` `Person` `StatusDot` `Card` `ChoiceCards` `PriceCard` `NumberCard` `List` `ListItem` `SplitView` `Table` `Timeline` `StarRating` `Divider` |
+| Charts | `BarChart` `LineChart` `DonutChart` `HorizontalBarChart` `StackedBar` `SmallChart` |
 
 `Dialog` is also called a modal. `SidePanel` is also called offcanvas or drawer.
 
@@ -179,6 +179,95 @@ To move something with the keyboard, focus it, press Space, use the arrow keys, 
 Dates go in and out as `"2027-01-14"` and times as `"09:30"`, so time zones never move them.
 
 Every word a component says by itself, such as "Close" or "Next month", is a prop, so you can translate it.
+
+### Tags, files, two sides and small charts
+
+```tsx
+// TagField: type anything, and it becomes a tag
+<TagField label="People" value={people} onChange={setPeople} name="people" max={10}
+  suggestions={[{ value: 'u1', label: 'Arjun Rao', note: 'Team lead' }, 'Tara Menon']}
+  check={(v) => (v.length < 2 ? `“${v}” is too short` : undefined)} />
+
+// FileItem: one file. It shows things only; your project does the uploading
+<FileItem name="Front page.png" size={6400000} state="uploading" progress={0.6} onRemove={() => cancel(id)} />
+
+// SplitView: a list, and the chosen thing beside it
+<div style={{ height: '100dvh' }}>
+  <SplitView label="People" open={id != null} onBack={() => setId(null)} backLabel="People"
+    empty={<EmptyState title="Nobody chosen">Choose a person to see more.</EmptyState>}
+    list={<List>{people.map((p) => <ListItem key={p.id} title={p.name} chosen={p.id === id} onPress={() => setId(p.id)} />)}</List>}>
+    <PersonDetails id={id} />
+  </SplitView>
+</div>
+
+// StackedBar: one bar in parts that add up to a whole
+<StackedBar title="Where the time went" note="This month, 100 hours"
+  parts={[{ name: 'Design', value: 46 }, { name: 'Sales', value: 28 }]} total={100} restLabel="Free" />
+
+// SmallChart: a tiny chart inside a line, a table or a card
+<SmallChart label="People each day. Lowest 8, highest 22, today 8." values={[10, 14, 12, null, 22, 8]} mark="last" />
+```
+
+**TagField.** A value that `check` finds wrong stays in `value`: your project decides what to do. `firstProblem(values, check)` gives the first problem, so a form can stop before sending. Repeats are ignored, and capital letters do not make a value new.
+
+**SplitView needs a height.** It fills the height of its parent. If the parent has no height of its own, the two sides cannot scroll by themselves and the view grows with its content. This is the most common mistake with this kind of layout. Give the parent a height, or in a flex column give it `flex: 1; min-height: 0`.
+
+It shows one side at a time when the component itself, not the window, is narrower than `narrowBelow` (720px). With any other number it adds a small `<style>` element to the page. When `listWidth` is set, it follows the normal controlled rules: keep it in state and change it in `onListWidthChange`.
+
+It does not know about routes. In Next.js, keep the chosen id in the address, and the browser's own Back button works:
+
+```tsx
+// app/people/People.tsx
+'use client';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { List, ListItem, SplitView } from 'brickory';
+
+export function People({ people }: { people: { id: string; name: string }[] }) {
+  const router = useRouter();
+  const id = useSearchParams().get('id');
+  const one = people.find((p) => p.id === id);
+  return (
+    <div style={{ height: '100dvh' }}>
+      <SplitView label="People" open={!!one} onBack={() => router.push('/people')} backLabel="People"
+        list={<List>{people.map((p) => <ListItem key={p.id} as={Link} href={`/people?id=${p.id}`} title={p.name} chosen={p.id === id} />)}</List>}>
+        {one && <h2>{one.name}</h2>}
+      </SplitView>
+    </div>
+  );
+}
+```
+
+```tsx
+// app/people/page.tsx
+import { Suspense } from 'react';
+import { People } from './People';
+
+export default function Page() {
+  return <Suspense><People people={[{ id: '1', name: 'Meera Nair' }]} /></Suspense>;
+}
+```
+
+### Uploading files
+
+`FileUpload` takes the files, and a list of `FileItem` shows them. The uploading is yours.
+
+```tsx
+const [files, setFiles] = useState<{ id: string; file: File; progress: number; error?: string }[]>([]);
+const add = (list: File[], error?: string) =>
+  setFiles((all) => [...all, ...list.map((file) => ({ id: crypto.randomUUID(), file, progress: 0, error }))]);
+
+<FileUpload multiple maxSize={5_000_000} hint="Up to 5 MB each"
+  onFiles={(list) => add(list)}                              // then start your own upload
+  onReject={(list) => add(list, 'Larger than 5 MB.')} />
+<List aria-label="Files">
+  {files.map((f) => (
+    <FileItem key={f.id} name={f.file.name} size={f.file.size} error={f.error}
+      state={f.progress < 1 ? 'uploading' : 'ready'} progress={f.progress}
+      onRemove={() => setFiles((all) => all.filter((x) => x.id !== f.id))} />
+  ))}
+</List>
+```
 
 ## Browsers
 

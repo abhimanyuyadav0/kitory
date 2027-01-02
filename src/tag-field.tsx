@@ -134,8 +134,9 @@ export function TagField(props: TagFieldProps) {
       next.splice(spot++, 0, value);
       added.push(tagOf(value).label);
     }
+    /* A changed tag went back to its place; whatever comes next goes at the end. */
+    editAt.current = null;
     if (added.length) {
-      editAt.current = null;
       setValues(next);
       say(added.map(addedText).join(', ') + (next.length >= max ? '. ' + maxText(max) : ''));
     } else if (repeat !== null) say(repeatText(tagOf(repeat).label));

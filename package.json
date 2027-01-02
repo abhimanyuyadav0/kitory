@@ -1,6 +1,6 @@
 {
   "name": "brickory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "React components in plain CSS that your project can restyle at every level. Four themes, light and dark.",
   "license": "MIT",
   "author": "Abhimanyu Yadav",
